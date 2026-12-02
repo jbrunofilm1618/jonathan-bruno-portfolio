@@ -11,359 +11,200 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cinematography Credits — Jonathan Bruno</title>
-<meta property="og:title" content="Cinematography Credits — Jonathan Bruno">
-<meta property="og:description" content="A decade behind the camera — feature films, AAA game cinematics, VR experiences, and national commercials.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A1A1A'/%3E%3Ctext x='3' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%238B6914'%3EJB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<title>Cinematography Credits | Jonathan Bruno</title>
+<meta property="og:title" content="Cinematography Credits | Jonathan Bruno">
+<meta property="og:description" content="A decade behind the camera: feature films, AAA game cinematics, VR experiences, and national commercials.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='%23E6FD71'%3EJB%3C/text%3E%3C/svg%3E">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="preconnect" href="https://p.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/lpq2gad.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
 <style>
+  /* Credits page, in the same Screening Room look as the home page. */
   :root {
-    color-scheme: light dark;
-    --color-bg: #F7F5F2;
-    --color-bg-warm: #EFEAE4;
-    --color-bg-dark: #1A1A1A;
-    --color-text: #1A1A1A;
-    --color-text-secondary: #3D3A36;
-    --color-text-light: #6B665F;
-    --color-text-on-dark: #F7F5F2;
-    --color-accent: #8B6914;
-    --color-accent-muted: #D4A843;
-    --color-accent-decorative: #B8860B;
-    --color-border: #D6D0C8;
-    --color-card: #FFFFFF;
-    --font-display: 'DM Serif Display', Georgia, serif;
-    --font-body: 'DM Sans', -apple-system, sans-serif;
-    --max-width: 860px;
+    color-scheme: dark;
+    --black: #000000;
+    --white: #FFFFFF;
+    --lime: #E6FD71;
+    --gray-400: #9A9A9A;
+    --gray-700: #3D3D3D;
+    --gray-900: #1A1A1A;
+    --bg: var(--black);
+    --fg: var(--white);
+    --fg-muted: var(--gray-400);
+    --rule: var(--gray-700);
+    --accent: var(--lime);
+    --font: "degular-variable", "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --margin: 48px;
+  }
+
+  @media (max-width: 767.98px) {
+    :root { --margin: 16px; }
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html {
-    scroll-behavior: smooth;
-    font-size: 16px;
-  }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
   body {
-    font-family: var(--font-body);
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    line-height: 1.7;
-    font-weight: 300;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: clamp(16px, 15.257px + 0.1905vw, 18px);
+    line-height: 1.5;
+    font-variation-settings: "opsz" 14;
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  ::selection {
-    background: var(--color-accent-muted);
-    color: var(--color-bg);
-  }
+  ::selection { background: var(--lime); color: var(--black); }
 
-  /* ============ CV PAGE LAYOUT ============ */
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
   .cv-page {
-    max-width: var(--max-width);
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 80px 40px 60px;
+    padding: 16px var(--margin) 72px;
   }
 
   .cv-back {
-    display: inline-block;
-    font-size: 0.82rem;
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    color: var(--color-text-light);
-    text-decoration: none;
-    transition: color 0.3s ease;
-    margin-bottom: 48px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: clamp(13px, 12.629px + 0.0952vw, 14px);
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
   }
 
-  .cv-back:hover {
-    color: var(--color-accent);
-  }
+  .cv-back:hover { text-decoration-thickness: 2px; }
 
   .cv-header {
-    margin-bottom: 56px;
+    padding-block: 72px 56px;
   }
 
   .cv-header .section-label {
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: 16px;
-  }
-
-  .cv-header .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-    font-weight: 400;
-    line-height: 1.25;
-    color: var(--color-text);
-    margin-bottom: 20px;
+    font-size: clamp(44px, 27.657px + 4.1905vw, 88px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    word-spacing: 0.05em;
+    font-variation-settings: "opsz" 72;
   }
 
   .cv-intro {
-    font-size: 1.05rem;
-    line-height: 1.85;
-    color: var(--color-text-secondary);
-    max-width: 600px;
-    font-weight: 300;
+    margin-top: 20px;
+    font-size: clamp(18px, 15.771px + 0.5714vw, 24px);
+    line-height: 1.4;
+    color: var(--fg-muted);
   }
 
-  /* ============ CREDIT CARDS ============ */
   .credit-card {
     display: flex;
-    gap: 0;
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .credit-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
-  }
-
-  .credit-card + .credit-card {
-    margin-top: 20px;
+    gap: 0 48px;
+    padding-block: 40px;
+    border-top: 1px solid var(--rule);
   }
 
   .credit-card-image {
-    width: 280px;
-    min-height: 200px;
-    flex-shrink: 0;
-    background: var(--color-bg-warm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    flex: 0 0 42%;
+    aspect-ratio: 16 / 9;
+    background-color: var(--gray-900);
     background-size: cover;
     background-position: center;
   }
 
-  .credit-card-image .image-placeholder-label {
-    font-family: var(--font-display);
-    font-size: 0.88rem;
-    font-style: italic;
-    color: var(--color-text-light);
-    opacity: 0.4;
-    text-align: center;
-    padding: 20px;
-  }
-
   .credit-card-details {
-    padding: 28px 32px;
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    gap: 10px;
   }
 
   .credit-card-role {
-    font-size: 0.72rem;
+    font-size: clamp(13px, 12.629px + 0.0952vw, 14px);
     font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: 6px;
+    color: var(--accent);
   }
 
   .credit-card-details h3 {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: clamp(26px, 20.8px + 1.3333vw, 40px);
     font-weight: 400;
-    color: var(--color-text);
-    margin-bottom: 6px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    font-variation-settings: "opsz" 72;
   }
 
   .credit-card-meta {
-    font-size: 0.82rem;
-    color: var(--color-text-light);
-    margin-bottom: 12px;
+    font-size: clamp(13px, 12.629px + 0.0952vw, 14px);
+    font-weight: 500;
+    color: var(--fg-muted);
   }
 
   .credit-card-details p {
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: var(--color-text-secondary);
-    margin-bottom: 14px;
-    font-weight: 300;
+    max-width: 34em;
+    color: var(--fg-muted);
   }
 
   .credit-card-awards {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin-top: 6px;
   }
 
   .award-badge {
-    display: inline-block;
-    font-size: 0.68rem;
+    padding: 5px 12px;
+    border: 1px solid var(--gray-400);
+    font-size: clamp(13px, 12.629px + 0.0952vw, 14px);
     font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    background: rgba(139, 105, 20, 0.08);
-    border: 1px solid rgba(139, 105, 20, 0.2);
-    padding: 4px 10px;
-    border-radius: 3px;
+    line-height: 1.3;
   }
 
-  /* ============ SECTION DIVIDER ============ */
-  .cv-divider {
-    width: 60px;
-    height: 1px;
-    background: var(--color-accent);
-    margin: 56px 0;
-  }
-
-  .cv-tier-label {
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-text-light);
-    margin-bottom: 24px;
-  }
-
-  /* ============ FOOTER ============ */
   .cv-footer {
-    margin-top: 64px;
-    padding-top: 32px;
-    border-top: 1px solid var(--color-border);
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
   }
 
   .cv-footer-copy {
-    font-size: 0.75rem;
-    color: var(--color-text-light);
-    letter-spacing: 0.04em;
+    font-size: clamp(14px, 13.629px + 0.0952vw, 15px);
+    color: var(--fg-muted);
   }
 
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 768px) {
-    .cv-page {
-      padding: 48px 24px 40px;
-    }
-
-    .cv-header { margin-bottom: 40px; }
-
-    .credit-card {
-      flex-direction: column;
-    }
-
-    .credit-card-image {
-      width: 100%;
-      min-height: 220px;
-    }
-
-    .credit-card[data-project="cya"] .credit-card-image {
-      background-position: center 10% !important;
-    }
-
-    .credit-card-details {
-      padding: 24px;
-    }
-
-    .credit-card-details h3 {
-      font-size: 1.1rem;
-    }
-
-    .cv-footer {
-      flex-direction: column;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .cv-divider { margin: 40px 0; }
+  @media (max-width: 767.98px) {
+    .cv-header { padding-block: 40px 36px; }
+    .credit-card { flex-direction: column; gap: 20px; padding-block: 28px; }
+    .credit-card-image { flex: none; width: 100%; }
   }
 
-  @media (max-width: 480px) {
-    .cv-page {
-      padding: 36px 16px 28px;
-    }
-
-    .cv-header { margin-bottom: 32px; }
-    .cv-back { margin-bottom: 32px; font-size: 0.78rem; }
-    .cv-intro { font-size: 0.95rem; }
-
-    .credit-card + .credit-card { margin-top: 16px; }
-
-    .credit-card-image {
-      min-height: 180px;
-    }
-
-    .credit-card-details {
-      padding: 16px;
-    }
-
-    .credit-card-details h3 {
-      font-size: 0.95rem;
-    }
-
-    .credit-card-details p {
-      font-size: 0.82rem;
-    }
-
-    .credit-card-meta { font-size: 0.75rem; margin-bottom: 8px; }
-    .credit-card-role { font-size: 0.68rem; }
-
-    .award-badge {
-      font-size: 0.6rem;
-      padding: 3px 7px;
-    }
-
-    .cv-divider { margin: 32px 0; }
-    .cv-footer { margin-top: 40px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 
-  /* Tiny phones (320px) */
-  @media (max-width: 360px) {
-    .cv-page { padding: 28px 12px 24px; }
-    .credit-card-details { padding: 14px; }
-    .credit-card-details h3 { font-size: 0.9rem; }
-    .credit-card-details p { font-size: 0.78rem; }
-  }
-
-  /* ============ DARK MODE ============ */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-bg: #1C1C1E;
-      --color-bg-warm: #2C2C2E;
-      --color-bg-dark: #000000;
-      --color-text: #F5F5F7;
-      --color-text-secondary: #D1D1D6;
-      --color-text-light: #98989D;
-      --color-text-on-dark: #F5F5F7;
-      --color-accent: #D4A843;
-      --color-accent-muted: #E8C563;
-      --color-accent-decorative: #D4A843;
-      --color-border: #3A3A3C;
-      --color-card: #2C2C2E;
-    }
-
-    .credit-card:hover {
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-    }
-
-    .award-badge {
-      background: rgba(212, 168, 67, 0.12);
-      border-color: rgba(212, 168, 67, 0.25);
-    }
+  @media (prefers-contrast: more) {
+    :root { --fg-muted: var(--white); --rule: var(--white); }
   }
 </style>
 </head>
 <body>
 
 <div class="cv-page">
-  <a href="index.html#foundation" class="cv-back">&larr; Back to Portfolio</a>
+  <a href="index.html#foundation" class="cv-back">Back to portfolio</a>
 
   <header class="cv-header">
-    <div class="section-label">Cinematography & Storytelling</div>
+    <h1 class="section-label">Cinematography &amp; Storytelling</h1>
     <p class="cv-intro">A few of my favorite projects.</p>
   </header>
 
@@ -374,11 +215,11 @@
       <div class="credit-card-details">
         <div class="credit-card-role">Performance Capture Video Lead</div>
         <h3>The Last of Us Part II</h3>
-        <div class="credit-card-meta">Naughty Dog · Sony Interactive Entertainment · 2020</div>
+        <div class="credit-card-meta">Naughty Dog, Sony Interactive Entertainment, 2020</div>
         <p>Led performance capture video on one of the most critically acclaimed games in history, working with director Neil Druckmann to capture the performances that redefined interactive storytelling.</p>
         <div class="credit-card-awards">
           <span class="award-badge">326 Game of the Year Awards</span>
-          <span class="award-badge">7 Wins — The Game Awards</span>
+          <span class="award-badge">7 Wins: The Game Awards</span>
         </div>
       </div>
     </div>
@@ -389,11 +230,11 @@
       <div class="credit-card-details">
         <div class="credit-card-role">Performance Capture Video Lead</div>
         <h3>God of War</h3>
-        <div class="credit-card-meta">Santa Monica Studio · Sony Interactive Entertainment · 2018</div>
+        <div class="credit-card-meta">Santa Monica Studio, Sony Interactive Entertainment, 2018</div>
         <p>Led video capture on the franchise's genre-redefining entry, working alongside director Cory Barlog to translate raw motion capture performances into cinematic sequences.</p>
         <div class="credit-card-awards">
-          <span class="award-badge">Game of the Year — The Game Awards</span>
-          <span class="award-badge">BAFTA · DICE · GDC</span>
+          <span class="award-badge">Game of the Year: The Game Awards</span>
+          <span class="award-badge">BAFTA, DICE, GDC</span>
         </div>
       </div>
     </div>
@@ -404,11 +245,11 @@
       <div class="credit-card-details">
         <div class="credit-card-role">Performance Capture Video Lead</div>
         <h3>Uncharted 4: A Thief's End</h3>
-        <div class="credit-card-meta">Naughty Dog · Sony Interactive Entertainment · 2016</div>
+        <div class="credit-card-meta">Naughty Dog, Sony Interactive Entertainment, 2016</div>
         <p>Led performance capture video on the franchise's critically acclaimed conclusion, helping translate Naughty Dog's signature cinematic ambition into the most awarded game of 2016.</p>
         <div class="credit-card-awards">
-          <span class="award-badge">Game of the Year — BAFTA</span>
-          <span class="award-badge">Game of the Year — SXSW</span>
+          <span class="award-badge">Game of the Year: BAFTA</span>
+          <span class="award-badge">Game of the Year: SXSW</span>
         </div>
       </div>
     </div>
@@ -419,8 +260,8 @@
       <div class="credit-card-details">
         <div class="credit-card-role">Performance Capture Video Lead</div>
         <h3>Carne y Arena</h3>
-        <div class="credit-card-meta">Directed by Alejandro González Iñárritu · 2017</div>
-        <p>Contributed performance capture video to Iñárritu's groundbreaking virtual reality installation — the first VR work ever presented at the Cannes Film Festival.</p>
+        <div class="credit-card-meta">Directed by Alejandro González Iñárritu, 2017</div>
+        <p>Contributed performance capture video to Iñárritu's groundbreaking virtual reality installation; the first VR work ever presented at the Cannes Film Festival.</p>
         <div class="credit-card-awards">
           <span class="award-badge">Special Achievement Academy Award</span>
         </div>
@@ -433,10 +274,10 @@
       <div class="credit-card-details">
         <div class="credit-card-role">Camera Operator / Title Sequence DP</div>
         <h3>Counterpart</h3>
-        <div class="credit-card-meta">Created by Justin Marks · Starz · 2017–2019</div>
-        <p>Operated camera across the espionage thriller and served as Director of Photography on the main title sequence — the Emmy-winning titles that set the visual tone for J.K. Simmons' acclaimed dual performance.</p>
+        <div class="credit-card-meta">Created by Justin Marks, Starz, 2017 to 2019</div>
+        <p>Operated camera across the espionage thriller and served as Director of Photography on the main title sequence, the Emmy-winning titles that set the visual tone for J.K. Simmons' acclaimed dual performance.</p>
         <div class="credit-card-awards">
-          <span class="award-badge">Emmy — Best Main Title Design</span>
+          <span class="award-badge">Emmy: Best Main Title Design</span>
         </div>
       </div>
     </div>
@@ -447,8 +288,8 @@
       <div class="credit-card-details">
         <div class="credit-card-role">A Camera Operator</div>
         <h3>Bone Tomahawk</h3>
-        <div class="credit-card-meta">Directed by S. Craig Zahler · 2015</div>
-        <p>Operated A-camera on Zahler's debut feature — a genre-defying horror-western starring Kurt Russell that has since become a cult classic.</p>
+        <div class="credit-card-meta">Directed by S. Craig Zahler, 2015</div>
+        <p>Operated A-camera on Zahler's debut feature, a genre-defying horror-western starring Kurt Russell that has since become a cult classic.</p>
         <div class="credit-card-awards">
           <span class="award-badge">Saturn Award Nominee</span>
         </div>
@@ -460,8 +301,8 @@
       </div>
       <div class="credit-card-details">
         <div class="credit-card-role">2nd Unit Director of Photography</div>
-        <h3>Love — Season 2</h3>
-        <div class="credit-card-meta">Created by Judd Apatow · Netflix · 2017</div>
+        <h3>Love, Season 2</h3>
+        <div class="credit-card-meta">Created by Judd Apatow, Netflix, 2017</div>
         <p>Shot second unit on the acclaimed romantic comedy series, bringing cinematic texture to Apatow's signature naturalistic storytelling.</p>
         <div class="credit-card-awards">
           <span class="award-badge">94% Rotten Tomatoes</span>
@@ -471,7 +312,7 @@
   </main>
 
   <div class="cv-footer">
-    <a href="index.html#foundation" class="cv-back">&larr; Back to Portfolio</a>
+    <a href="index.html#foundation" class="cv-back">Back to portfolio</a>
     <span class="cv-footer-copy">&copy; 2026 Jonathan Bruno</span>
   </div>
 </div>
