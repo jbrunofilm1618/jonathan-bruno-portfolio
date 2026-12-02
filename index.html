@@ -959,6 +959,8 @@
 
   .btn {
     display: inline-block;
+    font-family: var(--font-body);
+    background: none;
     font-size: 0.82rem;
     font-weight: 400;
     letter-spacing: 0.1em;
@@ -1488,69 +1490,104 @@
     min-height: 1.2em;
   }
 
-  /* ============ CINEMATOGRAPHY REEL MODAL ============ */
-  .reel-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 500;
-    background: rgba(0, 0, 0, 0.92);
+  /* ============ FILM PLAYER ============ */
+  .film-dialog {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 40px;
+    border: none;
+    background: rgba(0, 0, 0, 0.94);
+    color: #F7F5F2;
+    overflow-y: auto;
+  }
+
+  .film-dialog[open] {
+    display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px;
   }
 
-  .reel-modal.open {
-    display: flex;
+  .film-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.94);
   }
 
-  .reel-modal-inner {
+  .film-dialog-inner {
     width: 100%;
     max-width: 1100px;
-    position: relative;
+    margin: auto;
   }
 
-  .reel-modal-close {
-    position: absolute;
-    top: -44px;
-    right: 0;
+  .film-dialog-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .film-dialog-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: #F7F5F2;
+  }
+
+  .film-dialog-close {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 10px 18px;
     background: none;
-    border: none;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 1.5rem;
+    border: 1px solid rgba(247, 245, 242, 0.4);
+    border-radius: 4px;
+    color: #F7F5F2;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     cursor: pointer;
-    padding: 4px 8px;
-    transition: color 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
   }
 
-  .reel-modal-close:hover {
-    color: #fff;
+  .film-dialog-close:hover {
+    background: #F7F5F2;
+    color: #1A1A1A;
   }
 
-  .reel-modal-player {
-    position: relative;
-    width: 100%;
-    padding-bottom: 56.25%;
+  .film-dialog-tabs {
+    margin-bottom: 16px;
+  }
+
+  /* --film-ratio is set per film (width / height), so wide and standard
+     films both fill the space without bars. */
+  .film-dialog-player {
+    --film-ratio: 1.7778;
+    width: min(100%, calc((100vh - 220px) * var(--film-ratio)));
+    width: min(100%, calc((100dvh - 220px) * var(--film-ratio)));
+    aspect-ratio: var(--film-ratio);
+    margin: 0 auto;
     border-radius: 8px;
     overflow: hidden;
     background: #000;
   }
 
-  .reel-modal-player iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
+  .film-dialog-player iframe {
+    display: block;
     width: 100%;
     height: 100%;
     border: none;
   }
 
   @media (max-width: 768px) {
-    .reel-modal { padding: 20px; }
-    .reel-modal-close { top: -36px; font-size: 1.2rem; }
+    .film-dialog { padding: 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .film-dialog { padding: 12px; }
+    .film-dialog-title { font-size: 1rem; }
   }
 
   @media (max-width: 768px) {
@@ -2188,9 +2225,6 @@
     .a11y-toggle { bottom: 16px; right: 16px; }
     .a11y-panel { bottom: 72px; right: 16px; width: 240px; padding: 20px; }
 
-    /* Reel modal */
-    .reel-modal { padding: 20px; }
-    .reel-modal-close { top: -36px; font-size: 1.2rem; }
   }
 
   @media (max-width: 480px) {
@@ -2274,9 +2308,6 @@
     .a11y-toggle { bottom: 12px; right: 12px; width: 40px; height: 40px; font-size: 1rem; }
     .a11y-panel { bottom: 64px; right: 12px; left: 12px; width: auto; padding: 16px; }
 
-    /* Reel modal tighter on small phones */
-    .reel-modal { padding: 12px; }
-    .reel-modal-close { top: -32px; font-size: 1.1rem; }
   }
 
   /* Tiny phones (320px) */
@@ -2635,7 +2666,7 @@
         <span class="credit-role">BFA, Cinematography</span>
       </div>
       <div class="foundation-buttons">
-        <a href="#" class="btn btn-accent" onclick="openReel(); return false;">View Cinematography Reel →</a>
+        <button type="button" class="btn btn-accent" data-film="reel" data-film-title="Cinematography reel">View cinematography reel</button>
         <a href="https://imdb.com/name/nm2629267" class="btn btn-accent" target="_blank">View IMDb Credits →</a>
         <a href="#" class="btn btn-dark" onclick="toggleCredits(); return false;" id="creditsToggleBtn">View Credits ↓</a>
       </div>
@@ -2725,15 +2756,17 @@
   </div>
 </section>
 
-<!-- CINEMATOGRAPHY REEL MODAL -->
-<div class="reel-modal" id="reelModal">
-  <div class="reel-modal-inner">
-    <button class="reel-modal-close" onclick="closeReel()" aria-label="Close reel">✕</button>
-    <div class="reel-modal-player">
-      <iframe id="reelPlayer" src="" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+<!-- FILM PLAYER -->
+<dialog class="film-dialog" id="filmDialog" aria-labelledby="filmDialogTitle">
+  <div class="film-dialog-inner">
+    <div class="film-dialog-bar">
+      <h2 class="film-dialog-title" id="filmDialogTitle"></h2>
+      <button type="button" class="film-dialog-close" id="filmDialogClose">Close</button>
     </div>
+    <div class="card-video-nav film-dialog-tabs" id="filmDialogTabs" hidden></div>
+    <div class="film-dialog-player" id="filmDialogPlayer"></div>
   </div>
-</div>
+</dialog>
 
 <!-- RESUME INQUIRY MODAL -->
 <div class="resume-modal" id="resumeModal">
@@ -2943,31 +2976,132 @@
     }
   }
 
-  // Cinematography reel modal
-  function openReel() {
-    const modal = document.getElementById('reelModal');
-    const player = document.getElementById('reelPlayer');
-    player.src = 'https://player.vimeo.com/video/107436067?autoplay=1';
-    modal.classList.add('open');
+  // Films. Same shape as the workData object on hellointrepid.com, so the two
+  // sites can be kept in step: key: [{ label, id, h, ar }]. id and h are the
+  // Vimeo id and privacy hash; ar is width / height and defaults to 16:9.
+  // A film with an empty id is not wired yet and its buttons stay hidden.
+  const FILMS = {
+    reel: [{ label: 'Cinematography reel', id: '107436067', h: '', ar: 1.608 }],
+    nyquis: [{ label: 'Launch film', id: '1232836589', h: '81c5990b81', ar: 2.39 }],
+    ocean: [{ label: 'Customer film', id: '1203674636', h: '6f9b63d43a', ar: 2.84 }],
+    familiagrove: [{ label: 'Brand film', id: '1225389527', h: '9fc9e5836c' }],
+    yoshi: [
+      { label: 'Investor launch', id: '1171159293', h: '30bfc2dede' },
+      { label: 'Growth', id: '1171159342', h: 'd68c4f22ff' },
+      { label: 'Fleet', id: '1171173666', h: 'bfc71605b6' }
+    ],
+    booksy: [
+      { label: 'Barber Nas', id: '1171159350', h: 'c49a08b92a' },
+      { label: 'Yashira Hiraldo', id: '1171159415', h: '3cb940e2f4' }
+    ],
+    tacobell: [
+      { label: 'Davante Adams: Moving Day', id: '1171163774', h: '20e53930fc' },
+      { label: 'Perfect Bite Nachos', id: '1171163754', h: '3daf07baed' },
+      { label: 'Trio Cravings', id: '1171163630', h: '20a921144c' },
+      { label: 'Burrito Cravings', id: '1171163685', h: '3729211c2a' },
+      { label: 'Stackers Maker Booth', id: '1171163737', h: '650d274426' },
+      { label: 'Lowrider: Street Chalupa', id: '1171163714', h: '3de2c22018' }
+    ],
+    'apple-program-launch': [{ label: 'Premium Partner Program Announcement', id: '1229300610', h: '' }],
+    'apple-estelle': [{ label: 'Estelle', id: '1174985686', h: '', ar: 2.39 }],
+    'apple-andres': [{ label: 'Andres', id: '1174985044', h: 'f78ed74998', ar: 2.39 }],
+    'apple-family': [{ label: 'Family', id: '1205862810', h: 'ee1dea854b' }],
+    'apple-coffee': [{ label: 'Coffee', id: '1205853935', h: '28b1d4811d' }],
+    'apple-music': [{ label: 'Music', id: '1205871692', h: '8398acfbfb' }]
+  };
+
+  // Film player: one dialog for every film on the page. The Vimeo frame is
+  // built when a film opens and removed when it closes, so nothing loads
+  // from Vimeo until someone asks for a film.
+  const filmDialog = document.getElementById('filmDialog');
+  const filmTitle = document.getElementById('filmDialogTitle');
+  const filmTabs = document.getElementById('filmDialogTabs');
+  const filmPlayer = document.getElementById('filmDialogPlayer');
+  let filmTrigger = null;
+
+  function filmUrl(clip) {
+    const params = new URLSearchParams();
+    if (clip.h) params.set('h', clip.h);
+    params.set('title', '0');
+    params.set('byline', '0');
+    params.set('portrait', '0');
+    params.set('badge', '0');
+    const stillOnly = document.body.classList.contains('reduce-motion') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!stillOnly) params.set('autoplay', '1');
+    return 'https://player.vimeo.com/video/' + clip.id + '?' + params.toString();
+  }
+
+  function showFilm(clips, index) {
+    const clip = clips[index];
+    filmPlayer.style.setProperty('--film-ratio', String(clip.ar || 16 / 9));
+    const frame = document.createElement('iframe');
+    frame.src = filmUrl(clip);
+    frame.title = filmTitle.textContent + (clips.length > 1 ? ': ' + clip.label : '');
+    frame.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media';
+    frame.allowFullscreen = true;
+    filmPlayer.replaceChildren(frame);
+    filmTabs.querySelectorAll('button').forEach((tab, i) => {
+      tab.classList.toggle('active', i === index);
+      tab.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+    });
+  }
+
+  function openFilm(key, title, trigger) {
+    const clips = FILMS[key];
+    if (!clips || !clips.length || !clips[0].id) return;
+    filmTrigger = trigger || null;
+    filmTitle.textContent = title || clips[0].label;
+    filmTabs.replaceChildren();
+    filmTabs.hidden = clips.length < 2;
+    if (clips.length > 1) {
+      clips.forEach((clip, i) => {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.textContent = clip.label;
+        tab.addEventListener('click', () => showFilm(clips, i));
+        filmTabs.appendChild(tab);
+      });
+    }
+    showFilm(clips, 0);
+    if (typeof filmDialog.showModal === 'function') filmDialog.showModal();
+    else filmDialog.setAttribute('open', '');
     document.body.style.overflow = 'hidden';
   }
 
-  function closeReel() {
-    const modal = document.getElementById('reelModal');
-    const player = document.getElementById('reelPlayer');
-    player.src = '';
-    modal.classList.remove('open');
-    document.body.style.overflow = '';
+  function closeFilm() {
+    if (typeof filmDialog.close === 'function') filmDialog.close();
+    else { filmDialog.removeAttribute('open'); filmDialog.dispatchEvent(new Event('close')); }
   }
 
-  // Close reel on escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeReel();
+  filmDialog.addEventListener('close', () => {
+    filmPlayer.replaceChildren();
+    document.body.style.overflow = '';
+    if (filmTrigger && typeof filmTrigger.focus === 'function') filmTrigger.focus();
+    filmTrigger = null;
   });
 
-  // Close reel on clicking backdrop
-  document.getElementById('reelModal').addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) closeReel();
+  // Clicking the dark surround closes the player
+  filmDialog.addEventListener('click', (e) => {
+    if (e.target === filmDialog) closeFilm();
+  });
+
+  document.getElementById('filmDialogClose').addEventListener('click', closeFilm);
+
+  // Anything carrying data-film opens that film
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-film]');
+    if (!trigger) return;
+    e.preventDefault();
+    openFilm(trigger.dataset.film, trigger.dataset.filmTitle, trigger);
+  });
+
+  // A film that is not wired yet shows no button
+  document.querySelectorAll('[data-film]').forEach((el) => {
+    const clips = FILMS[el.dataset.film];
+    if (clips && clips[0] && clips[0].id) return;
+    if (el.matches('button, a')) el.hidden = true;
+    else el.removeAttribute('data-film');
   });
 
   // Expandable work cards
