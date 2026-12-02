@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q516M4SWC6"></script>
@@ -9,16 +9,15 @@
   gtag('js', new Date());
   gtag('config', 'G-Q516M4SWC6');
 </script>
-<script>document.documentElement.classList.remove('no-js');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
-<meta name="supported-color-schemes" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <title>Jonathan Bruno | Founder &amp; Creative Director, Intrepid Media</title>
-<meta name="description" content="Jonathan Bruno is the founder and creative director of Intrepid Media. Built on set, sharpened at Apple; now helping founders build brands and bring them to market.">
+<meta name="description" content="Jonathan Bruno is the founder and creative director of Intrepid Media. Forged on set, sharpened at Apple; now helping founders build brands and bring them to market.">
 <link rel="canonical" href="https://www.jonathan-bruno.com/">
 <meta property="og:title" content="Jonathan Bruno | Founder &amp; Creative Director, Intrepid Media">
-<meta property="og:description" content="Built on set. Sharpened at Apple. Now helping founders build brands and bring them to market.">
+<meta property="og:description" content="Forged on set. Sharpened at Apple. Now helping founders build brands and bring them to market.">
 <meta property="og:image" content="https://www.jonathan-bruno.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,1236 +25,570 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jonathan Bruno | Founder &amp; Creative Director, Intrepid Media">
-<meta name="twitter:description" content="Built on set. Sharpened at Apple. Now helping founders build brands and bring them to market.">
+<meta name="twitter:description" content="Forged on set. Sharpened at Apple. Now helping founders build brands and bring them to market.">
 <meta name="twitter:image" content="https://www.jonathan-bruno.com/og-image.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A1A1A'/%3E%3Ctext x='3' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%238B6914'%3EJB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='%23E6FD71'%3EJB%3C/text%3E%3C/svg%3E">
+<!-- Degular, from the Intrepid Media Adobe Fonts kit; Bricolage Grotesque only if Adobe is unreachable -->
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="preconnect" href="https://p.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/lpq2gad.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
 <style>
+  /* Screening Room. Colors, type sizes, and spacing are the Intrepid Media
+     kit's values written as plain CSS: black ground, white type, one lime. */
   :root {
-    color-scheme: light dark;
-    --color-bg: #F7F5F2;
-    --color-bg-warm: #EFEAE4;
-    --color-bg-dark: #1A1A1A;
-    --color-text: #1A1A1A;
-    --color-text-secondary: #3D3A36;
-    --color-text-light: #6B665F;
-    --color-text-on-dark: #F7F5F2;
-    --color-accent: #8B6914;
-    --color-accent-muted: #D4A843;
-    --color-accent-decorative: #B8860B;
-    --color-border: #D6D0C8;
-    --color-card: #FFFFFF;
-    --font-display: 'DM Serif Display', Georgia, serif;
-    --font-body: 'DM Sans', -apple-system, sans-serif;
-    --max-width: 860px;
-    --section-padding: clamp(80px, 10vw, 140px);
+    color-scheme: dark;
+    --black: #000000;
+    --white: #FFFFFF;
+    --lime: #E6FD71;
+    --gray-300: #C8C8C8;
+    --gray-400: #9A9A9A;
+    --gray-700: #3D3D3D;
+    --gray-900: #1A1A1A;
+
+    --bg: var(--black);
+    --fg: var(--white);
+    --fg-muted: var(--gray-400);
+    --rule: var(--gray-700);
+    --accent: var(--lime);
+    --panel: var(--gray-900);
+
+    --font: "degular-variable", "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --margin: 48px;
+    --section: 128px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --text-scale: 1;
+  }
+
+  @media (max-width: 767.98px) {
+    :root {
+      --margin: 16px;
+      --section: 72px;
+    }
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   html {
     scroll-behavior: smooth;
-    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    font-family: var(--font-body);
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    line-height: 1.7;
-    font-weight: 300;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: calc(clamp(16px, 15.257px + 0.1905vw, 18px) * var(--text-scale));
+    font-weight: 400;
+    line-height: 1.5;
+    font-variation-settings: "opsz" 14;
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
   }
 
   ::selection {
-    background: var(--color-accent-muted);
-    color: var(--color-bg);
+    background: var(--lime);
+    color: var(--black);
   }
 
-  /* ============ NAV ============ */
-  nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    padding: 20px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(247, 245, 242, 0.65);
-    backdrop-filter: blur(10px) saturate(1.2) brightness(0.95);
-    -webkit-backdrop-filter: blur(10px) saturate(1.2) brightness(0.95);
-    border-bottom: none;
-    box-shadow: none;
-    transition: top 0.3s ease;
+  img { display: block; max-width: 100%; }
+
+  a { color: inherit; }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
   }
 
-  nav::after {
-    content: '';
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .visually-hidden {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -40px;
-    height: 40px;
-    background: linear-gradient(to bottom, rgba(247, 245, 242, 0.6), rgba(247, 245, 242, 0));
-    pointer-events: none;
-  }
-
-  body.mobile-menu-open {
+    width: 1px;
+    height: 1px;
     overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
-  body.mobile-menu-open nav {
-    z-index: 300;
-    top: 0;
+  /* ============ TYPE ROLES ============ */
+  .t-headline-xl {
+    font-size: clamp(64px, 34.286px + 7.619vw, 144px);
+    font-weight: 200;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    word-spacing: 0.06em;
+    font-variation-settings: "opsz" 72;
   }
 
-  nav .nav-name {
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    letter-spacing: 0.02em;
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  nav .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-
-  nav .nav-links a {
-    font-size: 0.82rem;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-text-secondary);
-    text-decoration: none;
-    transition: color 0.3s ease;
-  }
-
-  nav .nav-links a:hover {
-    color: var(--color-text);
-  }
-
-  /* ============ MOBILE MENU ============ */
-  .nav-mobile-actions {
-    display: none;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .nav-cta-mobile {
-    display: none;
-  }
-
-  .nav-cta-btn-mobile {
-    background: var(--color-accent);
-    color: var(--color-bg);
-    border: none;
-    font-family: var(--font-body);
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 6px 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-
-  .nav-cta-btn-mobile:hover {
-    background: var(--color-accent-muted);
-  }
-
-  .nav-hamburger {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-    z-index: 260;
-  }
-
-  .nav-hamburger span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--color-text);
-    margin: 5px 0;
-    transition: all 0.3s ease;
-  }
-
-  .nav-hamburger.open span:nth-child(1) {
-    transform: rotate(45deg) translate(5px, 5px);
-  }
-
-  .nav-hamburger.open span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .nav-hamburger.open span:nth-child(3) {
-    transform: rotate(-45deg) translate(5px, -5px);
-  }
-
-  @media (max-width: 900px) {
-    .nav-mobile-actions {
-      display: flex;
-    }
-
-    .nav-cta-mobile {
-      display: block;
-    }
-
-    .nav-hamburger {
-      display: block;
-    }
-
-    /* When mobile menu is open, expand nav to full-screen overlay.
-       backdrop-filter on nav creates a containing block that breaks
-       position:fixed on children, so we remove it and go solid. */
-    body.mobile-menu-open nav {
-      top: 0;
-      bottom: 0;
-      background: var(--color-bg);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-
-    nav .nav-links {
-      display: none;
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--color-bg);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 28px;
-      z-index: 250;
-      padding: 0;
-    }
-
-    nav .nav-links.mobile-open {
-      display: flex;
-    }
-
-    nav .nav-links a {
-      font-size: 1.1rem;
-      letter-spacing: 0.12em;
-    }
-
-    nav .nav-links li {
-      list-style: none;
-    }
-
-    .nav-cta-btn {
-      font-size: 0.85rem;
-      padding: 10px 24px;
-    }
-
-    .nav-cta-wrap {
-      display: none;
-    }
-
-  }
-
-  /* ============ NAV INTREPID LINK ============ */
-  .nav-cta-wrap {
-    position: relative;
-  }
-
-  .nav-cta-btn {
-    background: var(--color-accent);
-    color: var(--color-bg);
-    border: none;
-    font-family: var(--font-body);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 6px 14px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-
-  .nav-cta-btn:hover {
-    background: var(--color-accent-muted);
-  }
-
-  nav .nav-links a.nav-cta-btn,
-  nav .nav-links a.nav-cta-btn:hover,
-  .nav-cta-btn-mobile {
-    display: inline-block;
-    color: var(--color-bg);
-    text-decoration: none;
-  }
-
-  nav .nav-links a.nav-cta-btn {
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-  }
-
-  /* ============ RESUME INQUIRY MODAL ============ */
-  .resume-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 500;
-    background: rgba(0, 0, 0, 0.85);
-    align-items: center;
-    justify-content: center;
-    padding: 40px;
-  }
-
-  .resume-modal.open {
-    display: flex;
-  }
-
-  .resume-modal-inner {
-    width: 100%;
-    max-width: 480px;
-    max-height: calc(100vh - 40px);
-    overflow-y: auto;
-    background: var(--color-bg);
-    border-radius: 10px;
-    padding: 40px 36px 36px;
-    position: relative;
-  }
-
-  .resume-modal-close {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    background: none;
-    border: none;
-    color: var(--color-text-light);
-    font-size: 1.4rem;
-    cursor: pointer;
-    padding: 4px 8px;
-    transition: color 0.2s ease;
+  .t-headline-l {
+    font-size: clamp(44px, 27.657px + 4.1905vw, 88px);
+    font-weight: 300;
     line-height: 1;
+    letter-spacing: -0.025em;
+    word-spacing: 0.05em;
+    font-variation-settings: "opsz" 72;
   }
 
-  .resume-modal-close:hover {
-    color: var(--color-text);
+  .t-headline-m {
+    font-size: clamp(32px, 23.086px + 2.2857vw, 56px);
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    word-spacing: 0.03em;
+    font-variation-settings: "opsz" 72;
   }
 
-  .resume-modal-title {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    color: var(--color-text);
-    margin-bottom: 6px;
+  .t-headline-s {
+    font-size: clamp(26px, 20.8px + 1.3333vw, 40px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    font-variation-settings: "opsz" 72;
   }
 
-  .resume-modal-subtitle {
-    font-size: 0.85rem;
-    color: var(--color-text-light);
-    margin-bottom: 28px;
+  .t-lead {
+    font-size: calc(clamp(22px, 18.286px + 0.9524vw, 32px) * var(--text-scale));
+    font-weight: 300;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+
+  .t-body-l {
+    font-size: calc(clamp(18px, 15.771px + 0.5714vw, 24px) * var(--text-scale));
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+
+  .t-body {
+    font-size: calc(clamp(16px, 15.257px + 0.1905vw, 18px) * var(--text-scale));
     line-height: 1.5;
   }
 
-  .resume-form-group {
-    margin-bottom: 18px;
+  .t-caption {
+    font-size: calc(clamp(14px, 13.629px + 0.0952vw, 15px) * var(--text-scale));
+    line-height: 1.4;
   }
 
-  .resume-form-group label {
-    display: block;
-    font-size: 0.72rem;
+  .t-label {
+    font-size: calc(clamp(13px, 12.629px + 0.0952vw, 14px) * var(--text-scale));
     font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-text-secondary);
-    margin-bottom: 6px;
-  }
-
-  .resume-form-group input,
-  .resume-form-group textarea {
-    width: 100%;
-    padding: 10px 14px;
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    color: var(--color-text);
-    background: var(--color-bg-warm);
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    transition: border-color 0.2s ease;
-    outline: none;
-  }
-
-  .resume-form-group input:focus,
-  .resume-form-group textarea:focus {
-    border-color: var(--color-accent);
-  }
-
-  .resume-form-group textarea {
-    resize: vertical;
-    min-height: 70px;
-  }
-
-  .resume-form-row {
-    display: flex;
-    gap: 14px;
-  }
-
-  .resume-form-row .resume-form-group {
-    flex: 1;
-  }
-
-  .resume-form-submit {
-    width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    background: var(--color-accent);
-    color: var(--color-bg);
-    border: none;
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-
-  .resume-form-submit:hover {
-    background: var(--color-accent-muted);
-  }
-
-  /* ============ HERO ============ */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 140px 40px 100px;
-    max-width: var(--max-width);
-    margin: 0 auto;
-  }
-
-  .hero-label {
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: 24px;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeUp 0.8s ease 0.2s forwards;
-  }
-
-  .hero h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2.8rem, 5.5vw, 4.2rem);
-    font-weight: 400;
-    line-height: 1.15;
-    color: var(--color-text);
-    margin-bottom: 32px;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeUp 0.8s ease 0.4s forwards;
-  }
-
-  .hero-sub {
-    font-size: 1.15rem;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--color-text-secondary);
-    max-width: 580px;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeUp 0.8s ease 0.6s forwards;
-  }
-
-  .hero-line {
-    width: 60px;
-    height: 1px;
-    background: var(--color-accent);
-    margin-top: 48px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease 0.8s forwards;
-  }
-
-  /* ============ SECTIONS ============ */
-  section {
-    padding: var(--section-padding) 40px;
-  }
-
-  .section-inner {
-    max-width: var(--max-width);
-    margin: 0 auto;
-  }
-
-  .section-label {
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: 16px;
-  }
-
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-    font-weight: 400;
-    line-height: 1.25;
-    color: var(--color-text);
-    margin-bottom: 48px;
-  }
-
-  /* ============ ABOUT ============ */
-  .about-section {
-    background: var(--color-bg-warm);
-  }
-
-  .about-section p {
-    font-size: 1.05rem;
-    line-height: 1.85;
-    color: var(--color-text-secondary);
-    max-width: 640px;
-    margin-bottom: 24px;
-    font-weight: 300;
-  }
-
-  .about-section .btn {
-    margin-top: 16px;
-  }
-
-  /* ============ WORK ============ */
-  .work-section {
-    background: var(--color-bg-warm);
-  }
-
-  .work-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-top: 48px;
-  }
-
-  .work-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .card-still {
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: var(--color-bg-warm);
-  }
-
-  .card-still[data-film] {
-    cursor: pointer;
-  }
-
-  .card-still img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-  }
-
-  .card-still-high img {
-    object-position: center 30%;
-  }
-
-  .work-card:hover .card-still img {
-    transform: scale(1.03);
-  }
-
-  .card-body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 28px 32px 30px;
-  }
-
-  .work-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
-  }
-
-  .work-card .card-role {
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: 12px;
-  }
-
-  .work-card h3 {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 400;
-    color: var(--color-text);
-    margin-bottom: 12px;
-  }
-
-  .work-card p {
-    font-size: 0.92rem;
-    line-height: 1.7;
-    color: var(--color-text-secondary);
-    margin-bottom: 16px;
-  }
-
-  .work-card .card-tags {
-    font-size: 0.82rem;
-    font-style: italic;
-    color: var(--color-text-light);
-    margin-bottom: 8px;
-  }
-
-  /* ============ APPLE SECTION ============ */
-  .apple-section {
-    background: var(--color-bg-dark);
-    color: var(--color-text-on-dark);
-  }
-
-  .apple-section .section-label {
-    color: var(--color-accent-muted);
-  }
-
-  .apple-section .section-title {
-    color: var(--color-text-on-dark);
-  }
-
-  .apple-section p {
-    font-size: 1.05rem;
-    line-height: 1.85;
-    color: rgba(247, 245, 242, 0.78);
-    max-width: 600px;
-    margin-bottom: 16px;
-  }
-
-  .apple-section .apple-credit {
-    font-size: 0.92rem;
-    color: rgba(247, 245, 242, 0.62);
-    margin-bottom: 0;
-  }
-
-  .apple-intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: center;
-    margin-bottom: 64px;
-  }
-
-  .apple-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
-  }
-
-  .apple-group {
-    margin-bottom: 40px;
-  }
-
-  .apple-group-title {
-    font-family: var(--font-body);
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-accent-muted);
-    margin-bottom: 16px;
-  }
-
-  .apple-films {
-    display: grid;
-    gap: 20px;
-  }
-
-  .apple-films-2 {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .apple-films-3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .apple-film {
-    display: block;
-    width: 100%;
-    padding: 0;
-    background: none;
-    border: none;
-    text-align: left;
-    cursor: pointer;
-    color: var(--color-text-on-dark);
-    font-family: var(--font-body);
-  }
-
-  .apple-film-still {
-    display: block;
-    aspect-ratio: 2.39 / 1;
-    overflow: hidden;
-    border-radius: 6px;
-    background: #000;
-  }
-
-  .apple-film-still img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-  }
-
-  .apple-film:hover .apple-film-still img {
-    transform: scale(1.03);
-  }
-
-  .apple-film-name {
-    display: block;
-    margin-top: 12px;
-    font-family: var(--font-display);
-    font-size: 1.05rem;
     line-height: 1.3;
   }
 
-  .apple-film:hover .apple-film-name {
-    color: var(--color-accent-muted);
+  .muted { color: var(--fg-muted); }
+  .accent { color: var(--accent); }
+
+  /* ============ LAYOUT ============ */
+  .wrap { padding-inline: var(--margin); }
+
+  .section {
+    padding-block: var(--section);
+    border-top: 1px solid var(--rule);
   }
 
-  .apple-film:focus-visible {
-    outline: 2px solid var(--color-accent-muted);
-    outline-offset: 4px;
-  }
-
-  .apple-section .btn {
-    margin-top: 16px;
-  }
-
-  .btn {
-    display: inline-block;
-    font-family: var(--font-body);
-    background: none;
-    font-size: 0.82rem;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 14px 36px;
-    border: 1px solid;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    cursor: pointer;
-  }
-
-  .btn-light {
-    color: var(--color-text-on-dark);
-    border-color: rgba(247, 245, 242, 0.3);
-  }
-
-  .btn-light:hover {
-    background: var(--color-text-on-dark);
-    color: var(--color-bg-dark);
-  }
-
-  .btn-dark {
-    color: var(--color-text);
-    border-color: var(--color-border);
-  }
-
-  .btn-dark:hover {
-    background: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  /* ============ FOUNDATION ============ */
-  .foundation-section {
-    background: var(--color-bg);
-  }
-
-  .credit-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .credit-item .credit-title {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-style: italic;
-    color: var(--color-text);
-  }
-
-  .credit-item .credit-role {
-    font-size: 0.82rem;
-    color: var(--color-text-light);
-    white-space: nowrap;
-    margin-left: 16px;
-  }
-
-  .btn-accent {
-    color: var(--color-bg);
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-  }
-
-  .btn-accent:hover {
-    background: var(--color-accent-muted);
-    border-color: var(--color-accent-muted);
-  }
-
-  .foundation-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    max-width: 100%;
-  }
-
-  .credits-and-buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 48px;
-    margin-bottom: 48px;
-  }
-
-  .credits-and-buttons .foundation-buttons {
-    grid-column: 1 / -1;
-    margin-top: 36px;
-    margin-bottom: 0;
-  }
-
-  /* ============ CINEMATOGRAPHY CV CARDS ============ */
-  .credits-expand-section {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1), margin 0.4s ease;
-    margin-top: 0;
-  }
-
-  .credits-expand-section.open {
-    max-height: 3000px;
-    margin-top: 48px;
-  }
-
-  .credit-card {
-    display: flex;
-    gap: 0;
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .credit-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
-  }
-
-  .credit-card + .credit-card {
-    margin-top: 20px;
-  }
-
-  .credit-card-image {
-    width: 280px;
-    min-height: 200px;
-    flex-shrink: 0;
-    background: var(--color-bg-warm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-size: cover;
-    background-position: center;
-  }
-
-  .credit-card-details {
-    padding: 28px 32px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .credit-card-role {
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: 6px;
-  }
-
-  .credit-card-details h3 {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 400;
-    color: var(--color-text);
-    margin-bottom: 6px;
-  }
-
-  .credit-card-meta {
-    font-size: 0.82rem;
-    color: var(--color-text-light);
-    margin-bottom: 12px;
-  }
-
-  .credit-card-details p {
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: var(--color-text-secondary);
-    margin-bottom: 14px;
-    font-weight: 300;
-  }
-
-  .credit-card-awards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .award-badge {
-    display: inline-block;
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    background: rgba(139, 105, 20, 0.08);
-    border: 1px solid rgba(139, 105, 20, 0.2);
-    padding: 4px 10px;
-    border-radius: 3px;
-  }
-
-  .credits-view-all {
-    text-align: center;
-    margin-top: 32px;
-  }
-
-  @media (max-width: 768px) {
-    .credit-card {
-      flex-direction: column;
-    }
-
-    .credit-card-image {
-      width: 100%;
-      min-height: 220px;
-    }
-
-    .credit-card[data-project="cya"] .credit-card-image {
-      background-position: center 10% !important;
-    }
-
-    .credit-card-details {
-      padding: 24px;
-    }
-
-    .credit-card-details h3 {
-      font-size: 1.1rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .credit-card-image {
-      min-height: 180px;
-    }
-
-    .credit-card-details {
-      padding: 20px;
-    }
-
-    .credit-card-details h3 {
-      font-size: 1rem;
-    }
-
-    .credit-card-details p {
-      font-size: 0.85rem;
-    }
-
-    .award-badge {
-      font-size: 0.62rem;
-      padding: 3px 8px;
-    }
-  }
-
-  /* ============ EXPANDABLE WORK CARDS ============ */
-
-  .work-card .card-toggle {
+  /* Text links: lime for the film and primary actions, white for the rest */
+  .link {
     display: inline-flex;
     align-items: center;
-    align-self: flex-start;
     min-height: 44px;
-    font-size: 0.78rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  .link:hover { text-decoration-thickness: 2px; }
+
+  .link-accent { color: var(--accent); }
+
+  .link-quiet {
+    text-decoration: none;
+  }
+
+  .link-quiet:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  /* ============ SKIP LINK ============ */
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 300;
+    padding: 12px 24px;
+    background: var(--lime);
+    color: var(--black);
     font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-top: auto;
-    cursor: pointer;
-    background: none;
-    border: none;
-    border-bottom: 1px solid transparent;
-    padding: 0;
-    font-family: var(--font-body);
+    text-decoration: none;
+    transition: top 0.3s ease;
+  }
+
+  .skip-link:focus { top: 0; }
+
+  /* ============ HEADER ============ */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 32px;
+    padding-block: 16px;
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 28px;
+  }
+
+  .site-header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .site-nav a {
+    color: var(--fg-muted);
     transition: color 0.2s ease;
   }
 
-  .work-card .card-toggle:hover {
-    color: var(--color-text);
-  }
+  .site-nav a:hover { color: var(--fg); }
 
-  .pura-actions {
-    margin-top: auto;
-  }
-
-  .pura-actions .card-toggle {
-    margin-top: 0;
-  }
-
-  .work-card.expanded {
-    grid-column: 1 / -1;
-    max-width: 100%;
-  }
-
-  .card-expanded-content {
-    display: none;
-    margin-top: 24px;
-    padding-top: 24px;
-    border-top: 1px solid var(--color-border);
-    max-width: 860px;
-  }
-
-  .work-card.expanded .card-expanded-content {
-    display: block;
-  }
-
-  .card-video-nav {
+  /* ============ INTRO ============ */
+  .intro {
     display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
     flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 64px;
+    padding-block: 72px 56px;
   }
 
-  .card-video-nav button {
-    background: var(--color-bg-warm);
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    padding: 8px 16px;
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    color: var(--color-text-secondary);
-    cursor: pointer;
-    transition: all 0.2s ease;
+  .intro-side {
+    flex: 0 1 26em;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 14px;
   }
 
-  .card-video-nav button:hover {
-    border-color: var(--color-accent);
-    color: var(--color-text);
+  /* ============ FILMS ============ */
+  .film {
+    display: flex;
+    flex-direction: column;
   }
 
-  .card-video-nav button.active {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-bg);
-  }
-
-  .card-video-player {
-    position: relative;
-    width: 100%;
-    padding-bottom: 56.25%;
-    margin-bottom: 16px;
-    border-radius: 8px;
+  .film-still {
     overflow: hidden;
-    background: #000;
+    background: var(--panel);
+    aspect-ratio: var(--ratio, 16 / 9);
   }
 
-  .card-video-player iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
+  .film-still[data-film] { cursor: pointer; }
+
+  .film-still img {
     width: 100%;
     height: 100%;
-    border: none;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
   }
 
-  .card-video-title {
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    color: var(--color-text);
-    margin-bottom: 20px;
-  }
+  .film:hover .film-still img { transform: scale(1.02); }
 
-  /* ============ CONTACT ============ */
-  .contact-section {
-    background: var(--color-bg-warm);
-    text-align: center;
-  }
-
-  .contact-section .section-title {
-    margin-bottom: 12px;
-  }
-
-  .contact-subtitle {
-    font-size: 1.05rem;
-    color: var(--color-text-secondary);
-    margin-bottom: 36px;
-  }
-
-  .contact-cta {
-    margin-bottom: 32px;
-  }
-
-  .contact-info {
+  .film-caption {
     display: flex;
-    justify-content: center;
-    gap: 48px;
     flex-wrap: wrap;
-    margin-bottom: 40px;
-  }
-
-  .contact-info a {
-    font-size: 0.95rem;
-    color: var(--color-text);
-    text-decoration: none;
-    border-bottom: 1px solid var(--color-border);
-    padding-bottom: 2px;
-    transition: border-color 0.3s ease;
-  }
-
-  .contact-info a:hover {
-    border-color: var(--color-accent);
-  }
-
-  .contact-links {
-    display: flex;
-    justify-content: center;
     align-items: baseline;
-    gap: 32px;
+    gap: 12px 48px;
+    padding-block: 24px 80px;
   }
 
-  .contact-links a,
-  .contact-links button {
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    font-family: var(--font-body);
-    font-size: 0.78rem;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-text-light);
-    text-decoration: none;
-    transition: color 0.3s ease;
+  .film-caption .film-title { flex: 2 1 260px; }
+  .film-caption .film-line { flex: 3 1 320px; }
+
+  .film-meta {
+    flex: 2 1 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 
-  .contact-links a:hover,
-  .contact-links button:hover {
-    color: var(--color-accent);
+  .film-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2px;
   }
 
-  /* ============ PASSWORD GATE ============ */
-  .pura-gate-inner {
-    padding: 8px 0;
+  .film-pair .film-caption {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 8px;
+    padding-block: 24px 72px;
   }
+
+  .film-pair .film-title,
+  .film-pair .film-line {
+    flex: none;
+    max-width: 30em;
+  }
+
+  .film-pair .film-meta {
+    flex: none;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 767.98px) {
+    .film-pair { grid-template-columns: 1fr; }
+    .film-caption { padding-block: 20px 56px; }
+    .film-pair .film-caption { padding-block: 20px 56px; }
+  }
+
+  /* ============ PURA ============ */
+  .pura {
+    padding-bottom: 32px;
+  }
+
+  .pura-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 28px;
+  }
+
+  .pura-expanded {
+    display: none;
+    max-width: 860px;
+    padding-top: 16px;
+  }
+
+  .pura.expanded .pura-expanded { display: block; }
 
   .pura-gate-label {
     display: block;
-    font-size: 0.82rem;
-    color: var(--color-text-light);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    color: var(--fg-muted);
   }
 
   .pura-gate-input {
     display: flex;
     gap: 8px;
-    max-width: 300px;
+    max-width: 320px;
   }
 
   .pura-gate-input input {
     flex: 1;
+    min-width: 0;
+    min-height: 44px;
     padding: 10px 14px;
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    font-family: var(--font-body);
-    font-size: 0.88rem;
-    background: var(--color-bg);
-    color: var(--color-text);
-    outline: none;
-    transition: border-color 0.2s ease;
+    background: var(--black);
+    border: 1px solid var(--rule);
+    color: var(--fg);
+    font: inherit;
   }
 
   .pura-gate-input input:focus {
-    border-color: var(--color-accent);
+    border-color: var(--accent);
+    outline: none;
   }
 
   .pura-gate-btn {
-    padding: 10px 16px;
-    background: var(--color-accent);
-    color: var(--color-bg);
-    border: none;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-
-  .pura-gate-btn:hover {
-    background: var(--color-accent-decorative);
-  }
-
-  .pura-actions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .pura-request-btn {
-    display: inline-flex;
-    align-items: center;
+    min-width: 56px;
     min-height: 44px;
-    padding: 6px 18px;
-    font-family: var(--font-body);
-    font-size: 0.82rem;
+    padding: 10px 16px;
+    background: var(--lime);
+    color: var(--black);
     font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--color-accent);
-    border: 1px solid var(--color-accent);
-    border-radius: 4px;
-    text-decoration: none;
-    transition: background 0.2s ease, color 0.2s ease;
-    cursor: pointer;
-  }
-
-  .pura-request-btn:hover {
-    background: var(--color-accent);
-    color: var(--color-bg);
   }
 
   .pura-gate-error {
-    font-size: 0.78rem;
-    color: #b44;
+    min-height: 1.4em;
     margin-top: 8px;
-    min-height: 1.2em;
+    color: #FF8A80;
+  }
+
+  .pura-title { margin-bottom: 12px; }
+
+  .pura-player {
+    aspect-ratio: 16 / 9;
+    background: var(--panel);
+  }
+
+  .pura-player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* ============ APPLE ============ */
+  .apple-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 40px 64px;
+    margin-top: 24px;
+  }
+
+  .apple-copy {
+    flex: 1 1 480px;
+    min-width: 0;
+  }
+
+  .apple-copy p {
+    max-width: 28em;
+    margin-top: 32px;
+  }
+
+  .apple-photo {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+
+  .apple-photo img {
+    width: 100%;
+    height: auto;
+  }
+
+  .apple-films {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 2px;
+    margin-top: 80px;
+  }
+
+  .apple-film {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .apple-film-still {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.39 / 1;
+    overflow: hidden;
+    background: var(--panel);
+  }
+
+  .apple-film-still img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+
+  .apple-film:hover .apple-film-still img { transform: scale(1.03); }
+
+  .apple-film:hover .apple-film-name { color: var(--accent); }
+
+  .apple-film-name,
+  .apple-film-kind {
+    padding-right: 16px;
+  }
+
+  .apple-film-name { transition: color 0.2s ease; }
+
+  .apple-more { margin-top: 32px; }
+
+  @media (max-width: 767.98px) {
+    .apple-films {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 2px;
+      margin-top: 56px;
+    }
+  }
+
+  /* ============ ABOUT, FOUNDATION ============ */
+  .cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+  }
+
+  .cols-side {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cols-main {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .credits {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .credits em {
+    font-style: normal;
+    color: var(--fg-muted);
+    margin-left: 0.35em;
+  }
+
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 32px;
+  }
+
+  /* ============ CONTACT, FOOTER ============ */
+  .contact-title {
+    max-width: 13em;
+    margin-top: 24px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 40px;
+    margin-top: 48px;
+  }
+
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 48px;
+    margin-top: 96px;
+  }
+
+  .raven {
+    display: inline-flex;
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .raven img {
+    width: 56px;
+    height: 56px;
   }
 
   /* ============ FILM PLAYER ============ */
@@ -1266,10 +599,10 @@
     max-width: none;
     max-height: none;
     margin: 0;
-    padding: 40px;
+    padding: var(--margin);
     border: none;
-    background: rgba(0, 0, 0, 0.94);
-    color: #F7F5F2;
+    background: var(--black);
+    color: var(--white);
     overflow-y: auto;
   }
 
@@ -1279,13 +612,11 @@
     justify-content: center;
   }
 
-  .film-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.94);
-  }
+  .film-dialog::backdrop { background: var(--black); }
 
   .film-dialog-inner {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1320px;
     margin: auto;
   }
 
@@ -1294,39 +625,52 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .film-dialog-title {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 400;
-    color: #F7F5F2;
+    font-size: clamp(22px, 18.286px + 0.9524vw, 32px);
+    font-weight: 300;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
   }
 
   .film-dialog-close {
     flex-shrink: 0;
     min-height: 44px;
-    padding: 10px 18px;
-    background: none;
-    border: 1px solid rgba(247, 245, 242, 0.4);
-    border-radius: 4px;
-    color: #F7F5F2;
-    font-family: var(--font-body);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+    padding: 0 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    transition: color 0.2s ease;
   }
 
-  .film-dialog-close:hover {
-    background: #F7F5F2;
-    color: #1A1A1A;
-  }
+  .film-dialog-close:hover { color: var(--white); }
 
   .film-dialog-tabs {
-    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin-bottom: 12px;
+  }
+
+  .film-dialog-tabs[hidden] { display: none; }
+
+  .film-dialog-tabs button {
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    transition: color 0.2s ease;
+  }
+
+  .film-dialog-tabs button:hover { color: var(--white); }
+
+  .film-dialog-tabs button.active {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
   }
 
   /* --film-ratio is set per film (width / height), so wide and standard
@@ -1337,9 +681,7 @@
     width: min(100%, calc((100dvh - 220px) * var(--film-ratio)));
     aspect-ratio: var(--film-ratio);
     margin: 0 auto;
-    border-radius: 8px;
-    overflow: hidden;
-    background: #000;
+    background: var(--panel);
   }
 
   .film-dialog-player iframe {
@@ -1349,275 +691,229 @@
     border: none;
   }
 
-  @media (max-width: 768px) {
-    .film-dialog { padding: 20px; }
+  /* ============ FORMS (contact, résumé) ============ */
+  .resume-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: var(--margin);
+    background: rgba(0, 0, 0, 0.88);
   }
 
-  @media (max-width: 480px) {
-    .film-dialog { padding: 12px; }
-    .film-dialog-title { font-size: 1rem; }
+  .resume-modal.open { display: flex; }
+
+  .resume-modal-inner {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 40px 32px 32px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
   }
 
-  @media (max-width: 768px) {
-    .resume-modal { padding: 20px; }
-    .resume-modal-inner { padding: 32px 24px 28px; }
+  .resume-modal-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1.2rem;
+    color: var(--fg-muted);
+    transition: color 0.2s ease;
+  }
+
+  .resume-modal-close:hover { color: var(--white); }
+
+  .resume-modal-title {
+    font-size: clamp(26px, 20.8px + 1.3333vw, 40px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+  }
+
+  .resume-modal-subtitle {
+    color: var(--fg-muted);
+    margin-bottom: 28px;
+  }
+
+  .resume-form-group { margin-bottom: 18px; }
+
+  .resume-form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: calc(14px * var(--text-scale));
+    font-weight: 500;
+  }
+
+  .resume-form-group label span { color: var(--fg-muted); }
+
+  .resume-form-group input,
+  .resume-form-group textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    background: var(--black);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    color: var(--fg);
+    font: inherit;
+    transition: border-color 0.2s ease;
+  }
+
+  .resume-form-group input:focus,
+  .resume-form-group textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+  }
+
+  .resume-form-group textarea {
+    resize: vertical;
+    min-height: 84px;
+  }
+
+  .resume-form-row {
+    display: flex;
+    gap: 14px;
+  }
+
+  .resume-form-row .resume-form-group {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .resume-form-submit {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    background: var(--lime);
+    color: var(--black);
+    font-weight: 500;
+    transition: background 0.2s ease;
+  }
+
+  .resume-form-submit:hover { background: #DEFA4D; }
+
+  @media (max-width: 767.98px) {
+    .resume-modal-inner { padding: 36px 20px 24px; }
     .resume-form-row { flex-direction: column; gap: 0; }
-  }
-
-  /* ============ FOOTER ============ */
-  footer {
-    padding: 32px 40px;
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--color-text-light);
-    letter-spacing: 0.04em;
-  }
-
-  .a11y-toggle {
-    -webkit-tap-highlight-color: transparent;
   }
 
   /* ============ ACCESSIBILITY PANEL ============ */
   .a11y-toggle {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
+    bottom: 20px;
+    right: 20px;
     z-index: 200;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--color-bg-dark);
-    color: var(--color-text-on-dark);
-    border: none;
-    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
-    transition: transform 0.2s ease;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--black);
+    border: 1px solid var(--gray-400);
+    color: var(--white);
+    font-size: 1.1rem;
     touch-action: manipulation;
+    transition: border-color 0.2s ease;
   }
 
-  .a11y-toggle:hover {
-    transform: scale(1.1);
-  }
+  .a11y-toggle:hover { border-color: var(--lime); }
 
   .a11y-panel {
     position: fixed;
-    bottom: 80px;
-    right: 24px;
+    bottom: 76px;
+    right: 20px;
     z-index: 200;
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    padding: 24px;
-    width: 260px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
     display: none;
-    font-size: 0.88rem;
+    width: 260px;
+    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
   }
 
-  .a11y-panel.open {
-    display: block;
-  }
+  .a11y-panel.open { display: block; }
 
   .a11y-panel h4 {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    margin-bottom: 16px;
-    color: var(--color-text);
+    margin-bottom: 14px;
+    font-size: calc(14px * var(--text-scale));
+    font-weight: 500;
   }
 
   .a11y-option {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .a11y-option:last-child {
-    border-bottom: none;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    border-top: 1px solid var(--rule);
   }
 
   .a11y-option label {
-    color: var(--color-text-secondary);
+    flex: 1;
+    font-size: calc(14px * var(--text-scale));
     cursor: pointer;
   }
 
   .a11y-switch {
+    appearance: none;
+    -webkit-appearance: none;
     position: relative;
+    flex-shrink: 0;
     width: 40px;
     height: 22px;
-    appearance: none;
-    background: var(--color-border);
     border-radius: 11px;
+    background: var(--gray-700);
     cursor: pointer;
-    transition: background 0.3s ease;
-    border: none;
+    transition: background 0.2s ease;
   }
 
   .a11y-switch::after {
     content: '';
     position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 18px;
-    height: 18px;
-    background: white;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
-    transition: transform 0.3s ease;
+    background: var(--white);
+    transition: transform 0.2s ease;
   }
 
-  .a11y-switch:checked {
-    background: var(--color-accent);
-  }
+  .a11y-switch:checked { background: var(--lime); }
 
   .a11y-switch:checked::after {
     transform: translateX(18px);
+    background: var(--black);
   }
 
-  /* Skip to content */
-  .skip-link {
-    position: absolute;
-    top: -100px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--color-bg-dark);
-    color: var(--color-text-on-dark);
-    padding: 12px 24px;
-    border-radius: 0 0 8px 8px;
-    font-size: 0.88rem;
-    z-index: 300;
-    transition: top 0.3s ease;
+  @media (max-width: 480px) {
+    .a11y-toggle { bottom: 12px; right: 12px; }
+    .a11y-panel { bottom: 66px; right: 12px; left: 12px; width: auto; }
   }
 
-  .skip-link:focus {
-    top: 0;
-  }
-
-  /* ============ HIGH CONTRAST MODE ============ */
+  /* ============ HIGH CONTRAST ============ */
   body.high-contrast {
-    --color-bg: #FFFFFF;
-    --color-bg-warm: #F0F0F0;
-    --color-text: #000000;
-    --color-text-secondary: #333333;
-    --color-text-light: #444444;
-    --color-accent: #6B4F0E;
-    --color-accent-decorative: #6B4F0E;
-    --color-border: #999999;
-    --color-card: #FFFFFF;
+    --fg-muted: var(--white);
+    --rule: var(--white);
+    --panel: var(--black);
   }
 
-  body.high-contrast nav {
-    background: rgba(255, 255, 255, 0.95);
+  body.high-contrast .site-nav a,
+  body.high-contrast .link-quiet {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
   }
 
-  body.high-contrast .apple-section p {
-    color: rgba(255, 255, 255, 0.85);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    body.high-contrast {
-      --color-bg: #000000;
-      --color-bg-warm: #1C1C1E;
-      --color-text: #FFFFFF;
-      --color-text-secondary: #E5E5E5;
-      --color-text-light: #CCCCCC;
-      --color-accent: #E8C563;
-      --color-accent-decorative: #E8C563;
-      --color-border: #666666;
-      --color-card: #1C1C1E;
-    }
-
-    body.high-contrast nav {
-      background: rgba(0, 0, 0, 0.95);
-    }
-  }
-
-  /* ============ LARGE TEXT MODE ============ */
-  body.large-text {
-    font-size: 20px;
-  }
-
-  body.large-text .hero h1 {
-    font-size: clamp(3.2rem, 6vw, 4.8rem);
-  }
-
-  body.large-text .section-title {
-    font-size: clamp(2.2rem, 4vw, 2.8rem);
-  }
-
-  body.large-text .about-section p,
-  body.large-text .apple-section p,
-  body.large-text .contact-subtitle {
-    font-size: 1.25rem;
-  }
-
-  body.large-text .hero-sub {
-    font-size: 1.35rem;
-  }
-
-  body.large-text .hero-label,
-  body.large-text .section-label,
-  body.large-text .work-card .card-role {
-    font-size: 0.95rem;
-  }
-
-  body.large-text .work-card h3 {
-    font-size: 1.45rem;
-  }
-
-  body.large-text .work-card p {
-    font-size: 1.1rem;
-  }
-
-  body.large-text .work-card .card-tags {
-    font-size: 1rem;
-  }
-
-  body.large-text .credit-item .credit-title {
-    font-size: 1.15rem;
-  }
-
-  body.large-text .credit-item .credit-role {
-    font-size: 0.95rem;
-  }
-
-  body.large-text nav .nav-links a {
-    font-size: 0.92rem;
-  }
-
-  body.large-text .btn {
-    font-size: 0.95rem;
-    padding: 16px 40px;
-  }
-
-  body.large-text .contact-info a {
-    font-size: 1.1rem;
-  }
-
-  body.large-text .contact-links a,
-  body.large-text .contact-links button {
-    font-size: 0.92rem;
-  }
-
-  /* Large text + mobile adjustments */
-  @media (max-width: 768px) {
-    body.large-text .hero {
-      padding-top: 160px;
-    }
-    body.large-text .hero h1 {
-      font-size: clamp(2rem, 7vw, 2.8rem);
-    }
-    body.large-text .hero-sub {
-      font-size: 1.1rem;
-    }
-    body.large-text nav .nav-links a {
-      font-size: 1.1rem;
-    }
-  }
+  /* ============ LARGE TEXT ============ */
+  body.large-text { --text-scale: 1.25; }
 
   /* ============ REDUCED MOTION ============ */
   body.reduce-motion *,
@@ -1632,23 +928,17 @@
     transform: none !important;
   }
 
-  body.reduce-motion {
-    scroll-behavior: auto !important;
-  }
-
-  html:has(body.reduce-motion) {
-    scroll-behavior: auto !important;
-  }
+  html:has(body.reduce-motion) { scroll-behavior: auto !important; }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto !important;
-    }
+    html { scroll-behavior: auto !important; }
+
     *, *::before, *::after {
       animation-duration: 0.001ms !important;
       animation-delay: 0ms !important;
       transition-duration: 0.001ms !important;
     }
+
     .reveal.will-animate {
       opacity: 1 !important;
       transform: none !important;
@@ -1657,615 +947,281 @@
 
   @media (prefers-contrast: more) {
     :root {
-      --color-bg: #FFFFFF;
-      --color-text: #000000;
-      --color-text-secondary: #333333;
-      --color-text-light: #444444;
-      --color-accent: #6B4F0E;
-      --color-border: #999999;
+      --fg-muted: var(--white);
+      --rule: var(--white);
     }
   }
 
-  /* ============ DARK MODE ============ */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-bg: #1C1C1E;
-      --color-bg-warm: #2C2C2E;
-      --color-bg-dark: #000000;
-      --color-text: #F5F5F7;
-      --color-text-secondary: #D1D1D6;
-      --color-text-light: #98989D;
-      --color-text-on-dark: #F5F5F7;
-      --color-accent: #D4A843;
-      --color-accent-muted: #E8C563;
-      --color-accent-decorative: #D4A843;
-      --color-border: #3A3A3C;
-      --color-card: #2C2C2E;
-    }
-
-    nav {
-      background: rgba(28, 28, 30, 0.75);
-    }
-
-    nav::after {
-      background: linear-gradient(to bottom, rgba(28, 28, 30, 0.6), rgba(28, 28, 30, 0));
-    }
-
-    .apple-section {
-      background: #000000;
-    }
-
-    .apple-section p {
-      color: rgba(245, 245, 247, 0.7);
-    }
-
-    .btn-light {
-      border-color: rgba(245, 245, 247, 0.3);
-    }
-
-    .award-badge {
-      background: rgba(212, 168, 67, 0.12);
-      border-color: rgba(212, 168, 67, 0.25);
-    }
-
-    .work-card:hover {
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-    }
-
-    .credit-card:hover {
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-    }
-
-    .a11y-panel {
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    }
-
-    .a11y-toggle {
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-    }
-  }
-
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
+  /* ============ REVEAL ON SCROLL ============ */
+  /* Content is visible by default; the script opts elements in to the fade. */
   .reveal {
-    opacity: 1;
-    transform: none;
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition: opacity 0.8s ease, transform 0.8s var(--ease);
   }
 
-  .reveal.visible {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* JS will add this class for animation when observer works */
   .reveal.will-animate {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(24px);
   }
 
   .reveal.will-animate.visible {
     opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 768px) {
-    html { font-size: 18px; }
-
-    nav { padding: 16px 24px; }
-    nav .nav-links { gap: 20px; }
-    nav .nav-links a { font-size: 0.72rem; }
-
-    .hero { padding: 120px 24px 60px; }
-    .hero h1 { font-size: clamp(2.2rem, 8vw, 3.2rem); }
-    .hero-sub { font-size: 1rem; }
-    section { padding: clamp(60px, 8vw, 100px) 24px; }
-
-    /* About */
-    .about-section p { font-size: 1rem; line-height: 1.85; }
-
-    /* Work cards */
-    .work-grid { grid-template-columns: 1fr; }
-    .card-body { padding: 24px 20px; }
-    .work-card h3 { font-size: 1.15rem; }
-    .work-card p { font-size: 0.95rem; }
-    .card-video-nav {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .card-video-nav::-webkit-scrollbar { display: none; }
-    .card-video-nav button { padding: 8px 12px; font-size: 0.78rem; flex-shrink: 0; white-space: nowrap; min-height: 44px; }
-
-    /* Apple section */
-    .apple-section p { font-size: 1rem; line-height: 1.85; }
-    .apple-intro { grid-template-columns: 1fr; gap: 28px; margin-bottom: 48px; }
-    .apple-films-2, .apple-films-3 { grid-template-columns: 1fr; }
-    .apple-film { min-height: 44px; }
-
-    /* Foundation / Credits */
-    .credits-and-buttons { grid-template-columns: 1fr; gap: 12px 0; }
-    .credit-item .credit-role { white-space: normal; margin-left: 12px; }
-
-    .foundation-buttons {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .foundation-buttons .btn {
-      text-align: center;
-      font-size: 0.82rem;
-      padding: 14px 20px;
-    }
-
-    /* Contact */
-    .contact-section { padding: 60px 24px; }
-    .contact-info { flex-direction: column; gap: 16px; }
-    .contact-info a { font-size: 1rem; }
-    .contact-links { gap: 20px; flex-wrap: wrap; justify-content: center; }
-    .contact-subtitle { font-size: 1rem; }
-
-    /* Footer */
-    footer { padding: 24px 16px; font-size: 0.82rem; }
-
-    /* Accessibility panel */
-    .a11y-toggle { bottom: 16px; right: 16px; }
-    .a11y-panel { bottom: 72px; right: 16px; width: 240px; padding: 20px; }
-
-  }
-
-  @media (max-width: 480px) {
-    html { font-size: 16px; }
-
-    nav { padding: 12px 16px; }
-    .nav-cta-btn-mobile { padding: 8px 14px; font-size: 0.7rem; }
-
-    .hero {
-      min-height: auto;
-      padding: 110px 16px 48px;
-    }
-    .hero h1 { font-size: 1.85rem; }
-    .hero-sub { font-size: 0.92rem; max-width: 100%; }
-    .hero-label { font-size: 0.7rem; margin-bottom: 16px; }
-    .hero h1 { margin-bottom: 20px; }
-    .hero-line { margin-top: 32px; }
-
-    section { padding: clamp(40px, 6vw, 60px) 16px; }
-    .section-title { font-size: clamp(1.5rem, 6vw, 2rem); margin-bottom: 32px; }
-    .section-label { font-size: 0.85rem; margin-bottom: 12px; }
-
-    /* About */
-    .about-section p { font-size: 0.95rem; margin-bottom: 20px; }
-
-    /* Work cards */
-    .card-body { padding: 20px 16px; }
-    .work-card h3 { font-size: 1.05rem; }
-    .work-card p { font-size: 0.88rem; }
-    .card-video-nav { gap: 6px; }
-    .card-video-nav button { padding: 6px 10px; font-size: 0.75rem; flex-shrink: 0; white-space: nowrap; min-height: 44px; }
-
-    /* Foundation / Credits */
-    .credit-item {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-    }
-    .credit-item .credit-role {
-      margin-left: 0;
-      font-size: 0.82rem;
-    }
-    .credits-and-buttons { gap: 8px 0; }
-
-    /* Credit cards */
-    .credit-card-details { padding: 16px; }
-    .credit-card-details h3 { font-size: 0.95rem; }
-    .credit-card-details p { font-size: 0.82rem; }
-    .credit-card-image { min-height: 160px; }
-    .award-badge { font-size: 0.6rem; padding: 3px 7px; }
-
-    /* Contact */
-    .contact-section { padding: 48px 16px; }
-    .contact-links { gap: 16px; }
-
-    /* Footer */
-    footer { padding: 20px 16px; font-size: 0.75rem; }
-
-    /* Accessibility panel: fit on small screens */
-    .a11y-toggle { bottom: 12px; right: 12px; width: 40px; height: 40px; font-size: 1rem; }
-    .a11y-panel { bottom: 64px; right: 12px; left: 12px; width: auto; padding: 16px; }
-
-  }
-
-  /* Tiny phones (320px) */
-  @media (max-width: 360px) {
-    .hero { padding: 100px 12px 40px; }
-    .hero h1 { font-size: 1.65rem; }
-    .hero-sub { font-size: 0.88rem; }
-    section { padding: clamp(32px, 5vw, 48px) 12px; }
-    nav { padding: 10px 12px; }
-    .card-body { padding: 16px 12px; }
-    .work-card h3 { font-size: 1rem; }
-    .contact-section { padding: 40px 12px; }
-    footer { padding: 16px 12px; }
+    transform: none;
   }
 </style>
 </head>
 <body>
 
-<a href="#work" class="skip-link">Skip to main content</a>
+<a href="#work" class="skip-link">Skip to the work</a>
 
-<!-- NAV -->
-<nav id="nav" role="navigation" aria-label="Main navigation">
-  <a href="#" class="nav-name">Jonathan Bruno</a>
-  <div class="nav-mobile-actions">
-    <div class="nav-cta-mobile" id="navCtaMobile">
-      <a class="nav-cta-btn-mobile" href="https://hellointrepid.com" target="_blank" rel="noopener">Intrepid Media</a>
-    </div>
-    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-  </div>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#apple">Apple</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#foundation">Foundation</a></li>
-    <li><a href="#contact" onclick="event.preventDefault(); openContactModal()">Contact</a></li>
-    <li class="nav-cta-wrap">
-      <a class="nav-cta-btn" href="https://hellointrepid.com" target="_blank" rel="noopener">Intrepid Media</a>
-    </li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<header class="hero">
-  <div class="hero-label">Founder &amp; Creative Director, Intrepid Media</div>
-  <h1>Jonathan Bruno</h1>
-  <p class="hero-sub">Built on set. Sharpened at Apple. Now helping founders build brands and bring them to market.</p>
-  <div class="hero-line"></div>
+<!-- HEADER -->
+<header class="site-header wrap">
+  <a href="#top" class="t-label">Jonathan Bruno</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#work" class="t-label">Work</a>
+    <a href="#apple" class="t-label">Apple</a>
+    <a href="#about" class="t-label">About</a>
+    <a href="#foundation" class="t-label">Foundation</a>
+    <a href="#contact" class="t-label">Contact</a>
+  </nav>
 </header>
 
+<main id="top">
+
+<!-- INTRO -->
+<div class="intro wrap">
+  <h1 class="t-headline-xl">Jonathan Bruno</h1>
+  <div class="intro-side">
+    <p class="t-label accent">Founder &amp; Creative Director, Intrepid Media</p>
+    <p class="t-body-l muted">Forged on set. Sharpened at Apple. Now helping founders build brands and bring them to market.</p>
+  </div>
+</div>
+
 <!-- WORK -->
-<section class="work-section" id="work">
-  <div class="section-inner reveal">
-    <div class="section-label">Selected Projects</div>
-    <h2 class="section-title">Recent Work</h2>
+<section id="work" aria-labelledby="work-title">
+  <h2 id="work-title" class="visually-hidden">Work</h2>
 
-    <div class="work-grid">
-      <article class="work-card" id="nyquis-card">
-        <div class="card-still card-still-high" data-film="nyquis" data-film-title="Nyquis">
-          <img src="assets/work/nyquis-960.webp" srcset="assets/work/nyquis-640.webp 640w, assets/work/nyquis-960.webp 960w, assets/work/nyquis-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 420px" width="1280" height="960" alt="Two people beside a Nyquis branded vehicle at sunset." loading="lazy" decoding="async">
-        </div>
-        <div class="card-body">
-          <div class="card-role">Launch film</div>
-          <h3>Nyquis</h3>
-          <p>Brand build and launch film for the startup digitizing the largest analog machine on Earth.</p>
-          <div class="card-tags">Intrepid Media: lead production company, start to finish</div>
-          <button type="button" class="card-toggle" data-film="nyquis" data-film-title="Nyquis">View film</button>
-        </div>
-      </article>
+  <article class="film reveal" id="nyquis">
+    <div class="film-still" style="--ratio: 2.39 / 1" data-film="nyquis" data-film-title="Nyquis">
+      <img src="assets/work/nyquis-1280.webp" srcset="assets/work/nyquis-640.webp 640w, assets/work/nyquis-960.webp 960w, assets/work/nyquis-1280.webp 1280w, assets/work/nyquis-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Two people beside a Nyquis branded vehicle at sunset." style="object-position: center 32%" fetchpriority="high" decoding="async">
+    </div>
+    <div class="film-caption wrap">
+      <h3 class="film-title t-headline-s">Nyquis</h3>
+      <p class="film-line t-body muted">Launch film. Brand build and launch film for the startup digitizing the largest analog machine on Earth.</p>
+      <div class="film-meta">
+        <p class="t-label muted">Intrepid Media: lead production company, start to finish</p>
+        <button type="button" class="link link-accent t-label" data-film="nyquis" data-film-title="Nyquis">View film, 1 min 55</button>
+      </div>
+    </div>
+  </article>
 
-      <article class="work-card" id="ocean-card">
-        <div class="card-still" data-film="ocean" data-film-title="Ocean × Sangha Renewables">
-          <img src="assets/work/ocean-960.webp" srcset="assets/work/ocean-960.webp 960w, assets/work/ocean-1280.webp 1280w, assets/work/ocean-1600.webp 1600w" sizes="(max-width: 768px) calc(160vw - 77px), 672px" width="1600" height="562" alt="Rows of solar panels stretching across the open landscape at the Sangha facility." loading="lazy" decoding="async">
-        </div>
-        <div class="card-body">
-          <div class="card-role">Customer film</div>
-          <h3>Ocean &times; Sangha Renewables</h3>
-          <p>How Ocean's DATUM technology lets a remote, renewable bitcoin operation run over Starlink.</p>
-          <div class="card-tags">Intrepid Media: lead production company, start to finish</div>
-          <button type="button" class="card-toggle" data-film="ocean" data-film-title="Ocean × Sangha Renewables">View film</button>
-        </div>
-      </article>
+  <article class="film reveal" id="ocean">
+    <div class="film-still" style="--ratio: 2.84 / 1" data-film="ocean" data-film-title="Ocean × Sangha Renewables">
+      <img src="assets/work/ocean-1280.webp" srcset="assets/work/ocean-960.webp 960w, assets/work/ocean-1280.webp 1280w, assets/work/ocean-1600.webp 1600w, assets/work/ocean-2000.webp 2000w" sizes="100vw" width="2000" height="703" alt="Rows of solar panels stretching across the open landscape at the Sangha facility." loading="lazy" decoding="async">
+    </div>
+    <div class="film-caption wrap">
+      <h3 class="film-title t-headline-s">Ocean &times; Sangha Renewables</h3>
+      <p class="film-line t-body muted">Customer film. How Ocean's DATUM technology lets a remote, renewable bitcoin operation run over Starlink.</p>
+      <div class="film-meta">
+        <p class="t-label muted">Intrepid Media: lead production company, start to finish</p>
+        <button type="button" class="link link-accent t-label" data-film="ocean" data-film-title="Ocean × Sangha Renewables">View film, 3 min</button>
+      </div>
+    </div>
+  </article>
 
-      <article class="work-card" id="familiagrove-card">
-        <div class="card-still" data-film="familiagrove" data-film-title="Familia Grove">
-          <img src="assets/work/familia-grove-960.webp" srcset="assets/work/familia-grove-960.webp 960w, assets/work/familia-grove-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 420px" width="1280" height="720" alt="Familia Grove olive oil with bread and an olive branch on a wooden table." loading="lazy" decoding="async">
+  <div class="film-pair">
+    <article class="film reveal" id="familiagrove">
+      <div class="film-still" data-film="familiagrove" data-film-title="Familia Grove">
+        <img src="assets/work/familia-grove-960.webp" srcset="assets/work/familia-grove-960.webp 960w, assets/work/familia-grove-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 50vw" width="1280" height="720" alt="Familia Grove olive oil with bread and an olive branch on a wooden table." loading="lazy" decoding="async">
+      </div>
+      <div class="film-caption wrap">
+        <h3 class="film-title t-headline-s">Familia Grove</h3>
+        <p class="film-line t-body muted">Brand film. The people, place, and care behind a California olive oil.</p>
+        <div class="film-meta">
+          <p class="t-label muted">Producer / Director</p>
+          <button type="button" class="link link-accent t-label" data-film="familiagrove" data-film-title="Familia Grove">View film</button>
         </div>
-        <div class="card-body">
-          <div class="card-role">Brand film</div>
-          <h3>Familia Grove</h3>
-          <p>The people, place, and care behind a California olive oil.</p>
-          <div class="card-tags">Producer / Director</div>
-          <button type="button" class="card-toggle" data-film="familiagrove" data-film-title="Familia Grove">View film</button>
+      </div>
+    </article>
+    <article class="film reveal" id="yoshi">
+      <div class="film-still" data-film="yoshi" data-film-title="Yoshi">
+        <img src="assets/work/yoshi-960.webp" srcset="assets/work/yoshi-640.webp 640w, assets/work/yoshi-960.webp 960w, assets/work/yoshi-1300.webp 1300w" sizes="(max-width: 767px) 100vw, 50vw" width="1300" height="731" alt="A Yoshi team member speaking with a customer by video call." loading="lazy" decoding="async">
+      </div>
+      <div class="film-caption wrap">
+        <h3 class="film-title t-headline-s">Yoshi</h3>
+        <p class="film-line t-body muted">Launch campaign. Three films launching new territories and services; made with Unknown Certainty.</p>
+        <div class="film-meta">
+          <p class="t-label muted">Creative Consultant</p>
+          <button type="button" class="link link-accent t-label" data-film="yoshi" data-film-title="Yoshi">View three films</button>
         </div>
-      </article>
+      </div>
+    </article>
+  </div>
 
-      <article class="work-card" id="yoshi-card">
-        <div class="card-still" data-film="yoshi" data-film-title="Yoshi">
-          <img src="assets/work/yoshi-960.webp" srcset="assets/work/yoshi-640.webp 640w, assets/work/yoshi-960.webp 960w, assets/work/yoshi-1300.webp 1300w" sizes="(max-width: 768px) calc(100vw - 48px), 420px" width="1300" height="731" alt="A Yoshi team member speaking with a customer by video call." loading="lazy" decoding="async">
+  <div class="film-pair">
+    <article class="film reveal" id="booksy">
+      <div class="film-still" data-film="booksy" data-film-title="Booksy, the Self Made series">
+        <img src="assets/work/booksy-960.webp" srcset="assets/work/booksy-960.webp 960w, assets/work/booksy-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 50vw" width="1280" height="720" alt="Barber Nas standing beneath elevated train tracks in a frame from the Booksy Self Made series." loading="lazy" decoding="async">
+      </div>
+      <div class="film-caption wrap">
+        <h3 class="film-title t-headline-s">Booksy, the Self Made series</h3>
+        <p class="film-line t-body muted">Branded documentary series. Stylists and barbers who built their businesses from the ground up; made with Unknown Certainty.</p>
+        <div class="film-meta">
+          <p class="t-label muted">Creative Consultant</p>
+          <button type="button" class="link link-accent t-label" data-film="booksy" data-film-title="Booksy, the Self Made series">View two films</button>
         </div>
-        <div class="card-body">
-          <div class="card-role">Launch campaign</div>
-          <h3>Yoshi</h3>
-          <p>Three films launching new territories and services; made with Unknown Certainty.</p>
-          <div class="card-tags">Creative Consultant</div>
-          <button type="button" class="card-toggle" data-film="yoshi" data-film-title="Yoshi">View films</button>
+      </div>
+    </article>
+    <article class="film reveal" id="tacobell">
+      <div class="film-still" data-film="tacobell" data-film-title="Taco Bell">
+        <img src="assets/work/taco-bell-960.webp" srcset="assets/work/taco-bell-640.webp 640w, assets/work/taco-bell-960.webp 960w, assets/work/taco-bell-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 50vw" width="1280" height="720" alt="Taco Bell food and drinks on an outdoor table in a campaign frame." loading="lazy" decoding="async">
+      </div>
+      <div class="film-caption wrap">
+        <h3 class="film-title t-headline-s">Taco Bell</h3>
+        <p class="film-line t-body muted">Broadcast spots. National spots and a brand partnership with NFL receiver Davante Adams.</p>
+        <div class="film-meta">
+          <p class="t-label muted">Creative Consultant</p>
+          <button type="button" class="link link-accent t-label" data-film="tacobell" data-film-title="Taco Bell">View six spots</button>
         </div>
-      </article>
+      </div>
+    </article>
+  </div>
 
-      <article class="work-card" id="booksy-card">
-        <div class="card-still" data-film="booksy" data-film-title="Booksy, the Self Made series">
-          <img src="assets/work/booksy-960.webp" srcset="assets/work/booksy-960.webp 960w, assets/work/booksy-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 420px" width="1280" height="720" alt="Barber Nas standing beneath elevated train tracks in a frame from the Booksy Self Made series." loading="lazy" decoding="async">
+  <div class="pura wrap" id="pura-card">
+    <div class="pura-line">
+      <p class="t-body muted">Also: Pura, a brand vision film.</p>
+      <button type="button" class="link t-label" onclick="togglePuraGate()" aria-expanded="false" aria-controls="pura-expanded" id="pura-toggle">View with password</button>
+      <a class="link t-label" href="mailto:jbrunofilm@icloud.com?subject=Request%20Access%3A%20Pura%20Brand%20Vision%20Film&body=Hi%20Jonathan%2C%0A%0AI%E2%80%99d%20like%20to%20request%20the%20password%20to%20view%20the%20Pura%20Brand%20Vision%20Film.%0A%0AName%3A%20%0ACompany%3A%20%0A%0AThank%20you!">Request access</a>
+    </div>
+    <div class="pura-expanded" id="pura-expanded">
+      <div id="pura-gate">
+        <label for="pura-pw" class="pura-gate-label t-label">Enter password to view</label>
+        <div class="pura-gate-input">
+          <input type="password" id="pura-pw" placeholder="Password" onkeydown="if(event.key==='Enter') checkPuraPassword()">
+          <button type="button" onclick="checkPuraPassword()" class="pura-gate-btn" aria-label="Submit password">Go</button>
         </div>
-        <div class="card-body">
-          <div class="card-role">Branded documentary series</div>
-          <h3>Booksy, the Self Made series</h3>
-          <p>Stylists and barbers who built their businesses from the ground up; made with Unknown Certainty.</p>
-          <div class="card-tags">Creative Consultant</div>
-          <button type="button" class="card-toggle" data-film="booksy" data-film-title="Booksy, the Self Made series">View films</button>
+        <div id="pura-error" class="pura-gate-error t-caption" role="status"></div>
+      </div>
+      <div id="pura-content" style="display:none;">
+        <p class="pura-title t-label muted">Pura: Brand Vision Film</p>
+        <div class="pura-player">
+          <iframe id="pura-player" src="" title="Pura: Brand Vision Film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
         </div>
-      </article>
-
-      <article class="work-card" id="tacobell-card">
-        <div class="card-still" data-film="tacobell" data-film-title="Taco Bell">
-          <img src="assets/work/taco-bell-960.webp" srcset="assets/work/taco-bell-640.webp 640w, assets/work/taco-bell-960.webp 960w, assets/work/taco-bell-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 420px" width="1280" height="720" alt="Taco Bell food and drinks on an outdoor table in a campaign frame." loading="lazy" decoding="async">
-        </div>
-        <div class="card-body">
-          <div class="card-role">Broadcast spots</div>
-          <h3>Taco Bell</h3>
-          <p>National spots and a brand partnership with NFL receiver Davante Adams.</p>
-          <div class="card-tags">Creative Consultant</div>
-          <button type="button" class="card-toggle" data-film="tacobell" data-film-title="Taco Bell">View films</button>
-        </div>
-      </article>
-
-      <article class="work-card" id="pura-card">
-        <div class="card-body">
-          <div class="card-role">Brand vision film</div>
-          <h3>Pura</h3>
-          <p>Internal vision film for the fragrance technology company.</p>
-          <div class="card-tags">Producer / Creative Director</div>
-          <div class="pura-actions">
-            <button type="button" class="card-toggle" onclick="togglePuraGate()">View with password</button>
-            <a class="pura-request-btn" href="mailto:jbrunofilm@icloud.com?subject=Request%20Access%3A%20Pura%20Brand%20Vision%20Film&body=Hi%20Jonathan%2C%0A%0AI%E2%80%99d%20like%20to%20request%20the%20password%20to%20view%20the%20Pura%20Brand%20Vision%20Film.%0A%0AName%3A%20%0ACompany%3A%20%0A%0AThank%20you!">Request access</a>
-          </div>
-
-          <div class="card-expanded-content" id="pura-expanded">
-            <!-- Password gate -->
-            <div id="pura-gate">
-              <div class="pura-gate-inner">
-                <label for="pura-pw" class="pura-gate-label">Enter password to view</label>
-                <div class="pura-gate-input">
-                  <input type="password" id="pura-pw" placeholder="Password" onkeydown="if(event.key==='Enter') checkPuraPassword()">
-                  <button type="button" onclick="checkPuraPassword()" class="pura-gate-btn" aria-label="Submit password">Go</button>
-                </div>
-                <div id="pura-error" class="pura-gate-error"></div>
-              </div>
-            </div>
-            <!-- Video (hidden until password entered) -->
-            <div id="pura-content" style="display:none;">
-              <div class="card-video-title">Pura: Brand Vision Film</div>
-              <div class="card-video-player">
-                <iframe id="pura-player" src="" title="Pura: Brand Vision Film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- APPLE -->
-<section class="apple-section" id="apple">
-  <div class="section-inner reveal">
-    <div class="section-label">Creative Direction</div>
-    <h2 class="section-title">Apple</h2>
-
-    <div class="apple-intro">
-      <div class="apple-intro-copy">
-        <p>Sales enablement films and creativity documentaries made in house for Apple's Worldwide Sales organization.</p>
-        <p class="apple-credit">Creative direction and leadership of production and post production.</p>
-      </div>
-      <figure class="apple-photo">
-        <img src="assets/apple/stage-960.webp" srcset="assets/apple/stage-640.webp 640w, assets/apple/stage-960.webp 960w, assets/apple/stage-1280.webp 1280w, assets/apple/stage-1920.webp 1920w" sizes="(max-width: 768px) calc(100vw - 48px), 410px" width="1280" height="958" alt="Jonathan Bruno presenting on a stage at Apple; the screen behind him reads Video ain't simple." loading="lazy" decoding="async">
-      </figure>
+<section id="apple" class="section wrap">
+  <p class="t-label accent">Apple, 2017 to 2025</p>
+  <div class="apple-head reveal">
+    <div class="apple-copy">
+      <h2 class="t-headline-m">Sales enablement films and creativity documentaries made in house for Apple's Worldwide Sales organization.</h2>
+      <p class="t-body-l muted">Creative direction and leadership of production and post production.</p>
     </div>
-
-    <div class="apple-group">
-      <h3 class="apple-group-title">Program launch</h3>
-      <div class="apple-films apple-films-1">
-        <button type="button" class="apple-film" data-film="apple-program-launch" data-film-title="Apple's Premium Partner Program Announcement">
-          <span class="apple-film-still"><img src="assets/apple/program-launch-960.webp" srcset="assets/apple/program-launch-640.webp 640w, assets/apple/program-launch-960.webp 960w, assets/apple/program-launch-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 860px" width="1280" height="720" alt="A sales associate showing a customer Apple products at a retail display." loading="lazy" decoding="async"></span>
-          <span class="apple-film-name">Premium Partner Program Announcement</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="apple-group">
-      <h3 class="apple-group-title">Creativity documentaries</h3>
-      <div class="apple-films apple-films-2">
-        <button type="button" class="apple-film" data-film="apple-estelle" data-film-title="Estelle">
-          <span class="apple-film-still"><img src="assets/apple/estelle-960.webp" srcset="assets/apple/estelle-640.webp 640w, assets/apple/estelle-960.webp 960w, assets/apple/estelle-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 422px" width="1280" height="536" alt="Estelle at work in a recording studio." loading="lazy" decoding="async"></span>
-          <span class="apple-film-name">Estelle</span>
-        </button>
-        <button type="button" class="apple-film" data-film="apple-andres" data-film-title="Andres">
-          <span class="apple-film-still"><img src="assets/apple/andres-960.webp" srcset="assets/apple/andres-640.webp 640w, assets/apple/andres-960.webp 960w, assets/apple/andres-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 422px" width="1280" height="536" alt="Andres working at a computer in his studio." loading="lazy" decoding="async"></span>
-          <span class="apple-film-name">Andres</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="apple-group">
-      <h3 class="apple-group-title">Apple Ecosystem</h3>
-      <div class="apple-films apple-films-3">
-        <button type="button" class="apple-film" data-film="apple-family" data-film-title="Family">
-          <span class="apple-film-still"><img src="assets/apple/family-640.webp" srcset="assets/apple/family-640.webp 640w, assets/apple/family-960.webp 960w, assets/apple/family-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), 276px" width="1200" height="503" alt="A woman sits with her family in a living room, smiling toward the person beside her." loading="lazy" decoding="async"></span>
-          <span class="apple-film-name">Family</span>
-        </button>
-        <button type="button" class="apple-film" data-film="apple-coffee" data-film-title="Coffee">
-          <span class="apple-film-still"><img src="assets/apple/coffee-640.webp" srcset="assets/apple/coffee-640.webp 640w, assets/apple/coffee-960.webp 960w, assets/apple/coffee-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), 276px" width="1200" height="503" alt="A man positions an iPhone on a small tripod beside his coffee setup." loading="lazy" decoding="async"></span>
-          <span class="apple-film-name">Coffee</span>
-        </button>
-        <button type="button" class="apple-film" data-film="apple-music" data-film-title="Music">
-          <span class="apple-film-still"><img src="assets/apple/music-640.webp" srcset="assets/apple/music-640.webp 640w, assets/apple/music-960.webp 960w, assets/apple/music-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), 276px" width="1200" height="503" alt="An iPad mixing console sits in front of a drummer and a red stage curtain." loading="lazy" decoding="async"></span>
-          <span class="apple-film-name">Music</span>
-        </button>
-      </div>
-    </div>
-
-    <button type="button" class="btn btn-light" onclick="openContactModal()">More Apple work on request</button>
+    <figure class="apple-photo">
+      <img src="assets/apple/stage-960.webp" srcset="assets/apple/stage-640.webp 640w, assets/apple/stage-960.webp 960w, assets/apple/stage-1280.webp 1280w, assets/apple/stage-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1280" height="958" alt="Jonathan Bruno presenting on a stage at Apple; the screen behind him reads Video ain't simple." loading="lazy" decoding="async">
+    </figure>
   </div>
+
+  <div class="apple-films reveal">
+    <button type="button" class="apple-film" data-film="apple-program-launch" data-film-title="Apple's Premium Partner Program Announcement">
+      <span class="apple-film-still"><img src="assets/apple/program-launch-960.webp" srcset="assets/apple/program-launch-640.webp 640w, assets/apple/program-launch-960.webp 960w, assets/apple/program-launch-1280.webp 1280w" sizes="(max-width: 767px) 50vw, 33vw" width="1280" height="720" alt="A sales associate showing a customer Apple products at a retail display." loading="lazy" decoding="async"></span>
+      <span class="apple-film-name t-body">Premium Partner Program Announcement</span>
+      <span class="apple-film-kind t-label muted">Program launch</span>
+    </button>
+    <button type="button" class="apple-film" data-film="apple-estelle" data-film-title="Estelle">
+      <span class="apple-film-still"><img src="assets/apple/estelle-960.webp" srcset="assets/apple/estelle-640.webp 640w, assets/apple/estelle-960.webp 960w, assets/apple/estelle-1280.webp 1280w" sizes="(max-width: 767px) 50vw, 33vw" width="1280" height="536" alt="Estelle at work in a recording studio." loading="lazy" decoding="async"></span>
+      <span class="apple-film-name t-body">Estelle</span>
+      <span class="apple-film-kind t-label muted">Creativity documentary</span>
+    </button>
+    <button type="button" class="apple-film" data-film="apple-andres" data-film-title="Andres">
+      <span class="apple-film-still"><img src="assets/apple/andres-960.webp" srcset="assets/apple/andres-640.webp 640w, assets/apple/andres-960.webp 960w, assets/apple/andres-1280.webp 1280w" sizes="(max-width: 767px) 50vw, 33vw" width="1280" height="536" alt="Andres working at a computer in his studio." loading="lazy" decoding="async"></span>
+      <span class="apple-film-name t-body">Andres</span>
+      <span class="apple-film-kind t-label muted">Creativity documentary</span>
+    </button>
+    <button type="button" class="apple-film" data-film="apple-family" data-film-title="Family">
+      <span class="apple-film-still"><img src="assets/apple/family-640.webp" srcset="assets/apple/family-640.webp 640w, assets/apple/family-960.webp 960w, assets/apple/family-1200.webp 1200w" sizes="(max-width: 767px) 50vw, 33vw" width="1200" height="503" alt="A woman sits with her family in a living room, smiling toward the person beside her." loading="lazy" decoding="async"></span>
+      <span class="apple-film-name t-body">Family</span>
+      <span class="apple-film-kind t-label muted">Apple Ecosystem</span>
+    </button>
+    <button type="button" class="apple-film" data-film="apple-coffee" data-film-title="Coffee">
+      <span class="apple-film-still"><img src="assets/apple/coffee-640.webp" srcset="assets/apple/coffee-640.webp 640w, assets/apple/coffee-960.webp 960w, assets/apple/coffee-1200.webp 1200w" sizes="(max-width: 767px) 50vw, 33vw" width="1200" height="503" alt="A man positions an iPhone on a small tripod beside his coffee setup." loading="lazy" decoding="async"></span>
+      <span class="apple-film-name t-body">Coffee</span>
+      <span class="apple-film-kind t-label muted">Apple Ecosystem</span>
+    </button>
+    <button type="button" class="apple-film" data-film="apple-music" data-film-title="Music">
+      <span class="apple-film-still"><img src="assets/apple/music-640.webp" srcset="assets/apple/music-640.webp 640w, assets/apple/music-960.webp 960w, assets/apple/music-1200.webp 1200w" sizes="(max-width: 767px) 50vw, 33vw" width="1200" height="503" alt="An iPad mixing console sits in front of a drummer and a red stage curtain." loading="lazy" decoding="async"></span>
+      <span class="apple-film-name t-body">Music</span>
+      <span class="apple-film-kind t-label muted">Apple Ecosystem</span>
+    </button>
+  </div>
+
+  <p class="apple-more"><button type="button" class="link t-label" onclick="openContactModal()">More Apple work on request</button></p>
 </section>
 
 <!-- ABOUT -->
-<section class="about-section" id="about">
-  <div class="section-inner reveal">
-    <div class="section-label">About</div>
-    <h2 class="section-title">I planned to make movies.</h2>
-
-    <p>I spent a decade behind the camera in Los Angeles: independent features, national commercials, and performance capture on <em>God of War</em>, <em>Uncharted 4</em>, and <em>The Last of Us Part II</em>.</p>
-
-    <p>In 2017 Apple brought me in to raise the production value of its sales films. Over eight years I moved from making the work to shaping the strategy behind it, leading video production and creative direction for Worldwide Sales.</p>
-
-    <p>Today I run Intrepid Media. We help founders build brands and bring them to market, and every project runs the same loop: examine, distill, generate, execute.</p>
-
-    <a href="https://hellointrepid.com" class="btn btn-dark" target="_blank" rel="noopener">Visit Intrepid Media</a>
+<section id="about" class="section wrap">
+  <div class="cols reveal">
+    <div class="cols-side">
+      <h2 class="t-headline-m">I planned to make movies.</h2>
+    </div>
+    <div class="cols-main">
+      <p class="t-body muted">I spent a decade behind the camera in Los Angeles: independent features, national commercials, and performance capture on <cite>God of War</cite>, <cite>Uncharted 4</cite>, and <cite>The Last of Us Part II</cite>.</p>
+      <p class="t-body muted">In 2017 Apple brought me in to raise the production value of its sales films. Over eight years I moved from making the work to shaping the strategy behind it, leading video production and creative direction for Worldwide Sales.</p>
+      <p class="t-body muted">Today I run Intrepid Media. We help founders build brands and bring them to market, and every project runs the same loop: examine, distill, generate, execute.</p>
+      <a href="https://hellointrepid.com" class="link link-accent t-label" target="_blank" rel="noopener">Visit Intrepid Media</a>
+    </div>
   </div>
 </section>
 
 <!-- FOUNDATION -->
-<section class="foundation-section" id="foundation">
-  <div class="section-inner reveal">
-    <div class="section-label">Cinematography &amp; Storytelling</div>
-    <h2 class="section-title">The Foundation</h2>
-
-    <div class="credits-and-buttons">
-      <div class="credit-item">
-        <span class="credit-title">Bone Tomahawk</span>
-        <span class="credit-role">A Camera Operator</span>
-      </div>
-      <div class="credit-item">
-        <span class="credit-title">Counterpart (Starz)</span>
-        <span class="credit-role">Camera Op / Title Sequence DP</span>
-      </div>
-      <div class="credit-item">
-        <span class="credit-title">God of War</span>
-        <span class="credit-role">Perf. Capture Video Lead</span>
-      </div>
-      <div class="credit-item">
-        <span class="credit-title">Uncharted 4</span>
-        <span class="credit-role">Perf. Capture Video Lead</span>
-      </div>
-      <div class="credit-item">
-        <span class="credit-title">The Last of Us Part II</span>
-        <span class="credit-role">Perf. Capture Video Lead</span>
-      </div>
-      <div class="credit-item">
-        <span class="credit-title">Carne Y Arena</span>
-        <span class="credit-role">Perf. Capture Video Lead</span>
-      </div>
-      <div class="credit-item">
-        <span class="credit-title">Love S2 (Netflix)</span>
-        <span class="credit-role">2nd Unit DP</span>
-      </div>
-      <div class="credit-item">
-        <span class="credit-title">Chapman University</span>
-        <span class="credit-role">BFA, Cinematography</span>
-      </div>
-      <div class="foundation-buttons">
-        <button type="button" class="btn btn-accent" data-film="reel" data-film-title="Cinematography reel">View cinematography reel</button>
-        <a href="https://imdb.com/name/nm2629267" class="btn btn-accent" target="_blank" rel="noopener">IMDb credits</a>
-        <button type="button" class="btn btn-dark" onclick="toggleCredits()" id="creditsToggleBtn" aria-expanded="false" aria-controls="creditsExpand">View credits</button>
-      </div>
+<section id="foundation" class="section wrap">
+  <div class="cols reveal">
+    <div class="cols-side">
+      <h2 class="t-headline-m">The foundation.</h2>
+      <p class="t-label muted">Cinematography and storytelling</p>
     </div>
-
-    <div class="credits-expand-section" id="creditsExpand">
-      <div class="credit-card" data-project="tlou2">
-        <div class="credit-card-image" style="background-image: url('Last%20of%20us%202.jpg'); background-position: center 20%;">
-        </div>
-        <div class="credit-card-details">
-          <div class="credit-card-role">Performance Capture Video Lead</div>
-          <h3>The Last of Us Part II</h3>
-          <div class="credit-card-meta">Naughty Dog, Sony Interactive Entertainment, 2020</div>
-          <p>Led performance capture video on one of the most critically acclaimed games in history, working with director Neil Druckmann to capture the performances that redefined interactive storytelling.</p>
-          <div class="credit-card-awards">
-            <span class="award-badge">326 Game of the Year Awards</span>
-            <span class="award-badge">7 Wins: The Game Awards</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="credit-card" data-project="gow">
-        <div class="credit-card-image" style="background-image: url('God%20of%20War.avif');">
-        </div>
-        <div class="credit-card-details">
-          <div class="credit-card-role">Performance Capture Video Lead</div>
-          <h3>God of War</h3>
-          <div class="credit-card-meta">Santa Monica Studio, Sony Interactive Entertainment, 2018</div>
-          <p>Led video capture on the franchise's genre-redefining entry, working alongside director Cory Barlog to translate raw motion capture performances into cinematic sequences.</p>
-          <div class="credit-card-awards">
-            <span class="award-badge">Game of the Year: The Game Awards</span>
-            <span class="award-badge">BAFTA, DICE, GDC</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="credit-card" data-project="cya">
-        <div class="credit-card-image" style="background-image: url('Carne%20Y%20Arena%201.png'); background-position: center 20%;">
-        </div>
-        <div class="credit-card-details">
-          <div class="credit-card-role">Performance Capture Video Lead</div>
-          <h3>Carne y Arena</h3>
-          <div class="credit-card-meta">Directed by Alejandro González Iñárritu, 2017</div>
-          <p>Contributed performance capture video to Iñárritu's groundbreaking virtual reality installation; the first VR work ever presented at the Cannes Film Festival.</p>
-          <div class="credit-card-awards">
-            <span class="award-badge">Special Achievement Academy Award</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="credit-card" data-project="counterpart">
-        <div class="credit-card-image" style="background-image: url('Counterpart-Header.jpg'); background-position: left center;">
-        </div>
-        <div class="credit-card-details">
-          <div class="credit-card-role">Camera Operator / Title Sequence DP</div>
-          <h3>Counterpart</h3>
-          <div class="credit-card-meta">Created by Justin Marks, Starz, 2017 to 2019</div>
-          <p>Operated camera across the espionage thriller and served as Director of Photography on the main title sequence, the Emmy-winning titles that set the visual tone for J.K. Simmons' acclaimed dual performance.</p>
-          <div class="credit-card-awards">
-            <span class="award-badge">Emmy: Best Main Title Design</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="credits-view-all">
-        <a href="cv.html" class="btn btn-accent">View expanded CV</a>
+    <div class="cols-main">
+      <ul class="credits t-body">
+        <li>The Last of Us Part II <em>Performance capture video lead</em></li>
+        <li>God of War <em>Performance capture video lead</em></li>
+        <li>Uncharted 4 <em>Performance capture video lead</em></li>
+        <li>Carne y Arena <em>Performance capture video lead</em></li>
+        <li>Counterpart, Starz <em>Camera operator, title sequence DP</em></li>
+        <li>Bone Tomahawk <em>A camera operator</em></li>
+        <li>Love, season 2, Netflix <em>Second unit DP</em></li>
+        <li>Chapman University <em>BFA, Cinematography</em></li>
+      </ul>
+      <div class="link-row">
+        <button type="button" class="link link-accent t-label" data-film="reel" data-film-title="Cinematography reel">View cinematography reel</button>
+        <a href="https://imdb.com/name/nm2629267" class="link t-label" target="_blank" rel="noopener">IMDb credits</a>
+        <a href="cv.html" class="link t-label">Full credits</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="contact-section" id="contact">
-  <div class="section-inner reveal">
-    <div class="section-label">Get in Touch</div>
-    <h2 class="section-title">Jonathan Bruno</h2>
-    <p class="contact-subtitle">Founder &amp; Creative Director, Intrepid Media<br>Monterey, California</p>
-
-    <div class="contact-cta">
-      <button type="button" class="btn btn-accent" onclick="openContactModal()">Send a note</button>
-    </div>
-
-    <div class="contact-info">
-      <a href="mailto:jbrunofilm@icloud.com">jbrunofilm@icloud.com</a>
-    </div>
-
-    <div class="contact-links">
-      <a href="https://hellointrepid.com" target="_blank" rel="noopener">Intrepid Media</a>
-      <a href="https://linkedin.com/in/jonathan-bruno-9b99a013" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://imdb.com/name/nm2629267" target="_blank" rel="noopener">IMDb</a>
-      <button type="button" onclick="openResumeModal()">Request résumé</button>
-    </div>
+<section id="contact" class="section wrap">
+  <p class="t-label accent">Get in touch</p>
+  <h2 class="contact-title t-headline-l">Tell me where you are from, and your favorite film.</h2>
+  <div class="contact-links">
+    <button type="button" class="link link-accent t-lead" onclick="openContactModal()">Send a note</button>
+    <a href="https://linkedin.com/in/jonathan-bruno-9b99a013" class="link link-quiet t-body-l" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://imdb.com/name/nm2629267" class="link link-quiet t-body-l" target="_blank" rel="noopener">IMDb</a>
+    <button type="button" class="link link-quiet t-body-l" onclick="openResumeModal()">Request résumé</button>
   </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <a href="https://hellointrepid.com" class="raven" target="_blank" rel="noopener">
+      <img src="assets/intrepid-raven.svg" width="56" height="56" alt="Intrepid Media" loading="lazy">
+    </a>
+    <p class="t-caption muted">&copy; 2026 Jonathan Bruno, Monterey, California</p>
+  </footer>
 </section>
+
+</main>
 
 <!-- FILM PLAYER -->
 <dialog class="film-dialog" id="filmDialog" aria-labelledby="filmDialogTitle">
@@ -2274,7 +1230,7 @@
       <h2 class="film-dialog-title" id="filmDialogTitle"></h2>
       <button type="button" class="film-dialog-close" id="filmDialogClose">Close</button>
     </div>
-    <div class="card-video-nav film-dialog-tabs" id="filmDialogTabs" hidden></div>
+    <div class="film-dialog-tabs" id="filmDialogTabs" hidden></div>
     <div class="film-dialog-player" id="filmDialogPlayer"></div>
   </div>
 </dialog>
@@ -2283,11 +1239,11 @@
 <div class="resume-modal" id="resumeModal">
   <div class="resume-modal-inner">
     <button class="resume-modal-close" onclick="closeResumeModal()" aria-label="Close form">✕</button>
-    <div class="resume-modal-title">Request Résumé</div>
+    <div class="resume-modal-title">Request résumé</div>
     <p class="resume-modal-subtitle">Please share a few details so I know where you're coming from.</p>
     <form id="resumeForm" onsubmit="submitResumeInquiry(event)">
       <div class="resume-form-group">
-        <label for="resumeName">Your Name</label>
+        <label for="resumeName">Your name</label>
         <input type="text" id="resumeName" name="name" required autocomplete="name">
       </div>
       <div class="resume-form-group">
@@ -2296,7 +1252,7 @@
       </div>
       <div class="resume-form-row">
         <div class="resume-form-group">
-          <label for="resumePosition">Your Position / Title</label>
+          <label for="resumePosition">Your position or title</label>
           <input type="text" id="resumePosition" name="position" required>
         </div>
         <div class="resume-form-group">
@@ -2305,10 +1261,10 @@
         </div>
       </div>
       <div class="resume-form-group">
-        <label for="resumeNote">Note <span style="text-transform:none;font-weight:400;color:var(--color-text-light)">(optional)</span></label>
+        <label for="resumeNote">Note <span>(optional)</span></label>
         <textarea id="resumeNote" name="note" rows="2" placeholder="Anything you'd like me to know"></textarea>
       </div>
-      <button type="submit" class="resume-form-submit">Send Request</button>
+      <button type="submit" class="resume-form-submit">Send request</button>
     </form>
   </div>
 </div>
@@ -2317,11 +1273,11 @@
 <div class="resume-modal" id="contactModal">
   <div class="resume-modal-inner">
     <button class="resume-modal-close" onclick="closeContactModal()" aria-label="Close form">✕</button>
-    <div class="resume-modal-title">Get in Touch</div>
+    <div class="resume-modal-title">Get in touch</div>
     <p class="resume-modal-subtitle">Drop me a line; I'd love to hear from you.</p>
     <form id="contactForm" onsubmit="submitContactInquiry(event)">
       <div class="resume-form-group">
-        <label for="contactName">Your Name</label>
+        <label for="contactName">Your name</label>
         <input type="text" id="contactName" name="name" required autocomplete="name">
       </div>
       <div class="resume-form-group">
@@ -2330,11 +1286,11 @@
       </div>
       <div class="resume-form-row">
         <div class="resume-form-group">
-          <label for="contactPosition">Your Position / Title <span style="text-transform:none;font-weight:400;color:var(--color-text-light)">(optional)</span></label>
+          <label for="contactPosition">Your position or title <span>(optional)</span></label>
           <input type="text" id="contactPosition" name="position">
         </div>
         <div class="resume-form-group">
-          <label for="contactCompany">Company <span style="text-transform:none;font-weight:400;color:var(--color-text-light)">(optional)</span></label>
+          <label for="contactCompany">Company <span>(optional)</span></label>
           <input type="text" id="contactCompany" name="company">
         </div>
       </div>
@@ -2352,14 +1308,10 @@
         <label for="contactMessage">Message</label>
         <textarea id="contactMessage" name="message" rows="3" required placeholder="What would you like to discuss?"></textarea>
       </div>
-      <button type="submit" class="resume-form-submit">Send Message</button>
+      <button type="submit" class="resume-form-submit">Send message</button>
     </form>
   </div>
 </div>
-
-<footer role="contentinfo">
-  &copy; 2026 Jonathan Bruno. All rights reserved.
-</footer>
 
 <!-- ACCESSIBILITY PANEL -->
 <button class="a11y-toggle" id="a11yToggle" aria-label="Accessibility options" title="Accessibility options">
@@ -2449,7 +1401,9 @@
   // Pura password gate
   function togglePuraGate() {
     const card = document.getElementById('pura-card');
-    card.classList.toggle('expanded');
+    const open = card.classList.toggle('expanded');
+    document.getElementById('pura-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) document.getElementById('pura-pw').focus();
   }
 
   async function checkPuraPassword() {
@@ -2598,39 +1552,6 @@
     if (clips && clips[0] && clips[0].id) return;
     if (el.matches('button, a')) el.hidden = true;
     else el.removeAttribute('data-film');
-  });
-
-  // Cinematography credits expand
-  function toggleCredits() {
-    const section = document.getElementById('creditsExpand');
-    const btn = document.getElementById('creditsToggleBtn');
-    const isOpen = section.classList.toggle('open');
-    btn.textContent = isOpen ? 'Hide credits' : 'View credits';
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    if (isOpen) {
-      setTimeout(() => {
-        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
-    }
-  }
-
-  // Mobile hamburger menu
-  const hamburger = document.getElementById('navHamburger');
-  const navLinks = document.getElementById('navLinks');
-
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    navLinks.classList.toggle('mobile-open');
-    document.body.classList.toggle('mobile-menu-open');
-  });
-
-  // Close mobile menu on link click
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      navLinks.classList.remove('mobile-open');
-      document.body.classList.remove('mobile-menu-open');
-    });
   });
 
   // Resume inquiry modal
