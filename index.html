@@ -855,11 +855,46 @@
   }
 
   .work-card {
+    display: flex;
+    flex-direction: column;
     background: var(--color-card);
     border: 1px solid var(--color-border);
     border-radius: 8px;
-    padding: 36px;
+    overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card-still {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--color-bg-warm);
+  }
+
+  .card-still[data-film] {
+    cursor: pointer;
+  }
+
+  .card-still img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .card-still-high img {
+    object-position: center 30%;
+  }
+
+  .work-card:hover .card-still img {
+    transform: scale(1.03);
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 28px 32px 30px;
   }
 
   .work-card:hover {
@@ -895,18 +930,7 @@
     font-size: 0.82rem;
     font-style: italic;
     color: var(--color-text-light);
-  }
-
-  .work-card.locked {
-    position: relative;
-  }
-
-  .work-card.locked::after {
-    content: '🔒';
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 0.9rem;
+    margin-bottom: 8px;
   }
 
   /* ============ APPLE SECTION ============ */
@@ -923,38 +947,113 @@
     color: var(--color-text-on-dark);
   }
 
-  .apple-stats {
-    display: flex;
-    gap: 48px;
-    margin-bottom: 40px;
-  }
-
-  .apple-stat {
-    text-align: center;
-  }
-
-  .apple-stat .number {
-    font-family: var(--font-display);
-    font-size: 2.4rem;
-    color: var(--color-accent-muted);
-    display: block;
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-
-  .apple-stat .label {
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(247, 245, 242, 0.6);
-  }
-
   .apple-section p {
     font-size: 1.05rem;
     line-height: 1.85;
-    color: rgba(247, 245, 242, 0.7);
+    color: rgba(247, 245, 242, 0.78);
     max-width: 600px;
+    margin-bottom: 16px;
+  }
+
+  .apple-section .apple-credit {
+    font-size: 0.92rem;
+    color: rgba(247, 245, 242, 0.62);
+    margin-bottom: 0;
+  }
+
+  .apple-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 64px;
+  }
+
+  .apple-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .apple-group {
     margin-bottom: 40px;
+  }
+
+  .apple-group-title {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent-muted);
+    margin-bottom: 16px;
+  }
+
+  .apple-films {
+    display: grid;
+    gap: 20px;
+  }
+
+  .apple-films-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .apple-films-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .apple-film {
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    color: var(--color-text-on-dark);
+    font-family: var(--font-body);
+  }
+
+  .apple-film-still {
+    display: block;
+    aspect-ratio: 2.39 / 1;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #000;
+  }
+
+  .apple-film-still img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .apple-film:hover .apple-film-still img {
+    transform: scale(1.03);
+  }
+
+  .apple-film-name {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .apple-film:hover .apple-film-name {
+    color: var(--color-accent-muted);
+  }
+
+  .apple-film:focus-visible {
+    outline: 2px solid var(--color-accent-muted);
+    outline-offset: 4px;
+  }
+
+  .apple-section .btn {
+    margin-top: 16px;
   }
 
   .btn {
@@ -1230,34 +1329,37 @@
   }
 
   /* ============ EXPANDABLE WORK CARDS ============ */
-  .work-card.expandable {
-    cursor: pointer;
-  }
 
-  .work-card.expandable .card-toggle {
+  .work-card .card-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    align-self: flex-start;
+    min-height: 44px;
     font-size: 0.78rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-accent);
-    margin-top: 16px;
+    margin-top: auto;
     cursor: pointer;
     background: none;
     border: none;
+    border-bottom: 1px solid transparent;
     padding: 0;
     font-family: var(--font-body);
+    transition: color 0.2s ease;
   }
 
-  .work-card.expandable .card-toggle .toggle-arrow {
-    transition: transform 0.3s ease;
-    font-size: 0.65rem;
+  .work-card .card-toggle:hover {
+    color: var(--color-text);
   }
 
-  .work-card.expanded .card-toggle .toggle-arrow {
-    transform: rotate(90deg);
+  .pura-actions {
+    margin-top: auto;
+  }
+
+  .pura-actions .card-toggle {
+    margin-top: 0;
   }
 
   .work-card.expanded {
@@ -1331,22 +1433,6 @@
     font-size: 0.95rem;
     color: var(--color-text);
     margin-bottom: 20px;
-  }
-
-  .card-photos {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .card-photos img {
-    height: 140px;
-    width: auto;
-    border-radius: 4px;
-    object-fit: cover;
-    flex-shrink: 0;
   }
 
   /* ============ CONTACT ============ */
@@ -1851,10 +1937,6 @@
     color: rgba(255, 255, 255, 0.85);
   }
 
-  body.high-contrast .apple-stat .label {
-    color: rgba(255, 255, 255, 0.8);
-  }
-
   @media (prefers-color-scheme: dark) {
     body.high-contrast {
       --color-bg: #000000;
@@ -1938,14 +2020,6 @@
 
   body.large-text .credit-item .credit-role {
     font-size: 0.95rem;
-  }
-
-  body.large-text .apple-stat .number {
-    font-size: 2.8rem;
-  }
-
-  body.large-text .apple-stat .label {
-    font-size: 0.92rem;
   }
 
   body.large-text nav .nav-links a {
@@ -2062,10 +2136,6 @@
       background: #000000;
     }
 
-    .apple-stat .label {
-      color: rgba(245, 245, 247, 0.6);
-    }
-
     .apple-section p {
       color: rgba(245, 245, 247, 0.7);
     }
@@ -2178,7 +2248,7 @@
 
     /* Work cards */
     .work-grid { grid-template-columns: 1fr; }
-    .work-card { padding: 24px 20px; }
+    .card-body { padding: 24px 20px; }
     .work-card h3 { font-size: 1.15rem; }
     .work-card p { font-size: 0.95rem; }
     .card-video-nav {
@@ -2191,9 +2261,10 @@
     .card-video-nav button { padding: 8px 12px; font-size: 0.78rem; flex-shrink: 0; white-space: nowrap; min-height: 44px; }
 
     /* Apple section */
-    .apple-stats { flex-wrap: wrap; gap: 24px 32px; }
-    .apple-stat .number { font-size: 2rem; }
     .apple-section p { font-size: 1rem; line-height: 1.85; }
+    .apple-intro { grid-template-columns: 1fr; gap: 28px; margin-bottom: 48px; }
+    .apple-films-2, .apple-films-3 { grid-template-columns: 1fr; }
+    .apple-film { min-height: 44px; }
 
     /* Foundation / Credits */
     .credits-and-buttons { grid-template-columns: 1fr; gap: 12px 0; }
@@ -2261,15 +2332,11 @@
     .framework-descriptions { gap: 14px; }
 
     /* Work cards */
-    .work-card { padding: 20px 16px; }
+    .card-body { padding: 20px 16px; }
     .work-card h3 { font-size: 1.05rem; }
     .work-card p { font-size: 0.88rem; }
     .card-video-nav { gap: 6px; }
     .card-video-nav button { padding: 6px 10px; font-size: 0.75rem; flex-shrink: 0; white-space: nowrap; min-height: 44px; }
-
-    /* Apple section */
-    .apple-stats { flex-direction: column; gap: 20px; }
-    .apple-stat .number { font-size: 1.8rem; }
 
     /* Foundation / Credits */
     .credit-item {
@@ -2322,7 +2389,7 @@
     .framework-desc-item { grid-template-columns: 60px 1fr; gap: 0 6px; }
     .framework-desc-item strong { font-size: 0.82rem; }
     .framework-desc-item span { font-size: 0.78rem; }
-    .work-card { padding: 16px 12px; }
+    .card-body { padding: 16px 12px; }
     .work-card h3 { font-size: 1rem; }
     .contact-section { padding: 40px 12px; }
     footer { padding: 16px 12px; }
@@ -2468,129 +2535,124 @@
   </div>
 </section>
 
-<!-- RECENT WORK -->
+<!-- WORK -->
 <section class="work-section" id="work">
   <div class="section-inner reveal">
     <div class="section-label">Selected Projects</div>
-    <div class="section-title">Recent Work</div>
+    <h2 class="section-title">Recent Work</h2>
 
     <div class="work-grid">
-      <div class="work-card expandable" id="ocean-card">
-        <div class="card-role">Production Consultant &amp; Director of Photography</div>
-        <h3>Ocean &times; Sangha Renewables — Customer Story</h3>
-        <p>A customer story documentary on <em>Sangha Genesis</em> &mdash; Sangha Renewables' bitcoin venture that converts what would otherwise be curtailed, wasted renewable energy into hashrate. The whole operation runs on Ocean's DATUM protocol, which slashes bandwidth requirements enough to stay online over Starlink at low, stable data rates &mdash; a quiet unlock for remote, clean-energy mining.</p>
-        <div class="card-tags">Customer Story Documentary &middot; Sangha Genesis</div>
-        <button class="card-toggle" onclick="toggleCard('ocean-card')">View Work <span class="toggle-arrow">▶</span></button>
-
-        <div class="card-expanded-content">
-          <div class="card-video-title">Ocean &times; Sangha Renewables — Customer Story</div>
-          <div class="card-video-player">
-            <iframe src="https://player.vimeo.com/video/1203674636?h=6f9b63d43a&autoplay=0&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>
-          </div>
+      <article class="work-card" id="nyquis-card">
+        <div class="card-still card-still-high" data-film="nyquis" data-film-title="Nyquis">
+          <img src="assets/work/nyquis-960.webp" srcset="assets/work/nyquis-640.webp 640w, assets/work/nyquis-960.webp 960w, assets/work/nyquis-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 420px" width="1280" height="960" alt="Two people beside a Nyquis branded vehicle at sunset." loading="lazy" decoding="async">
         </div>
-      </div>
-
-      <div class="work-card expandable" id="booksy-card">
-        <div class="card-role">Creative Consultant</div>
-        <h3>Booksy — "Self-Made" Series</h3>
-        <p>Three branded documentary spots produced in partnership with Unknown Certainty, highlighting stylists and barbers who built their businesses from the ground up — and now run them entirely on Booksy.</p>
-        <div class="card-tags">Nas · Yashira · Taylor</div>
-        <button class="card-toggle" onclick="toggleCard('booksy-card')">View Work <span class="toggle-arrow">▶</span></button>
-
-        <div class="card-expanded-content">
-          <div class="card-video-nav" id="booksy-nav">
-            <button class="active" onclick="switchVimeo('booksy', '1171159350', 'c49a08b92a', 'Barber Nas', this)">Barber Nas</button>
-            <button onclick="switchVimeo('booksy', '1171159415', '3cb940e2f4', 'Yashira Hiraldo', this)">Yashira Hiraldo</button>
-            <button onclick="switchVimeo('booksy', '1171159384', 'd3e009bda1', 'Taylor Leven', this)">Taylor Leven</button>
-          </div>
-          <div class="card-video-title" id="booksy-title">Barber Nas</div>
-          <div class="card-video-player">
-            <iframe id="booksy-player" src="https://player.vimeo.com/video/1171159350?h=c49a08b92a&autoplay=0&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>
-          </div>
+        <div class="card-body">
+          <div class="card-role">Launch film</div>
+          <h3>Nyquis</h3>
+          <p>Brand build and launch film for the startup digitizing the largest analog machine on Earth.</p>
+          <div class="card-tags">Intrepid Media: lead production company, start to finish</div>
+          <button type="button" class="card-toggle" data-film="nyquis" data-film-title="Nyquis">View film</button>
         </div>
-      </div>
+      </article>
 
-      <div class="work-card expandable" id="yoshi-card">
-        <div class="card-role">Creative Consultant</div>
-        <h3>Yoshi Mobility — Launch Campaign</h3>
-        <p>Launch video campaign for the Bay Area mobility company providing on-the-spot vehicle fueling, fleet support, and mobile EV charging.</p>
-        <div class="card-tags">Investor Launch · Growth · Fleet</div>
-        <button class="card-toggle" onclick="toggleCard('yoshi-card')">View Work <span class="toggle-arrow">▶</span></button>
-
-        <div class="card-expanded-content">
-          <div class="card-video-nav" id="yoshi-nav">
-            <button class="active" onclick="switchVimeo('yoshi', '1171159293', '30bfc2dede', 'Investor Launch', this)">Investor Launch</button>
-            <button onclick="switchVimeo('yoshi', '1171159342', 'd68c4f22ff', 'Growth', this)">Growth</button>
-            <button onclick="switchVimeo('yoshi', '1171173666', 'bfc71605b6', 'Fleet', this)">Fleet</button>
-          </div>
-          <div class="card-video-title" id="yoshi-title">Investor Launch</div>
-          <div class="card-video-player">
-            <iframe id="yoshi-player" src="https://player.vimeo.com/video/1171159293?h=30bfc2dede&autoplay=0&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>
-          </div>
+      <article class="work-card" id="ocean-card">
+        <div class="card-still" data-film="ocean" data-film-title="Ocean × Sangha Renewables">
+          <img src="assets/work/ocean-960.webp" srcset="assets/work/ocean-960.webp 960w, assets/work/ocean-1280.webp 1280w, assets/work/ocean-1600.webp 1600w" sizes="(max-width: 768px) calc(160vw - 77px), 672px" width="1600" height="562" alt="Rows of solar panels stretching across the open landscape at the Sangha facility." loading="lazy" decoding="async">
         </div>
-      </div>
-
-      <div class="work-card expandable" id="tacobell-card">
-        <div class="card-role">Creative Consultant</div>
-        <h3>Taco Bell — Broadcast Spots</h3>
-        <p>Initially brought on as a lighting consultant for a brand partnership with NFL player Davante Adams. The success of the collaboration expanded into a creative consulting role across a run of nationally televised spots.</p>
-        <div class="card-tags">Davante Adams · Perfect Bite Nachos · Trio Cravings · Burrito Cravings · Stackers Maker Booth · Lowrider</div>
-        <button class="card-toggle" onclick="toggleCard('tacobell-card')">View Work <span class="toggle-arrow">▶</span></button>
-
-        <div class="card-expanded-content">
-          <div class="card-video-nav" id="tacobell-nav">
-            <button class="active" onclick="switchVimeo('tacobell', '1171163774', '20e53930fc', 'Davante Adams: Moving Day', this)">Davante Adams</button>
-            <button onclick="switchVimeo('tacobell', '1171163754', '3daf07baed', 'Perfect Bite Nachos', this)">Nachos</button>
-            <button onclick="switchVimeo('tacobell', '1171163630', '20a921144c', 'Trio Cravings', this)">Trio</button>
-            <button onclick="switchVimeo('tacobell', '1171163685', '3729211c2a', 'Burrito Cravings', this)">Burrito</button>
-            <button onclick="switchVimeo('tacobell', '1171163737', '650d274426', 'Stackers Maker Booth', this)">Stackers</button>
-            <button onclick="switchVimeo('tacobell', '1171163714', '3de2c22018', 'Lowrider: Street Chalupa', this)">Lowrider</button>
-          </div>
-          <div class="card-video-title" id="tacobell-title">Davante Adams: Moving Day</div>
-          <div class="card-video-player">
-            <iframe id="tacobell-player" src="https://player.vimeo.com/video/1171163774?h=20e53930fc&autoplay=0&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>
-          </div>
+        <div class="card-body">
+          <div class="card-role">Customer film</div>
+          <h3>Ocean &times; Sangha Renewables</h3>
+          <p>How Ocean's DATUM technology lets a remote, renewable bitcoin operation run over Starlink.</p>
+          <div class="card-tags">Intrepid Media: lead production company, start to finish</div>
+          <button type="button" class="card-toggle" data-film="ocean" data-film-title="Ocean × Sangha Renewables">View film</button>
         </div>
-      </div>
+      </article>
 
-      <div class="work-card">
-        <div class="card-role">Producer / Director</div>
-        <h3>Familia Grove — Brand Film</h3>
-        <p>Premium olive oil brand film capturing the heritage, craft, and family story behind a multi-generational grove in the heart of California.</p>
-        <div class="card-tags">Brand Film · Coming Soon</div>
-      </div>
-
-      <div class="work-card expandable" id="pura-card">
-        <div class="card-role">Producer / Creative Director</div>
-        <h3>Pura — Brand Vision Film</h3>
-        <p>Internal future-thinking brand vision film for the tech-forward fragrance company. Produced proofs of concept for future product lines and applications.</p>
-        <div class="card-tags">Password Protected</div>
-        <div class="pura-actions">
-          <button class="card-toggle" onclick="togglePuraGate()">View Work <span class="toggle-arrow" id="pura-arrow">▶</span></button>
-          <a class="pura-request-btn" href="mailto:jbrunofilm@icloud.com?subject=Request%20Access%3A%20Pura%20Brand%20Vision%20Film&body=Hi%20Jonathan%2C%0A%0AI%E2%80%99d%20like%20to%20request%20the%20password%20to%20view%20the%20Pura%20Brand%20Vision%20Film.%0A%0AName%3A%20%0ACompany%3A%20%0A%0AThank%20you!">Request Access</a>
+      <article class="work-card" id="familiagrove-card">
+        <div class="card-still" data-film="familiagrove" data-film-title="Familia Grove">
+          <img src="assets/work/familia-grove-960.webp" srcset="assets/work/familia-grove-960.webp 960w, assets/work/familia-grove-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 420px" width="1280" height="720" alt="Familia Grove olive oil with bread and an olive branch on a wooden table." loading="lazy" decoding="async">
         </div>
+        <div class="card-body">
+          <div class="card-role">Brand film</div>
+          <h3>Familia Grove</h3>
+          <p>The people, place, and care behind a California olive oil.</p>
+          <div class="card-tags">Producer / Director</div>
+          <button type="button" class="card-toggle" data-film="familiagrove" data-film-title="Familia Grove">View film</button>
+        </div>
+      </article>
 
-        <div class="card-expanded-content" id="pura-expanded">
-          <!-- Password gate -->
-          <div id="pura-gate">
-            <div class="pura-gate-inner">
-              <label for="pura-pw" class="pura-gate-label">Enter password to view</label>
-              <div class="pura-gate-input">
-                <input type="password" id="pura-pw" placeholder="Password" onkeydown="if(event.key==='Enter') checkPuraPassword()">
-                <button onclick="checkPuraPassword()" class="pura-gate-btn">→</button>
+      <article class="work-card" id="yoshi-card">
+        <div class="card-still" data-film="yoshi" data-film-title="Yoshi">
+          <img src="assets/work/yoshi-960.webp" srcset="assets/work/yoshi-640.webp 640w, assets/work/yoshi-960.webp 960w, assets/work/yoshi-1300.webp 1300w" sizes="(max-width: 768px) calc(100vw - 48px), 420px" width="1300" height="731" alt="A Yoshi team member speaking with a customer by video call." loading="lazy" decoding="async">
+        </div>
+        <div class="card-body">
+          <div class="card-role">Launch campaign</div>
+          <h3>Yoshi</h3>
+          <p>Three films launching new territories and services; made with Unknown Certainty.</p>
+          <div class="card-tags">Creative Consultant</div>
+          <button type="button" class="card-toggle" data-film="yoshi" data-film-title="Yoshi">View films</button>
+        </div>
+      </article>
+
+      <article class="work-card" id="booksy-card">
+        <div class="card-still" data-film="booksy" data-film-title="Booksy, the Self Made series">
+          <img src="assets/work/booksy-960.webp" srcset="assets/work/booksy-960.webp 960w, assets/work/booksy-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 420px" width="1280" height="720" alt="Barber Nas standing beneath elevated train tracks in a frame from the Booksy Self Made series." loading="lazy" decoding="async">
+        </div>
+        <div class="card-body">
+          <div class="card-role">Branded documentary series</div>
+          <h3>Booksy, the Self Made series</h3>
+          <p>Stylists and barbers who built their businesses from the ground up; made with Unknown Certainty.</p>
+          <div class="card-tags">Creative Consultant</div>
+          <button type="button" class="card-toggle" data-film="booksy" data-film-title="Booksy, the Self Made series">View films</button>
+        </div>
+      </article>
+
+      <article class="work-card" id="tacobell-card">
+        <div class="card-still" data-film="tacobell" data-film-title="Taco Bell">
+          <img src="assets/work/taco-bell-960.webp" srcset="assets/work/taco-bell-640.webp 640w, assets/work/taco-bell-960.webp 960w, assets/work/taco-bell-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 420px" width="1280" height="720" alt="Taco Bell food and drinks on an outdoor table in a campaign frame." loading="lazy" decoding="async">
+        </div>
+        <div class="card-body">
+          <div class="card-role">Broadcast spots</div>
+          <h3>Taco Bell</h3>
+          <p>National spots and a brand partnership with NFL receiver Davante Adams.</p>
+          <div class="card-tags">Creative Consultant</div>
+          <button type="button" class="card-toggle" data-film="tacobell" data-film-title="Taco Bell">View films</button>
+        </div>
+      </article>
+
+      <article class="work-card" id="pura-card">
+        <div class="card-body">
+          <div class="card-role">Brand vision film</div>
+          <h3>Pura</h3>
+          <p>Internal vision film for the fragrance technology company.</p>
+          <div class="card-tags">Producer / Creative Director</div>
+          <div class="pura-actions">
+            <button type="button" class="card-toggle" onclick="togglePuraGate()">View with password</button>
+            <a class="pura-request-btn" href="mailto:jbrunofilm@icloud.com?subject=Request%20Access%3A%20Pura%20Brand%20Vision%20Film&body=Hi%20Jonathan%2C%0A%0AI%E2%80%99d%20like%20to%20request%20the%20password%20to%20view%20the%20Pura%20Brand%20Vision%20Film.%0A%0AName%3A%20%0ACompany%3A%20%0A%0AThank%20you!">Request access</a>
+          </div>
+
+          <div class="card-expanded-content" id="pura-expanded">
+            <!-- Password gate -->
+            <div id="pura-gate">
+              <div class="pura-gate-inner">
+                <label for="pura-pw" class="pura-gate-label">Enter password to view</label>
+                <div class="pura-gate-input">
+                  <input type="password" id="pura-pw" placeholder="Password" onkeydown="if(event.key==='Enter') checkPuraPassword()">
+                  <button type="button" onclick="checkPuraPassword()" class="pura-gate-btn" aria-label="Submit password">Go</button>
+                </div>
+                <div id="pura-error" class="pura-gate-error"></div>
               </div>
-              <div id="pura-error" class="pura-gate-error"></div>
             </div>
-          </div>
-          <!-- Video (hidden until password entered) -->
-          <div id="pura-content" style="display:none;">
-            <div class="card-video-title">Pura — Brand Vision Film</div>
-            <div class="card-video-player">
-              <iframe id="pura-player" src="" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            <!-- Video (hidden until password entered) -->
+            <div id="pura-content" style="display:none;">
+              <div class="card-video-title">Pura: Brand Vision Film</div>
+              <div class="card-video-player">
+                <iframe id="pura-player" src="" title="Pura: Brand Vision Film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
@@ -2599,28 +2661,61 @@
 <section class="apple-section" id="apple">
   <div class="section-inner reveal">
     <div class="section-label">Creative Direction</div>
-    <div class="section-title">Apple — Worldwide Sales</div>
+    <h2 class="section-title">Apple</h2>
 
-    <div class="apple-stats">
-      <div class="apple-stat">
-        <span class="number">8</span>
-        <span class="label">Years</span>
+    <div class="apple-intro">
+      <div class="apple-intro-copy">
+        <p>Sales enablement films and creativity documentaries made in house for Apple's Worldwide Sales organization.</p>
+        <p class="apple-credit">Creative direction and leadership of production and post production.</p>
       </div>
-      <div class="apple-stat">
-        <span class="number">2</span>
-        <span class="label">Roles</span>
-      </div>
-      <div class="apple-stat">
-        <span class="number">1</span>
-        <span class="label">Transformation</span>
+      <figure class="apple-photo">
+        <img src="assets/apple/stage-960.webp" srcset="assets/apple/stage-640.webp 640w, assets/apple/stage-960.webp 960w, assets/apple/stage-1280.webp 1280w, assets/apple/stage-1920.webp 1920w" sizes="(max-width: 768px) calc(100vw - 48px), 410px" width="1280" height="958" alt="Jonathan Bruno presenting on a stage at Apple; the screen behind him reads Video ain't simple." loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <div class="apple-group">
+      <h3 class="apple-group-title">Program launch</h3>
+      <div class="apple-films apple-films-1">
+        <button type="button" class="apple-film" data-film="apple-program-launch" data-film-title="Apple's Premium Partner Program Announcement">
+          <span class="apple-film-still"><img src="assets/apple/program-launch-960.webp" srcset="assets/apple/program-launch-640.webp 640w, assets/apple/program-launch-960.webp 960w, assets/apple/program-launch-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 860px" width="1280" height="720" alt="A sales associate showing a customer Apple products at a retail display." loading="lazy" decoding="async"></span>
+          <span class="apple-film-name">Premium Partner Program Announcement</span>
+        </button>
       </div>
     </div>
 
-    <p>During my tenure at Apple, I led video production and creative direction for the Worldwide Sales organization — producing content that reached global audiences, energized enterprise sales teams, and informed product design presentations to the highest levels of the company.</p>
+    <div class="apple-group">
+      <h3 class="apple-group-title">Creativity documentaries</h3>
+      <div class="apple-films apple-films-2">
+        <button type="button" class="apple-film" data-film="apple-estelle" data-film-title="Estelle">
+          <span class="apple-film-still"><img src="assets/apple/estelle-960.webp" srcset="assets/apple/estelle-640.webp 640w, assets/apple/estelle-960.webp 960w, assets/apple/estelle-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 422px" width="1280" height="536" alt="Estelle at work in a recording studio." loading="lazy" decoding="async"></span>
+          <span class="apple-film-name">Estelle</span>
+        </button>
+        <button type="button" class="apple-film" data-film="apple-andres" data-film-title="Andres">
+          <span class="apple-film-still"><img src="assets/apple/andres-960.webp" srcset="assets/apple/andres-640.webp 640w, assets/apple/andres-960.webp 960w, assets/apple/andres-1280.webp 1280w" sizes="(max-width: 768px) calc(100vw - 48px), 422px" width="1280" height="536" alt="Andres working at a computer in his studio." loading="lazy" decoding="async"></span>
+          <span class="apple-film-name">Andres</span>
+        </button>
+      </div>
+    </div>
 
-    <p>Due to the confidential nature of this work, case studies are available by request.</p>
+    <div class="apple-group">
+      <h3 class="apple-group-title">Apple Ecosystem</h3>
+      <div class="apple-films apple-films-3">
+        <button type="button" class="apple-film" data-film="apple-family" data-film-title="Family">
+          <span class="apple-film-still"><img src="assets/apple/family-640.webp" srcset="assets/apple/family-640.webp 640w, assets/apple/family-960.webp 960w, assets/apple/family-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), 276px" width="1200" height="503" alt="A woman sits with her family in a living room, smiling toward the person beside her." loading="lazy" decoding="async"></span>
+          <span class="apple-film-name">Family</span>
+        </button>
+        <button type="button" class="apple-film" data-film="apple-coffee" data-film-title="Coffee">
+          <span class="apple-film-still"><img src="assets/apple/coffee-640.webp" srcset="assets/apple/coffee-640.webp 640w, assets/apple/coffee-960.webp 960w, assets/apple/coffee-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), 276px" width="1200" height="503" alt="A man positions an iPhone on a small tripod beside his coffee setup." loading="lazy" decoding="async"></span>
+          <span class="apple-film-name">Coffee</span>
+        </button>
+        <button type="button" class="apple-film" data-film="apple-music" data-film-title="Music">
+          <span class="apple-film-still"><img src="assets/apple/music-640.webp" srcset="assets/apple/music-640.webp 640w, assets/apple/music-960.webp 960w, assets/apple/music-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), 276px" width="1200" height="503" alt="An iPad mixing console sits in front of a drummer and a red stage curtain." loading="lazy" decoding="async"></span>
+          <span class="apple-film-name">Music</span>
+        </button>
+      </div>
+    </div>
 
-    <a href="#contact" class="btn btn-light" onclick="event.preventDefault(); openContactModal()">Request Access</a>
+    <button type="button" class="btn btn-light" onclick="openContactModal()">More Apple work on request</button>
   </div>
 </section>
 
@@ -3104,12 +3199,6 @@
     else el.removeAttribute('data-film');
   });
 
-  // Expandable work cards
-  function toggleCard(cardId) {
-    const card = document.getElementById(cardId);
-    card.classList.toggle('expanded');
-  }
-
   // Cinematography credits expand
   function toggleCredits() {
     const section = document.getElementById('creditsExpand');
@@ -3121,18 +3210,6 @@
         section.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 100);
     }
-  }
-
-  function switchVimeo(project, vimeoId, h, title, btn) {
-    const player = document.getElementById(project + '-player');
-    const titleEl = document.getElementById(project + '-title');
-    const nav = document.getElementById(project + '-nav');
-
-    player.src = 'https://player.vimeo.com/video/' + vimeoId + '?h=' + h + '&autoplay=0&title=0&byline=0&portrait=0';
-    titleEl.textContent = title;
-
-    nav.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
   }
 
   // Mobile hamburger menu
