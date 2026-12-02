@@ -14,14 +14,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
-<title>Jonathan Bruno — Creative Director & Video Production Leader</title>
-<meta property="og:title" content="Jonathan Bruno — Creative Director & Video Production Leader">
-<meta property="og:description" content="From Hollywood sets to Apple boardrooms — 17 years building stories that move people and strategies that move business.">
-<meta property="og:image" content="https://jonathan-bruno.com/og-image.png">
+<title>Jonathan Bruno | Founder &amp; Creative Director, Intrepid Media</title>
+<meta name="description" content="Jonathan Bruno is the founder and creative director of Intrepid Media. Built on set, sharpened at Apple; now helping founders build brands and bring them to market.">
+<link rel="canonical" href="https://www.jonathan-bruno.com/">
+<meta property="og:title" content="Jonathan Bruno | Founder &amp; Creative Director, Intrepid Media">
+<meta property="og:description" content="Built on set. Sharpened at Apple. Now helping founders build brands and bring them to market.">
+<meta property="og:image" content="https://www.jonathan-bruno.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://jonathan-bruno.com">
+<meta property="og:url" content="https://www.jonathan-bruno.com/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jonathan Bruno | Founder &amp; Creative Director, Intrepid Media">
+<meta name="twitter:description" content="Built on set. Sharpened at Apple. Now helping founders build brands and bring them to market.">
+<meta name="twitter:image" content="https://www.jonathan-bruno.com/og-image.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A1A1A'/%3E%3Ctext x='3' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%238B6914'%3EJB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,10 +105,6 @@
     pointer-events: none;
   }
 
-  body.banner-dismissed nav {
-    top: 0;
-  }
-
   body.mobile-menu-open {
     overflow: hidden;
   }
@@ -110,10 +112,6 @@
   body.mobile-menu-open nav {
     z-index: 300;
     top: 0;
-  }
-
-  nav.scrolled {
-    /* no override needed — frosted glass is always on */
   }
 
   nav .nav-name {
@@ -151,11 +149,11 @@
     gap: 12px;
   }
 
-  .nav-resume-mobile {
+  .nav-cta-mobile {
     display: none;
   }
 
-  .nav-resume-btn-mobile {
+  .nav-cta-btn-mobile {
     background: var(--color-accent);
     color: var(--color-bg);
     border: none;
@@ -170,7 +168,7 @@
     transition: background 0.2s ease;
   }
 
-  .nav-resume-btn-mobile:hover {
+  .nav-cta-btn-mobile:hover {
     background: var(--color-accent-muted);
   }
 
@@ -209,7 +207,7 @@
       display: flex;
     }
 
-    .nav-resume-mobile {
+    .nav-cta-mobile {
       display: block;
     }
 
@@ -257,29 +255,23 @@
       list-style: none;
     }
 
-    .nav-resume-btn {
+    .nav-cta-btn {
       font-size: 0.85rem;
       padding: 10px 24px;
     }
 
-    .nav-resume-wrap {
+    .nav-cta-wrap {
       display: none;
     }
 
-    .nav-resume-dropdown {
-      position: static;
-      box-shadow: none;
-      border: 1px solid var(--color-border);
-      margin-top: 8px;
-    }
   }
 
-  /* ============ NAV RESUME BUTTON ============ */
-  .nav-resume-wrap {
+  /* ============ NAV INTREPID LINK ============ */
+  .nav-cta-wrap {
     position: relative;
   }
 
-  .nav-resume-btn {
+  .nav-cta-btn {
     background: var(--color-accent);
     color: var(--color-bg);
     border: none;
@@ -294,8 +286,22 @@
     transition: background 0.2s ease;
   }
 
-  .nav-resume-btn:hover {
+  .nav-cta-btn:hover {
     background: var(--color-accent-muted);
+  }
+
+  nav .nav-links a.nav-cta-btn,
+  nav .nav-links a.nav-cta-btn:hover,
+  .nav-cta-btn-mobile {
+    display: inline-block;
+    color: var(--color-bg);
+    text-decoration: none;
+  }
+
+  nav .nav-links a.nav-cta-btn {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
   }
 
   /* ============ RESUME INQUIRY MODAL ============ */
@@ -320,6 +326,8 @@
   .resume-modal-inner {
     width: 100%;
     max-width: 480px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
     background: var(--color-bg);
     border-radius: 10px;
     padding: 40px 36px 36px;
@@ -481,33 +489,6 @@
     animation: fadeUp 0.8s ease 0.8s forwards;
   }
 
-  .scroll-hint {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease 1.2s forwards;
-  }
-
-  .scroll-hint span {
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-text-light);
-  }
-
-  .scroll-hint .arrow {
-    width: 1px;
-    height: 24px;
-    background: var(--color-text-light);
-    animation: pulse 2s ease infinite;
-  }
-
   /* ============ SECTIONS ============ */
   section {
     padding: var(--section-padding) 40px;
@@ -536,313 +517,25 @@
     margin-bottom: 48px;
   }
 
-  /* ============ STORY ============ */
-  .story-section {
-    background: var(--color-bg);
+  /* ============ ABOUT ============ */
+  .about-section {
+    background: var(--color-bg-warm);
   }
 
-  .story-section p {
+  .about-section p {
     font-size: 1.05rem;
     line-height: 1.85;
     color: var(--color-text-secondary);
-    margin-bottom: 28px;
+    max-width: 640px;
+    margin-bottom: 24px;
     font-weight: 300;
   }
 
-  .story-section .section-opener {
-    color: var(--color-text-secondary);
-    font-weight: 300;
+  .about-section .btn {
+    margin-top: 16px;
   }
 
-  .story-section .section-opener::first-line {
-    color: var(--color-text);
-    font-weight: 500;
-  }
-
-  .story-section .story-heading {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    color: var(--color-text);
-    margin-top: 64px;
-    margin-bottom: 28px;
-    padding-top: 48px;
-    border-top: 1px solid var(--color-accent);
-  }
-
-  .story-section .framework {
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    padding: 36px 40px;
-    margin: 40px 0;
-  }
-
-  .framework-title {
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: 28px;
-    text-align: center;
-  }
-
-  .framework-loop {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 48px;
-    flex-wrap: wrap;
-  }
-
-  .framework-circle {
-    position: relative;
-    width: 280px;
-    height: 280px;
-    flex-shrink: 0;
-  }
-
-  .framework-circle svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  /* Animated ring draw-in */
-  .framework-circle .loop-ring {
-    fill: none;
-    stroke: var(--color-accent-decorative);
-    stroke-width: 2.5;
-    opacity: 0.6;
-    stroke-dasharray: 641;
-    stroke-dashoffset: 0;
-    transition: none;
-  }
-
-  .framework.will-animate .loop-ring {
-    stroke-dashoffset: 641;
-  }
-
-  .framework.animated .loop-ring {
-    animation: drawRing 2s ease-out 0.3s forwards;
-  }
-
-  /* Labels fade in sequentially after ring draws */
-  .framework-circle .loop-label,
-  .framework-circle .loop-dot {
-    opacity: 1;
-    transition: none;
-  }
-
-  .framework.will-animate .loop-label,
-  .framework.will-animate .loop-dot {
-    opacity: 0;
-  }
-
-  .framework.animated .loop-label-discover,
-  .framework.animated .loop-dot-discover {
-    animation: fadeIn 0.5s ease 1.8s forwards;
-  }
-
-  .framework.animated .loop-label-distill,
-  .framework.animated .loop-dot-distill {
-    animation: fadeIn 0.5s ease 2.2s forwards;
-  }
-
-  .framework.animated .loop-label-build,
-  .framework.animated .loop-dot-build {
-    animation: fadeIn 0.5s ease 2.6s forwards;
-  }
-
-  .framework.animated .loop-label-steer,
-  .framework.animated .loop-dot-steer {
-    animation: fadeIn 0.5s ease 3.0s forwards;
-  }
-
-  .framework-circle .loop-center-ring,
-  .framework-circle .loop-center-text {
-    display: none;
-  }
-
-  /* Description items — eyelid reveal one by one after nodes land */
-  .framework-desc-item,
-  .framework-desc-divider {
-    opacity: 1;
-    clip-path: inset(0 0);
-    transition: none;
-  }
-
-  .framework.will-animate .framework-desc-item,
-  .framework.will-animate .framework-desc-divider {
-    opacity: 0;
-    clip-path: inset(50% 0);
-  }
-
-  .framework.animated .framework-descriptions > :nth-child(1) {
-    animation: eyelidReveal 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 3.4s forwards;
-  }
-  .framework.animated .framework-descriptions > :nth-child(2) {
-    animation: dividerReveal 0.35s ease 3.85s forwards;
-  }
-  .framework.animated .framework-descriptions > :nth-child(3) {
-    animation: eyelidReveal 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 4.0s forwards;
-  }
-  .framework.animated .framework-descriptions > :nth-child(4) {
-    animation: dividerReveal 0.35s ease 4.45s forwards;
-  }
-  .framework.animated .framework-descriptions > :nth-child(5) {
-    animation: eyelidReveal 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 4.6s forwards;
-  }
-  .framework.animated .framework-descriptions > :nth-child(6) {
-    animation: dividerReveal 0.35s ease 5.05s forwards;
-  }
-  .framework.animated .framework-descriptions > :nth-child(7) {
-    animation: eyelidReveal 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 5.2s forwards;
-  }
-
-  /* Title */
-  .framework .framework-title {
-    opacity: 1;
-    transition: none;
-  }
-
-  .framework.will-animate .framework-title {
-    opacity: 0;
-  }
-
-  .framework.animated .framework-title {
-    animation: fadeIn 0.6s ease 0s forwards;
-  }
-
-  @keyframes drawRing {
-    to { stroke-dashoffset: 0; }
-  }
-
-  @keyframes fadeIn {
-    to { opacity: 1; }
-  }
-
-  @keyframes eyelidReveal {
-    from { clip-path: inset(50% 0); opacity: 0; }
-    to   { clip-path: inset(0% 0);  opacity: 1; }
-  }
-
-  @keyframes dividerReveal {
-    from { clip-path: inset(50% 0); opacity: 0; }
-    to   { clip-path: inset(0% 0);  opacity: 0.5; }
-  }
-
-  /* Reduced motion override */
-  body.reduce-motion .framework .loop-ring,
-  body.reduce-motion .framework .loop-label,
-  body.reduce-motion .framework .loop-dot,
-  body.reduce-motion .framework .framework-title,
-  body.reduce-motion .framework .framework-desc-item,
-  body.reduce-motion .framework .framework-desc-divider {
-    animation: none !important;
-    opacity: 1 !important;
-    stroke-dashoffset: 0 !important;
-    transform: none !important;
-    clip-path: none !important;
-  }
-
-  .framework-circle .loop-fiber-1,
-  .framework-circle .loop-fiber-2 {
-    display: none;
-  }
-
-  .framework-circle .loop-arrow {
-    display: none;
-  }
-
-  .framework-circle .loop-label {
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 700;
-    fill: var(--color-text);
-    text-anchor: middle;
-    dominant-baseline: central;
-  }
-
-  .framework-circle .loop-label-distill {
-    text-anchor: start;
-  }
-
-  .framework-circle .loop-label-steer {
-    text-anchor: end;
-  }
-
-  .framework-circle .loop-number {
-    font-family: var(--font-body);
-    font-size: 9px;
-    font-weight: 500;
-    fill: var(--color-accent);
-    text-anchor: middle;
-    dominant-baseline: central;
-    letter-spacing: 0.05em;
-  }
-
-  .framework-descriptions {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    max-width: 380px;
-  }
-
-  .framework-desc-item {
-    display: grid;
-    grid-template-columns: 90px 1fr;
-    gap: 0;
-    align-items: baseline;
-  }
-
-  .framework-desc-item strong {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 400;
-    color: var(--color-text);
-    white-space: nowrap;
-  }
-
-  .framework-desc-item span {
-    font-size: 0.88rem;
-    color: var(--color-text-secondary);
-    line-height: 1.55;
-  }
-
-  .framework-desc-divider {
-    width: 100%;
-    height: 1px;
-    background: var(--color-border);
-    opacity: 0.5;
-  }
-
-  @media (max-width: 768px) {
-    .framework-loop {
-      flex-direction: column;
-      align-items: center;
-      gap: 32px;
-    }
-    .framework-circle {
-      width: 220px;
-      height: 220px;
-    }
-    .framework-descriptions {
-      max-width: 100%;
-    }
-  }
-
-  .story-section .pullquote {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-style: italic;
-    line-height: 1.5;
-    color: var(--color-text);
-    border-left: 2px solid var(--color-accent);
-    padding-left: 28px;
-    margin: 48px 0;
-  }
-
-  /* ============ RECENT WORK ============ */
+  /* ============ WORK ============ */
   .work-section {
     background: var(--color-bg-warm);
   }
@@ -1097,21 +790,6 @@
     background: var(--color-bg);
   }
 
-  .foundation-section p.intro {
-    font-size: 1.05rem;
-    line-height: 1.85;
-    color: var(--color-text-secondary);
-    max-width: 600px;
-    margin-bottom: 48px;
-  }
-
-  .credits-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 48px;
-    margin-bottom: 48px;
-  }
-
   .credit-item {
     display: flex;
     justify-content: space-between;
@@ -1208,16 +886,6 @@
     justify-content: center;
     background-size: cover;
     background-position: center;
-  }
-
-  .credit-card-image .image-placeholder-label {
-    font-family: var(--font-display);
-    font-size: 0.88rem;
-    font-style: italic;
-    color: var(--color-text-light);
-    opacity: 0.4;
-    text-align: center;
-    padding: 20px;
   }
 
   .credit-card-details {
@@ -1448,7 +1116,11 @@
   .contact-subtitle {
     font-size: 1.05rem;
     color: var(--color-text-secondary);
-    margin-bottom: 48px;
+    margin-bottom: 36px;
+  }
+
+  .contact-cta {
+    margin-bottom: 32px;
   }
 
   .contact-info {
@@ -1475,10 +1147,17 @@
   .contact-links {
     display: flex;
     justify-content: center;
+    align-items: baseline;
     gap: 32px;
   }
 
-  .contact-links a {
+  .contact-links a,
+  .contact-links button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: var(--font-body);
     font-size: 0.78rem;
     font-weight: 400;
     letter-spacing: 0.1em;
@@ -1488,7 +1167,8 @@
     transition: color 0.3s ease;
   }
 
-  .contact-links a:hover {
+  .contact-links a:hover,
+  .contact-links button:hover {
     color: var(--color-accent);
   }
 
@@ -1550,7 +1230,9 @@
   }
 
   .pura-request-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 6px 18px;
     font-family: var(--font-body);
     font-size: 0.82rem;
@@ -1691,109 +1373,8 @@
     letter-spacing: 0.04em;
   }
 
-  /* ============ EM-DASH BANNER ============ */
-  .emdash-banner {
-    background: var(--color-bg-dark);
-    color: var(--color-text-on-dark);
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 200;
-  }
-
-  .emdash-banner.dismissed {
-    display: none;
-  }
-
-  .emdash-banner-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 24px;
-    cursor: pointer;
-    max-width: 900px;
-    margin: 0 auto;
-    touch-action: manipulation;
-  }
-
-  .emdash-banner-title {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 0.85rem;
-    color: var(--color-accent-muted);
-  }
-
-  .emdash-banner-controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .emdash-expand {
-    background: none;
-    border: none;
-    color: var(--color-accent-muted);
-    font-size: 1.1rem;
-    cursor: pointer;
-    padding: 0;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.3s ease;
-    touch-action: manipulation;
-  }
-
-  .emdash-banner.open .emdash-expand {
-    transform: rotate(45deg);
-  }
-
-  .emdash-close {
-    background: none;
-    border: none;
-    color: rgba(247, 245, 242, 0.3);
-    font-size: 0.85rem;
-    cursor: pointer;
-    padding: 0;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.2s ease;
-    touch-action: manipulation;
-  }
-
-  .emdash-close:hover {
-    color: var(--color-text-on-dark);
-  }
-
-  .emdash-expand,
-  .emdash-close,
-  .emdash-banner-header,
   .a11y-toggle {
     -webkit-tap-highlight-color: transparent;
-  }
-
-  .emdash-banner-body {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease, padding 0.4s ease;
-    padding: 0 24px;
-  }
-
-  .emdash-banner.open .emdash-banner-body {
-    max-height: 500px;
-    padding: 0 24px 14px;
-  }
-
-  .emdash-banner-text {
-    color: rgba(247, 245, 242, 0.75);
-    font-size: 0.82rem;
-    line-height: 1.6;
-    max-width: 900px;
   }
 
   /* ============ ACCESSIBILITY PANEL ============ */
@@ -1968,9 +1549,8 @@
     font-size: clamp(2.2rem, 4vw, 2.8rem);
   }
 
-  body.large-text .story-section p,
+  body.large-text .about-section p,
   body.large-text .apple-section p,
-  body.large-text .foundation-section p.intro,
   body.large-text .contact-subtitle {
     font-size: 1.25rem;
   }
@@ -1981,7 +1561,6 @@
 
   body.large-text .hero-label,
   body.large-text .section-label,
-  body.large-text .framework-title,
   body.large-text .work-card .card-role {
     font-size: 0.95rem;
   }
@@ -1996,22 +1575,6 @@
 
   body.large-text .work-card .card-tags {
     font-size: 1rem;
-  }
-
-  body.large-text .framework-desc-item strong {
-    font-size: 1.15rem;
-  }
-
-  body.large-text .framework-desc-item span {
-    font-size: 1.02rem;
-  }
-
-  body.large-text .story-heading {
-    font-size: 1.75rem;
-  }
-
-  body.large-text .pullquote {
-    font-size: 1.6rem;
   }
 
   body.large-text .credit-item .credit-title {
@@ -2035,7 +1598,8 @@
     font-size: 1.1rem;
   }
 
-  body.large-text .contact-links a {
+  body.large-text .contact-links a,
+  body.large-text .contact-links button {
     font-size: 0.92rem;
   }
 
@@ -2089,11 +1653,6 @@
       opacity: 1 !important;
       transform: none !important;
     }
-    .framework.will-animate .framework-desc-item,
-    .framework.will-animate .framework-desc-divider {
-      clip-path: none !important;
-      opacity: 1 !important;
-    }
   }
 
   @media (prefers-contrast: more) {
@@ -2144,14 +1703,6 @@
       border-color: rgba(245, 245, 247, 0.3);
     }
 
-    .emdash-close {
-      color: rgba(245, 245, 247, 0.3);
-    }
-
-    .emdash-banner-text {
-      color: rgba(245, 245, 247, 0.75);
-    }
-
     .award-badge {
       background: rgba(212, 168, 67, 0.12);
       border-color: rgba(212, 168, 67, 0.25);
@@ -2165,11 +1716,6 @@
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
     }
 
-    .nav-resume-dropdown,
-    .nav-resume-dropdown-mobile {
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-    }
-
     .a11y-panel {
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     }
@@ -2181,11 +1727,6 @@
 
   @keyframes fadeUp {
     to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 1; }
   }
 
   .reveal {
@@ -2218,33 +1759,13 @@
     nav .nav-links { gap: 20px; }
     nav .nav-links a { font-size: 0.72rem; }
 
-    /* Em-dash banner: ensure full text visible on mobile */
-    .emdash-banner-header { padding: 10px 16px; }
-    .emdash-banner-body { padding: 0 16px; }
-    .emdash-banner.open .emdash-banner-body { padding: 0 16px 14px; }
-    .emdash-banner-text { font-size: 0.78rem; line-height: 1.55; }
-
     .hero { padding: 120px 24px 60px; }
     .hero h1 { font-size: clamp(2.2rem, 8vw, 3.2rem); }
     .hero-sub { font-size: 1rem; }
     section { padding: clamp(60px, 8vw, 100px) 24px; }
 
-    /* Story */
-    .story-section .section-opener { font-size: 1.05rem; }
-    .story-section .story-heading { font-size: 1.3rem; margin-top: 48px; padding-top: 36px; }
-    .story-section .pullquote { font-size: 1.2rem; padding-left: 20px; margin: 36px 0; }
-    .story-section p { font-size: 1rem; line-height: 1.85; }
-
-    /* EDGE Loop */
-    .framework { padding: 28px 20px; margin: 32px 0; }
-    .framework-title { font-size: 0.72rem; letter-spacing: 0.1em; margin-bottom: 20px; }
-    .framework-loop { flex-direction: column; gap: 28px; }
-    .framework-circle { width: 200px; height: 200px; }
-    .framework-descriptions { max-width: 100%; }
-    .framework-desc-item { grid-template-columns: 80px 1fr; gap: 0 12px; padding: 14px 0; }
-    .framework-desc-item strong { font-size: 0.95rem; }
-    .framework-desc-item span { font-size: 0.9rem; line-height: 1.6; }
-    .framework-desc-divider { margin: 0; }
+    /* About */
+    .about-section p { font-size: 1rem; line-height: 1.85; }
 
     /* Work cards */
     .work-grid { grid-template-columns: 1fr; }
@@ -2269,7 +1790,6 @@
     /* Foundation / Credits */
     .credits-and-buttons { grid-template-columns: 1fr; gap: 12px 0; }
     .credit-item .credit-role { white-space: normal; margin-left: 12px; }
-    .foundation-section p.intro { font-size: 1rem; }
 
     .foundation-buttons {
       flex-direction: column;
@@ -2302,7 +1822,7 @@
     html { font-size: 16px; }
 
     nav { padding: 12px 16px; }
-    .nav-resume-btn-mobile { padding: 8px 14px; font-size: 0.7rem; }
+    .nav-cta-btn-mobile { padding: 8px 14px; font-size: 0.7rem; }
 
     .hero {
       min-height: auto;
@@ -2318,18 +1838,8 @@
     .section-title { font-size: clamp(1.5rem, 6vw, 2rem); margin-bottom: 32px; }
     .section-label { font-size: 0.85rem; margin-bottom: 12px; }
 
-    /* Story */
-    .story-section .pullquote { font-size: 1.1rem; padding-left: 16px; margin: 28px 0; }
-    .story-section .story-heading { font-size: 1.2rem; margin-top: 40px; padding-top: 28px; }
-    .story-section p { font-size: 0.95rem; margin-bottom: 20px; }
-
-    /* EDGE Loop — tighter on small phones */
-    .framework { padding: 20px 14px; margin: 24px 0; }
-    .framework-circle { width: 160px; height: 160px; }
-    .framework-desc-item { grid-template-columns: 68px 1fr; gap: 0 8px; }
-    .framework-desc-item strong { font-size: 0.88rem; }
-    .framework-desc-item span { font-size: 0.82rem; }
-    .framework-descriptions { gap: 14px; }
+    /* About */
+    .about-section p { font-size: 0.95rem; margin-bottom: 20px; }
 
     /* Work cards */
     .card-body { padding: 20px 16px; }
@@ -2361,17 +1871,10 @@
     .contact-section { padding: 48px 16px; }
     .contact-links { gap: 16px; }
 
-    /* Em-dash banner */
-    .emdash-banner-header { padding: 8px 12px; }
-    .emdash-banner-body { padding: 0 12px; }
-    .emdash-banner.open .emdash-banner-body { padding: 0 12px 12px; }
-    .emdash-banner-text { font-size: 0.75rem; }
-    .emdash-banner-title { font-size: 0.78rem; }
-
     /* Footer */
     footer { padding: 20px 16px; font-size: 0.75rem; }
 
-    /* Accessibility panel — fit on small screens */
+    /* Accessibility panel: fit on small screens */
     .a11y-toggle { bottom: 12px; right: 12px; width: 40px; height: 40px; font-size: 1rem; }
     .a11y-panel { bottom: 64px; right: 12px; left: 12px; width: auto; padding: 16px; }
 
@@ -2384,11 +1887,6 @@
     .hero-sub { font-size: 0.88rem; }
     section { padding: clamp(32px, 5vw, 48px) 12px; }
     nav { padding: 10px 12px; }
-    .framework-circle { width: 140px; height: 140px; }
-    .framework { padding: 16px 12px; }
-    .framework-desc-item { grid-template-columns: 60px 1fr; gap: 0 6px; }
-    .framework-desc-item strong { font-size: 0.82rem; }
-    .framework-desc-item span { font-size: 0.78rem; }
     .card-body { padding: 16px 12px; }
     .work-card h3 { font-size: 1rem; }
     .contact-section { padding: 40px 12px; }
@@ -2398,27 +1896,14 @@
 </head>
 <body>
 
-<!-- EM-DASH BANNER — disabled; markup retained for future use -->
-<div class="emdash-banner dismissed" id="emdashBanner" data-disabled="true">
-  <div class="emdash-banner-header" id="emdashHeader">
-    <span class="emdash-banner-title">On the em-dash.</span>
-    <div class="emdash-banner-controls">
-      <button class="emdash-expand" id="emdashExpand" aria-label="Expand">+</button>
-      <button class="emdash-close" id="emdashClose" aria-label="Dismiss banner">✕</button>
-    </div>
-  </div>
-  <div class="emdash-banner-body">
-    <span class="emdash-banner-text">I have enjoyed the em-dash for years — as a visual amplifier for writing prose — well before the proliferation of LLM usage. In my early days at Apple, the em-dash was a quintessential part of the Apple copywriting style guide. As such, I happily and garrulously continue to use it in my writing, even if it raises concerns of AI authorship or sloppy editing. It's elegant, it's decisive, and it gives neurodivergent readers a clean visual break between thoughts. Eat your heart out, Chat.</span>
-  </div>
-</div>
-<a href="#story" class="skip-link">Skip to main content</a>
+<a href="#work" class="skip-link">Skip to main content</a>
 
 <!-- NAV -->
 <nav id="nav" role="navigation" aria-label="Main navigation">
   <a href="#" class="nav-name">Jonathan Bruno</a>
   <div class="nav-mobile-actions">
-    <div class="nav-resume-mobile" id="navResumeMobile">
-      <button class="nav-resume-btn-mobile" onclick="openResumeModal()">Résumé</button>
+    <div class="nav-cta-mobile" id="navCtaMobile">
+      <a class="nav-cta-btn-mobile" href="https://hellointrepid.com" target="_blank" rel="noopener">Intrepid Media</a>
     </div>
     <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
     <span></span>
@@ -2427,113 +1912,24 @@
   </button>
   </div>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#story">Story</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#apple">Apple</a></li>
+    <li><a href="#about">About</a></li>
     <li><a href="#foundation">Foundation</a></li>
     <li><a href="#contact" onclick="event.preventDefault(); openContactModal()">Contact</a></li>
-    <li class="nav-resume-wrap">
-      <button class="nav-resume-btn" onclick="openResumeModal()">Résumé</button>
+    <li class="nav-cta-wrap">
+      <a class="nav-cta-btn" href="https://hellointrepid.com" target="_blank" rel="noopener">Intrepid Media</a>
     </li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <header class="hero">
-  <div class="hero-label">Creative Director & Video Production Leader</div>
+  <div class="hero-label">Founder &amp; Creative Director, Intrepid Media</div>
   <h1>Jonathan Bruno</h1>
-  <p class="hero-sub">From Hollywood sets to Apple boardrooms — 17 years building stories that move people and strategies that move business.</p>
+  <p class="hero-sub">Built on set. Sharpened at Apple. Now helping founders build brands and bring them to market.</p>
   <div class="hero-line"></div>
 </header>
-
-<!-- THE THROUGH LINE -->
-<section class="story-section" id="story">
-  <div class="section-inner reveal">
-    <div class="section-label">The Through Line</div>
-    <div class="section-title">I didn't plan to become a creative director.<br>I planned to make movies.</div>
-
-    <p class="section-opener">I grew up in Colorado. The landscape teaches you to pay attention before it teaches you anything else. Morning light breaking across the Front Range, the stillness of a trailhead before dawn, the way a thunderstorm announces itself with a thick smell on the wind twenty minutes before it appears. That landscape trained my eye long before I picked up a camera. It built an instinct for observation, for patience, for reading what's actually in front of you before deciding what to do with it.</p>
-
-    <p>Then I moved to Los Angeles. The pace changed. Everything got louder, faster, more competitive. But I carried that Colorado stillness with me. It showed up in how I composed a frame, how I read a room, how I found the story inside the noise. After earning my BFA in Cinematography from Chapman University — where I was awarded both the Eastman Kodak and Panavision grants — I spent the next decade behind the camera. I shot indie features and national commercials for brands like L'Oreal Paris, Warner Bros, and Sony Pictures. I operated A-camera on <em>Bone Tomahawk</em> alongside my childhood hero, Kurt Russell, shot the title sequence and operated camera on Justin Marks and Morten Tyldum's espionage thriller <em>Counterpart</em> for Starz, and worked second unit on Netflix's <em>Love</em>. My curiosity kept pulling me into unfamiliar rooms — performance capture stages for <em>God of War</em> and <em>Uncharted 4</em>, Alejandro González Iñárritu's VR installation <em>Carne Y Arena</em>, experimental projects at Uber. I wasn't chasing a title. I was chasing the work.</p>
-
-    <p>What I didn't realize at the time was that every new room was teaching me something beyond the camera. I was learning how to walk into a world I didn't fully understand, earn trust quickly, and deliver. That instinct — show up, learn the language, solve the problem — is what eventually carried me from set to strategy.</p>
-
-    <h3 class="story-heading">The Apple Epoch</h3>
-
-    <p class="section-opener">In 2017, Apple saw an opportunity to bring cinematic production values into their sales enablement content, and I was brought in to make that happen. I elevated the visual quality, produced customer stories and rich media that drove engagement across the consumer salesforce, and began creating bespoke video content designed to energize enterprise-level sales meetings — the kind of rooms where a B2B deal lives or dies based on whether you can establish credibility in the first ninety seconds.</p>
-
-    <p>That's where I learned the DNA of how Apple presents ideas. Not just keynotes — boardrooms. The pattern of establishing credibility, naming the problem, and revealing the solution through rich media. I had to internalize that rhythm and build it into everything we produced.</p>
-
-    <p>During 2020 and 2021, when the world went remote, I partnered closely with the Creative Director and Group Creative Director to find new ways to produce content under impossible constraints. My ability to flex into new methods and new media won me visibility with leadership — not because I asked for it, but because I kept solving problems no one else wanted to touch.</p>
-
-    <p>That credibility earned me a seat at the table. As Creative Art Director, I shifted from making the work to shaping the strategy behind it. I worked upstream — sitting in planning sessions with business leads to understand their goals and map where creative could drive measurable outcomes. Not just polished videos for stakeholder buy-in, but work that would actually help close sales.</p>
-
-    <p>I took on one of the hardest verticals — healthcare — and built a suite of hero videos addressing the specific challenges enterprise salespeople face in that space. But I designed it modularly: a library of micro-vignettes that could be assembled to highlight specific Apple offerings without forcing a prospect to sit through a longer piece. I created the concept, wrote the scripts, aligned with the sales teams on their decks, then shepherded design managers and designers through the entire build. When it came time to sell the vision to leadership, I did the temp voice-over myself.</p>
-
-    <p>That work crystallized into a repeatable process — a decision loop I've run on every project since:</p>
-
-    <div class="framework">
-      <div class="framework-title">The Creative EDGE — My Development Framework</div>
-      <div class="framework-loop">
-        <div class="framework-circle">
-          <svg viewBox="-20 0 380 280">
-            <!-- Ring centered at 170,140, r=102 -->
-            <circle class="loop-ring" cx="170" cy="140" r="102" />
-
-            <!-- Labels - all 20px from their dot -->
-            <!-- Analyze: dot at 170,38 → label at 170,18 (20px above) -->
-            <text class="loop-label loop-label-discover" x="170" y="16">Examine</text>
-            <!-- Craft: dot at 170,242 → label at 170,264 (22px below) -->
-            <text class="loop-label loop-label-build" x="170" y="266">Generate</text>
-            <!-- Refine: dot at 272,140 → label starts at 284,140 (12px right of dot + matching visual gap) -->
-            <text class="loop-label loop-label-distill" x="286" y="142">Distill</text>
-            <!-- Steer: dot at 68,140 → label ends at 54,140 (same gap left) -->
-            <text class="loop-label loop-label-steer" x="44" y="142">Execute</text>
-
-            <!-- Dots on the ring -->
-            <circle class="loop-dot loop-dot-discover" cx="170" cy="38" r="4.5" fill="var(--color-accent)" />
-            <circle class="loop-dot loop-dot-distill" cx="272" cy="140" r="4.5" fill="var(--color-accent)" />
-            <circle class="loop-dot loop-dot-build" cx="170" cy="242" r="4.5" fill="var(--color-accent)" />
-            <circle class="loop-dot loop-dot-steer" cx="68" cy="140" r="4.5" fill="var(--color-accent)" />
-          </svg>
-        </div>
-        <div class="framework-descriptions">
-          <div class="framework-desc-item">
-            <strong>Examine</strong>
-            <span>Study the landscape — the business, the audience, the real need behind the ask.</span>
-          </div>
-          <div class="framework-desc-divider"></div>
-          <div class="framework-desc-item">
-            <strong>Distill</strong>
-            <span>Break it down into business intent, measurability, and feasibility.</span>
-          </div>
-          <div class="framework-desc-divider"></div>
-          <div class="framework-desc-item">
-            <strong>Generate</strong>
-            <span>Create pitches, mockups, and pre-visualizations to sell in the idea.</span>
-          </div>
-          <div class="framework-desc-divider"></div>
-          <div class="framework-desc-item">
-            <strong>Execute</strong>
-            <span>Ship it — internal or vendor — measure, adjust, and loop back.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <p>Then in 2023, the world changed and LLMs entered the modern vernacular. Suddenly, everything we were building had to stay internal and move fast. I applied the same model — examine, distill, generate — but now focused on learning the technology itself, understanding the business vision behind each product, and translating it into clear, concise language for leadership at the highest levels of the company. Through the process of building sell-in content, our team found ourselves informing product design presentations. Thinking through how an application would show up in the real world forced design teams to confront new ideas, usability standards, and ethical considerations they hadn't yet addressed.</p>
-
-    <p class="pullquote">By the end, our creative team had become something rare inside Apple: a brand agency, strategic consultancy, and production house — all in one.</p>
-
-    <h3 class="story-heading">What I'm Building Now</h3>
-
-    <p class="section-opener">I lead teams now. I form strategy. I help execute the vision.</p>
-
-    <p>My career taught me how to see — literally, through a lens — and that foundation gives me something most creative directors don't have: I understand the craft at a molecular level. But what I want to build is bigger than any single frame. Examine the need. Distill the strategy. Generate the creative. Execute it well. Repeat.</p>
-
-    <p>I'm looking for a team and a mission worth that effort.</p>
-  </div>
-</section>
 
 <!-- WORK -->
 <section class="work-section" id="work">
@@ -2719,13 +2115,27 @@
   </div>
 </section>
 
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner reveal">
+    <div class="section-label">About</div>
+    <h2 class="section-title">I planned to make movies.</h2>
+
+    <p>I spent a decade behind the camera in Los Angeles: independent features, national commercials, and performance capture on <em>God of War</em>, <em>Uncharted 4</em>, and <em>The Last of Us Part II</em>.</p>
+
+    <p>In 2017 Apple brought me in to raise the production value of its sales films. Over eight years I moved from making the work to shaping the strategy behind it, leading video production and creative direction for Worldwide Sales.</p>
+
+    <p>Today I run Intrepid Media. We help founders build brands and bring them to market, and every project runs the same loop: examine, distill, generate, execute.</p>
+
+    <a href="https://hellointrepid.com" class="btn btn-dark" target="_blank" rel="noopener">Visit Intrepid Media</a>
+  </div>
+</section>
+
 <!-- FOUNDATION -->
 <section class="foundation-section" id="foundation">
   <div class="section-inner reveal">
-    <div class="section-label">Cinematography & Storytelling</div>
-    <div class="section-title">The Foundation</div>
-
-    <p class="intro">A few of my favorite projects.</p>
+    <div class="section-label">Cinematography &amp; Storytelling</div>
+    <h2 class="section-title">The Foundation</h2>
 
     <div class="credits-and-buttons">
       <div class="credit-item">
@@ -2762,8 +2172,8 @@
       </div>
       <div class="foundation-buttons">
         <button type="button" class="btn btn-accent" data-film="reel" data-film-title="Cinematography reel">View cinematography reel</button>
-        <a href="https://imdb.com/name/nm2629267" class="btn btn-accent" target="_blank">View IMDb Credits →</a>
-        <a href="#" class="btn btn-dark" onclick="toggleCredits(); return false;" id="creditsToggleBtn">View Credits ↓</a>
+        <a href="https://imdb.com/name/nm2629267" class="btn btn-accent" target="_blank" rel="noopener">IMDb credits</a>
+        <button type="button" class="btn btn-dark" onclick="toggleCredits()" id="creditsToggleBtn" aria-expanded="false" aria-controls="creditsExpand">View credits</button>
       </div>
     </div>
 
@@ -2774,11 +2184,11 @@
         <div class="credit-card-details">
           <div class="credit-card-role">Performance Capture Video Lead</div>
           <h3>The Last of Us Part II</h3>
-          <div class="credit-card-meta">Naughty Dog · Sony Interactive Entertainment · 2020</div>
+          <div class="credit-card-meta">Naughty Dog, Sony Interactive Entertainment, 2020</div>
           <p>Led performance capture video on one of the most critically acclaimed games in history, working with director Neil Druckmann to capture the performances that redefined interactive storytelling.</p>
           <div class="credit-card-awards">
             <span class="award-badge">326 Game of the Year Awards</span>
-            <span class="award-badge">7 Wins — The Game Awards</span>
+            <span class="award-badge">7 Wins: The Game Awards</span>
           </div>
         </div>
       </div>
@@ -2789,11 +2199,11 @@
         <div class="credit-card-details">
           <div class="credit-card-role">Performance Capture Video Lead</div>
           <h3>God of War</h3>
-          <div class="credit-card-meta">Santa Monica Studio · Sony Interactive Entertainment · 2018</div>
+          <div class="credit-card-meta">Santa Monica Studio, Sony Interactive Entertainment, 2018</div>
           <p>Led video capture on the franchise's genre-redefining entry, working alongside director Cory Barlog to translate raw motion capture performances into cinematic sequences.</p>
           <div class="credit-card-awards">
-            <span class="award-badge">Game of the Year — The Game Awards</span>
-            <span class="award-badge">BAFTA · DICE · GDC</span>
+            <span class="award-badge">Game of the Year: The Game Awards</span>
+            <span class="award-badge">BAFTA, DICE, GDC</span>
           </div>
         </div>
       </div>
@@ -2804,8 +2214,8 @@
         <div class="credit-card-details">
           <div class="credit-card-role">Performance Capture Video Lead</div>
           <h3>Carne y Arena</h3>
-          <div class="credit-card-meta">Directed by Alejandro González Iñárritu · 2017</div>
-          <p>Contributed performance capture video to Iñárritu's groundbreaking virtual reality installation — the first VR work ever presented at the Cannes Film Festival.</p>
+          <div class="credit-card-meta">Directed by Alejandro González Iñárritu, 2017</div>
+          <p>Contributed performance capture video to Iñárritu's groundbreaking virtual reality installation; the first VR work ever presented at the Cannes Film Festival.</p>
           <div class="credit-card-awards">
             <span class="award-badge">Special Achievement Academy Award</span>
           </div>
@@ -2818,16 +2228,16 @@
         <div class="credit-card-details">
           <div class="credit-card-role">Camera Operator / Title Sequence DP</div>
           <h3>Counterpart</h3>
-          <div class="credit-card-meta">Created by Justin Marks · Starz · 2017–2019</div>
-          <p>Operated camera across the espionage thriller and served as Director of Photography on the main title sequence — the Emmy-winning titles that set the visual tone for J.K. Simmons' acclaimed dual performance.</p>
+          <div class="credit-card-meta">Created by Justin Marks, Starz, 2017 to 2019</div>
+          <p>Operated camera across the espionage thriller and served as Director of Photography on the main title sequence, the Emmy-winning titles that set the visual tone for J.K. Simmons' acclaimed dual performance.</p>
           <div class="credit-card-awards">
-            <span class="award-badge">Emmy — Best Main Title Design</span>
+            <span class="award-badge">Emmy: Best Main Title Design</span>
           </div>
         </div>
       </div>
 
       <div class="credits-view-all">
-        <a href="cv.html" class="btn btn-accent">View Expanded CV →</a>
+        <a href="cv.html" class="btn btn-accent">View expanded CV</a>
       </div>
     </div>
   </div>
@@ -2837,16 +2247,22 @@
 <section class="contact-section" id="contact">
   <div class="section-inner reveal">
     <div class="section-label">Get in Touch</div>
-    <div class="section-title">Jonathan Bruno</div>
-    <p class="contact-subtitle">Creative Director & Video Production Leader · Bay Area, CA</p>
+    <h2 class="section-title">Jonathan Bruno</h2>
+    <p class="contact-subtitle">Founder &amp; Creative Director, Intrepid Media<br>Monterey, California</p>
+
+    <div class="contact-cta">
+      <button type="button" class="btn btn-accent" onclick="openContactModal()">Send a note</button>
+    </div>
 
     <div class="contact-info">
       <a href="mailto:jbrunofilm@icloud.com">jbrunofilm@icloud.com</a>
     </div>
 
     <div class="contact-links">
-      <a href="https://linkedin.com/in/jonathan-bruno-9b99a013" target="_blank">LinkedIn</a>
-      <a href="https://imdb.com/name/nm2629267" target="_blank">IMDb</a>
+      <a href="https://hellointrepid.com" target="_blank" rel="noopener">Intrepid Media</a>
+      <a href="https://linkedin.com/in/jonathan-bruno-9b99a013" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://imdb.com/name/nm2629267" target="_blank" rel="noopener">IMDb</a>
+      <button type="button" onclick="openResumeModal()">Request résumé</button>
     </div>
   </div>
 </section>
@@ -2902,7 +2318,7 @@
   <div class="resume-modal-inner">
     <button class="resume-modal-close" onclick="closeContactModal()" aria-label="Close form">✕</button>
     <div class="resume-modal-title">Get in Touch</div>
-    <p class="resume-modal-subtitle">Drop me a line — I'd love to hear from you.</p>
+    <p class="resume-modal-subtitle">Drop me a line; I'd love to hear from you.</p>
     <form id="contactForm" onsubmit="submitContactInquiry(event)">
       <div class="resume-form-group">
         <label for="contactName">Your Name</label>
@@ -2920,6 +2336,16 @@
         <div class="resume-form-group">
           <label for="contactCompany">Company <span style="text-transform:none;font-weight:400;color:var(--color-text-light)">(optional)</span></label>
           <input type="text" id="contactCompany" name="company">
+        </div>
+      </div>
+      <div class="resume-form-row">
+        <div class="resume-form-group">
+          <label for="contactFrom">Where are you from?</label>
+          <input type="text" id="contactFrom" name="from" required autocomplete="off">
+        </div>
+        <div class="resume-form-group">
+          <label for="contactFilm">Your favorite film?</label>
+          <input type="text" id="contactFilm" name="film" required autocomplete="off">
         </div>
       </div>
       <div class="resume-form-group">
@@ -2980,13 +2406,7 @@
     });
   }
 
-  // Nav scroll effect
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 10);
-  });
-
-  // Reveal on scroll — content visible by default, animation is progressive enhancement
+  // Reveal on scroll: content visible by default, animation is progressive enhancement
   const reveals = document.querySelectorAll('.reveal');
 
   // Scroll-based fallback to guarantee reveals show on mobile
@@ -3003,10 +2423,6 @@
   // Force all reveals visible (used when accessibility settings change)
   function forceShowReveals() {
     reveals.forEach(el => el.classList.add('visible'));
-    const fw = document.querySelector('.framework');
-    if (fw) {
-      fw.classList.add('animated');
-    }
   }
 
   if ('IntersectionObserver' in window) {
@@ -3028,21 +2444,6 @@
     }, { passive: true });
     // Initial check after page settles
     setTimeout(checkReveals, 500);
-  }
-
-  // EDGE loop animation trigger
-  const framework = document.querySelector('.framework');
-  if (framework) {
-    framework.classList.add('will-animate');
-    const frameworkObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          framework.classList.add('animated');
-          frameworkObserver.unobserve(framework);
-        }
-      });
-    }, { threshold: 0.3 });
-    frameworkObserver.observe(framework);
   }
 
   // Pura password gate
@@ -3204,7 +2605,8 @@
     const section = document.getElementById('creditsExpand');
     const btn = document.getElementById('creditsToggleBtn');
     const isOpen = section.classList.toggle('open');
-    btn.textContent = isOpen ? 'Hide Credits \u2191' : 'View Credits \u2193';
+    btn.textContent = isOpen ? 'Hide credits' : 'View credits';
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     if (isOpen) {
       setTimeout(() => {
         section.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3260,7 +2662,7 @@
     const company = document.getElementById('resumeCompany').value.trim();
     const note = document.getElementById('resumeNote').value.trim();
 
-    const subject = encodeURIComponent('Résumé Request — ' + name + ', ' + company);
+    const subject = encodeURIComponent('Résumé Request: ' + name + ', ' + company);
     let body = 'Name: ' + name + '\n'
              + 'Email: ' + email + '\n'
              + 'Position: ' + position + '\n'
@@ -3304,13 +2706,17 @@
     const email = document.getElementById('contactEmail').value.trim();
     const position = document.getElementById('contactPosition').value.trim();
     const company = document.getElementById('contactCompany').value.trim();
+    const from = document.getElementById('contactFrom').value.trim();
+    const film = document.getElementById('contactFilm').value.trim();
     const message = document.getElementById('contactMessage').value.trim();
 
-    const subject = encodeURIComponent('Contact — ' + name + (company ? ', ' + company : ''));
+    const subject = encodeURIComponent('Contact: ' + name + (company ? ', ' + company : ''));
     let body = 'Name: ' + name + '\n'
              + 'Email: ' + email;
     if (position) body += '\nPosition: ' + position;
     if (company) body += '\nCompany: ' + company;
+    if (from) body += '\nFrom: ' + from;
+    if (film) body += '\nFavorite film: ' + film;
     body += '\n\nMessage:\n' + message;
     body = encodeURIComponent(body);
 
@@ -3320,81 +2726,6 @@
       document.getElementById('contactForm').reset();
       closeContactModal();
     }, 500);
-  }
-
-  // Em-dash banner
-  const emdashBanner = document.getElementById('emdashBanner');
-  const emdashHeader = document.getElementById('emdashHeader');
-  const emdashExpand = document.getElementById('emdashExpand');
-  const emdashClose = document.getElementById('emdashClose');
-
-  if (emdashBanner.dataset.disabled === 'true') {
-    // Banner turned off — leave dismissed class applied in markup and skip setup.
-  } else {
-  if (sessionStorage.getItem('emdash-dismissed') === 'true') {
-    emdashBanner.classList.add('dismissed');
-    document.body.classList.add('banner-dismissed');
-  }
-
-  function updateNavPosition() {
-    if (emdashBanner.classList.contains('dismissed')) {
-      nav.style.top = '0';
-      return;
-    }
-    const bannerHeight = emdashBanner.offsetHeight;
-    nav.style.top = bannerHeight + 'px';
-  }
-
-  // Keep nav positioned below banner during open/close transition
-  const bannerBody = emdashBanner.querySelector('.emdash-banner-body');
-  bannerBody.addEventListener('transitionend', updateNavPosition);
-
-  // Poll briefly during transition so nav tracks the banner smoothly
-  let navTrackingTimer = null;
-  function trackNavDuringTransition() {
-    clearInterval(navTrackingTimer);
-    let ticks = 0;
-    navTrackingTimer = setInterval(() => {
-      updateNavPosition();
-      if (++ticks >= 20) clearInterval(navTrackingTimer);
-    }, 30);
-  }
-
-  // Toggle banner open/closed
-  function toggleBanner(e) {
-    e.stopPropagation();
-    emdashBanner.classList.toggle('open');
-    trackNavDuringTransition();
-  }
-
-  // Dismiss banner
-  function dismissBanner(e) {
-    e.stopPropagation();
-    emdashBanner.classList.add('dismissed');
-    document.body.classList.add('banner-dismissed');
-    nav.style.top = '0';
-    sessionStorage.setItem('emdash-dismissed', 'true');
-  }
-
-  // Single header-level tap handler: tapping anywhere on the header row
-  // toggles the banner, except the close button which dismisses it.
-  // Only one handler on the header to avoid double-toggle from nested elements.
-  onTap(emdashHeader, (e) => {
-    // For touch events, resolve the actual element under the finger
-    var target = e.target;
-    if (e.changedTouches && e.changedTouches.length) {
-      var touch = e.changedTouches[0];
-      target = document.elementFromPoint(touch.clientX, touch.clientY) || target;
-    }
-    if (emdashClose.contains(target) || target === emdashClose) {
-      dismissBanner(e);
-    } else {
-      toggleBanner(e);
-    }
-  });
-
-  // Set correct nav position on initial load
-  updateNavPosition();
   }
 
   // Accessibility panel
