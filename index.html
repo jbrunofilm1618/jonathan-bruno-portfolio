@@ -782,6 +782,69 @@
     gap: 14px;
   }
 
+  /* One tap choices ("What brings you here?"): real radio buttons, drawn as pills */
+  .form-choices {
+    min-width: 0;
+    border: none;
+  }
+
+  .form-choices legend {
+    margin-bottom: 8px;
+    font-size: calc(14px * var(--text-scale));
+    font-weight: 500;
+  }
+
+  .form-choice-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .resume-form-group .form-choice {
+    position: relative;
+    display: inline-flex;
+    margin: 0;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .resume-form-group .form-choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .resume-form-group .form-choice span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--rule);
+    color: var(--fg);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .resume-form-group .form-choice:hover span {
+    border-color: var(--gray-400);
+  }
+
+  .resume-form-group .form-choice input:checked + span {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--black);
+  }
+
+  .resume-form-group .form-choice input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   .resume-form-row .resume-form-group {
     flex: 1;
     min-width: 0;
@@ -1205,7 +1268,7 @@
 <!-- CONTACT -->
 <section id="contact" class="section wrap">
   <p class="t-label accent">Get in touch</p>
-  <h2 class="contact-title t-headline-l">Tell me where you are from, and your favorite film.</h2>
+  <h2 class="contact-title t-headline-l">Tell me who you are and what brings you here.</h2>
   <div class="contact-links">
     <button type="button" class="link link-accent t-lead" onclick="openContactModal()">Send a note</button>
     <a href="https://linkedin.com/in/jonathan-bruno-9b99a013" class="link link-quiet t-body-l" target="_blank" rel="noopener">LinkedIn</a>
@@ -1276,37 +1339,42 @@
     <div class="resume-modal-title">Get in touch</div>
     <p class="resume-modal-subtitle">Drop me a line; I'd love to hear from you.</p>
     <form id="contactForm" onsubmit="submitContactInquiry(event)">
-      <div class="resume-form-group">
-        <label for="contactName">Your name</label>
-        <input type="text" id="contactName" name="name" required autocomplete="name">
-      </div>
-      <div class="resume-form-group">
-        <label for="contactEmail">Email</label>
-        <input type="email" id="contactEmail" name="email" required autocomplete="email">
-      </div>
       <div class="resume-form-row">
         <div class="resume-form-group">
-          <label for="contactPosition">Your position or title <span>(optional)</span></label>
-          <input type="text" id="contactPosition" name="position">
+          <label for="contactName">Your name</label>
+          <input type="text" id="contactName" name="name" required autocomplete="name">
         </div>
         <div class="resume-form-group">
-          <label for="contactCompany">Company <span>(optional)</span></label>
-          <input type="text" id="contactCompany" name="company">
+          <label for="contactEmail">Email</label>
+          <input type="email" id="contactEmail" name="email" required autocomplete="email">
         </div>
       </div>
       <div class="resume-form-row">
         <div class="resume-form-group">
-          <label for="contactFrom">Where are you from?</label>
-          <input type="text" id="contactFrom" name="from" required autocomplete="off">
+          <label for="contactCompany">Company or organization</label>
+          <input type="text" id="contactCompany" name="company" required autocomplete="organization">
         </div>
         <div class="resume-form-group">
-          <label for="contactFilm">Your favorite film?</label>
-          <input type="text" id="contactFilm" name="film" required autocomplete="off">
+          <label for="contactPosition">Your role there</label>
+          <input type="text" id="contactPosition" name="position" required autocomplete="organization-title" placeholder="Recruiter, founder, head of marketing">
         </div>
       </div>
+      <fieldset class="resume-form-group form-choices">
+        <legend>What brings you here?</legend>
+        <div class="form-choice-list">
+          <label class="form-choice"><input type="radio" name="reason" value="Hiring for a role" required><span>Hiring for a role</span></label>
+          <label class="form-choice"><input type="radio" name="reason" value="Brand or marketing support"><span>Brand or marketing support</span></label>
+          <label class="form-choice"><input type="radio" name="reason" value="A film or production"><span>A film or production</span></label>
+          <label class="form-choice"><input type="radio" name="reason" value="Something else"><span>Something else</span></label>
+        </div>
+      </fieldset>
       <div class="resume-form-group">
         <label for="contactMessage">Message</label>
         <textarea id="contactMessage" name="message" rows="3" required placeholder="What would you like to discuss?"></textarea>
+      </div>
+      <div class="resume-form-group">
+        <label for="contactFilm">Your favorite film? <span>(optional)</span></label>
+        <input type="text" id="contactFilm" name="film" autocomplete="off">
       </div>
       <button type="submit" class="resume-form-submit">Send message</button>
     </form>
@@ -1625,20 +1693,22 @@
     e.preventDefault();
     const name = document.getElementById('contactName').value.trim();
     const email = document.getElementById('contactEmail').value.trim();
-    const position = document.getElementById('contactPosition').value.trim();
     const company = document.getElementById('contactCompany').value.trim();
-    const from = document.getElementById('contactFrom').value.trim();
+    const position = document.getElementById('contactPosition').value.trim();
+    const chosen = document.querySelector('#contactForm input[name="reason"]:checked');
+    const reason = chosen ? chosen.value : '';
     const film = document.getElementById('contactFilm').value.trim();
     const message = document.getElementById('contactMessage').value.trim();
 
-    const subject = encodeURIComponent('Contact: ' + name + (company ? ', ' + company : ''));
+    // The subject says who is writing and why, so the note can be sorted unread
+    const subject = encodeURIComponent('Contact: ' + name + ', ' + company + (reason ? ' (' + reason + ')' : ''));
     let body = 'Name: ' + name + '\n'
-             + 'Email: ' + email;
-    if (position) body += '\nPosition: ' + position;
-    if (company) body += '\nCompany: ' + company;
-    if (from) body += '\nFrom: ' + from;
-    if (film) body += '\nFavorite film: ' + film;
+             + 'Email: ' + email + '\n'
+             + 'Organization: ' + company + '\n'
+             + 'Role: ' + position;
+    if (reason) body += '\nReason: ' + reason;
     body += '\n\nMessage:\n' + message;
+    if (film) body += '\n\nFavorite film: ' + film;
     body = encodeURIComponent(body);
 
     window.location.href = 'mailto:jbrunofilm@icloud.com?subject=' + subject + '&body=' + body;
