@@ -237,7 +237,17 @@
 
   .skip-link:focus { top: 0; }
 
-  /* ============ HEADER ============ */
+  /* ============ OPENING ============ */
+  /* The header row and the name fill the first screen, less the height of the
+     "Selected work" label, which shows at its foot. No film still appears
+     until the visitor scrolls. */
+  .opening {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 76px);
+    min-height: calc(100svh - 76px);
+  }
+
   .site-header {
     display: flex;
     flex-wrap: wrap;
@@ -247,21 +257,28 @@
     padding-block: 16px;
   }
 
+  /* The links carry their own side padding, so each is at least 44px wide to
+     tap; the negative margin keeps the words on the page margin. */
   .site-nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 28px;
+    gap: 0 8px;
+    margin-inline: -10px;
   }
 
   .site-header a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    font-size: calc(clamp(15px, 13.886px + 0.2857vw, 18px) * var(--text-scale));
+    font-weight: 500;
+    line-height: 1.3;
     text-decoration: none;
   }
 
   .site-nav a {
+    padding-inline: 10px;
     color: var(--fg-muted);
     transition: color 0.2s ease;
   }
@@ -270,12 +287,19 @@
 
   /* ============ INTRO ============ */
   .intro {
+    flex: 1;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
+    align-content: center;
     justify-content: space-between;
     gap: 24px 64px;
-    padding-block: 72px 56px;
+    padding-block: 48px 72px;
+  }
+
+  /* On a small phone the label still shows at the foot of the first screen */
+  @media (max-width: 767.98px) {
+    .intro { padding-block: 24px 32px; }
   }
 
   .intro-side {
@@ -287,6 +311,14 @@
   }
 
   /* ============ FILMS ============ */
+  /* The section label sits on a rule at the foot of the first screen */
+  .work-label {
+    display: flex;
+    align-items: center;
+    min-height: 76px;
+    border-top: 1px solid var(--rule);
+  }
+
   .film {
     display: flex;
     flex-direction: column;
@@ -359,81 +391,41 @@
     .film-pair .film-caption { padding-block: 20px 56px; }
   }
 
-  /* ============ PURA ============ */
-  .pura {
-    padding-bottom: 32px;
-  }
+  /* The lead film: its caption beside a smaller still, inside the margins.
+     The film's name sits next to the picture, so the picture is labelled. */
+  @media (min-width: 900px) {
+    .film-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: end;
+      gap: 0 48px;
+      padding: 40px var(--margin) 120px;
+    }
 
-  .pura-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 28px;
-  }
+    .film-split .film-still {
+      order: 2;
+      aspect-ratio: 16 / 9;
+    }
 
-  .pura-expanded {
-    display: none;
-    max-width: 860px;
-    padding-top: 16px;
-  }
+    .film-split .film-caption {
+      order: 1;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 0;
+    }
 
-  .pura.expanded .pura-expanded { display: block; }
+    .film-split .film-title {
+      flex: none;
+      font-size: clamp(32px, 23.086px + 2.2857vw, 56px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
 
-  .pura-gate-label {
-    display: block;
-    margin-bottom: 10px;
-    color: var(--fg-muted);
-  }
-
-  .pura-gate-input {
-    display: flex;
-    gap: 8px;
-    max-width: 320px;
-  }
-
-  .pura-gate-input input {
-    flex: 1;
-    min-width: 0;
-    min-height: 44px;
-    padding: 10px 14px;
-    background: var(--black);
-    border: 1px solid var(--rule);
-    color: var(--fg);
-    font: inherit;
-  }
-
-  .pura-gate-input input:focus {
-    border-color: var(--accent);
-    outline: none;
-  }
-
-  .pura-gate-btn {
-    min-width: 56px;
-    min-height: 44px;
-    padding: 10px 16px;
-    background: var(--lime);
-    color: var(--black);
-    font-weight: 500;
-  }
-
-  .pura-gate-error {
-    min-height: 1.4em;
-    margin-top: 8px;
-    color: #FF8A80;
-  }
-
-  .pura-title { margin-bottom: 12px; }
-
-  .pura-player {
-    aspect-ratio: 16 / 9;
-    background: var(--panel);
-  }
-
-  .pura-player iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: none;
+    .film-split .film-line,
+    .film-split .film-meta { flex: none; }
   }
 
   /* ============ APPLE ============ */
@@ -577,8 +569,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px 48px;
-    margin-top: 96px;
+    padding-block: 96px var(--section);
   }
+
+  /* The footer follows the contact section, outside the main landmark */
+  #contact { padding-bottom: 0; }
 
   .raven {
     display: inline-flex;
@@ -692,18 +687,29 @@
   }
 
   /* ============ FORMS (contact, résumé) ============ */
+  /* Native dialogs, like the film player: the dialog is the dimmed surround
+     and the inner panel holds the form. */
   .resume-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 500;
-    align-items: center;
-    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
     padding: var(--margin);
+    border: none;
     background: rgba(0, 0, 0, 0.88);
+    color: var(--fg);
+    overflow-y: auto;
   }
 
-  .resume-modal.open { display: flex; }
+  .resume-modal[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .resume-modal::backdrop { background: transparent; }
 
   .resume-modal-inner {
     position: relative;
@@ -767,9 +773,11 @@
   }
 
   .resume-form-group input:focus,
-  .resume-form-group textarea:focus {
-    border-color: var(--accent);
-    outline: none;
+  .resume-form-group textarea:focus { border-color: var(--accent); }
+
+  ::placeholder {
+    color: var(--fg-muted);
+    opacity: 1;
   }
 
   .resume-form-group textarea {
@@ -903,7 +911,7 @@
 
   .a11y-panel.open { display: block; }
 
-  .a11y-panel h4 {
+  .a11y-title {
     margin-bottom: 14px;
     font-size: calc(14px * var(--text-scale));
     font-weight: 500;
@@ -929,9 +937,9 @@
     -webkit-appearance: none;
     position: relative;
     flex-shrink: 0;
-    width: 40px;
-    height: 22px;
-    border-radius: 11px;
+    width: 46px;
+    height: 26px;
+    border-radius: 13px;
     background: var(--gray-700);
     cursor: pointer;
     transition: background 0.2s ease;
@@ -940,10 +948,10 @@
   .a11y-switch::after {
     content: '';
     position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 16px;
-    height: 16px;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background: var(--white);
     transition: transform 0.2s ease;
@@ -952,7 +960,7 @@
   .a11y-switch:checked { background: var(--lime); }
 
   .a11y-switch:checked::after {
-    transform: translateX(18px);
+    transform: translateX(20px);
     background: var(--black);
   }
 
@@ -1036,43 +1044,44 @@
 
 <a href="#work" class="skip-link">Skip to the work</a>
 
-<!-- HEADER -->
-<header class="site-header wrap">
-  <a href="#top" class="t-label">Jonathan Bruno</a>
-  <nav class="site-nav" aria-label="Main navigation">
-    <a href="#work" class="t-label">Work</a>
-    <a href="#apple" class="t-label">Apple</a>
-    <a href="#about" class="t-label">About</a>
-    <a href="#foundation" class="t-label">Foundation</a>
-    <a href="#contact" class="t-label">Contact</a>
-  </nav>
+<!-- OPENING: the header row and the name have the first screen to themselves -->
+<header class="opening" id="top">
+  <div class="site-header wrap">
+    <a href="#top">Jonathan Bruno</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#apple">Apple</a>
+      <a href="#about">About</a>
+      <a href="#foundation">Foundation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <div class="intro wrap">
+    <h1 class="t-headline-xl">Jonathan Bruno</h1>
+    <div class="intro-side">
+      <p class="t-label accent">Founder &amp; Creative Director, Intrepid Media</p>
+      <p class="t-body-l muted">Forged on set. Sharpened at Apple. Now helping founders build brands and bring them to market.</p>
+    </div>
+  </div>
 </header>
 
-<main id="top">
-
-<!-- INTRO -->
-<div class="intro wrap">
-  <h1 class="t-headline-xl">Jonathan Bruno</h1>
-  <div class="intro-side">
-    <p class="t-label accent">Founder &amp; Creative Director, Intrepid Media</p>
-    <p class="t-body-l muted">Forged on set. Sharpened at Apple. Now helping founders build brands and bring them to market.</p>
-  </div>
-</div>
+<main>
 
 <!-- WORK -->
 <section id="work" aria-labelledby="work-title">
-  <h2 id="work-title" class="visually-hidden">Work</h2>
+  <h2 id="work-title" class="work-label wrap t-label accent">Selected work</h2>
 
-  <article class="film reveal" id="nyquis">
+  <article class="film film-split reveal" id="nyquis">
     <div class="film-still" style="--ratio: 2.39 / 1" data-film="nyquis" data-film-title="Nyquis">
-      <img src="assets/work/nyquis-1280.webp" srcset="assets/work/nyquis-640.webp 640w, assets/work/nyquis-960.webp 960w, assets/work/nyquis-1280.webp 1280w, assets/work/nyquis-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Two people beside a Nyquis branded vehicle at sunset." style="object-position: center 32%" fetchpriority="high" decoding="async">
+      <img src="assets/work/nyquis-1280.webp" srcset="assets/work/nyquis-640.webp 640w, assets/work/nyquis-960.webp 960w, assets/work/nyquis-1280.webp 1280w, assets/work/nyquis-1600.webp 1600w" sizes="(min-width: 900px) 62vw, 100vw" width="1600" height="1200" alt="Two people beside a Nyquis branded vehicle at sunset." style="object-position: center 32%" decoding="async">
     </div>
     <div class="film-caption wrap">
       <h3 class="film-title t-headline-s">Nyquis</h3>
       <p class="film-line t-body muted">Launch film. Brand build and launch film for the startup digitizing the largest analog machine on Earth.</p>
       <div class="film-meta">
         <p class="t-label muted">Intrepid Media: lead production company, start to finish</p>
-        <button type="button" class="link link-accent t-label" data-film="nyquis" data-film-title="Nyquis">View film, 1 min 55</button>
+        <button type="button" class="link link-accent t-label" data-film="nyquis" data-film-title="Nyquis">View film, 1 min 55<span class="visually-hidden">: Nyquis</span></button>
       </div>
     </div>
   </article>
@@ -1086,7 +1095,7 @@
       <p class="film-line t-body muted">Customer film. How Ocean's DATUM technology lets a remote, renewable bitcoin operation run over Starlink.</p>
       <div class="film-meta">
         <p class="t-label muted">Intrepid Media: lead production company, start to finish</p>
-        <button type="button" class="link link-accent t-label" data-film="ocean" data-film-title="Ocean × Sangha Renewables">View film, 3 min</button>
+        <button type="button" class="link link-accent t-label" data-film="ocean" data-film-title="Ocean × Sangha Renewables">View film, 3 min<span class="visually-hidden">: Ocean and Sangha Renewables</span></button>
       </div>
     </div>
   </article>
@@ -1101,7 +1110,7 @@
         <p class="film-line t-body muted">Brand film. The people, place, and care behind a California olive oil.</p>
         <div class="film-meta">
           <p class="t-label muted">Producer / Director</p>
-          <button type="button" class="link link-accent t-label" data-film="familiagrove" data-film-title="Familia Grove">View film</button>
+          <button type="button" class="link link-accent t-label" data-film="familiagrove" data-film-title="Familia Grove">View film<span class="visually-hidden">: Familia Grove</span></button>
         </div>
       </div>
     </article>
@@ -1114,7 +1123,7 @@
         <p class="film-line t-body muted">Launch campaign. Three films launching new territories and services; made with Unknown Certainty.</p>
         <div class="film-meta">
           <p class="t-label muted">Creative Consultant</p>
-          <button type="button" class="link link-accent t-label" data-film="yoshi" data-film-title="Yoshi">View three films</button>
+          <button type="button" class="link link-accent t-label" data-film="yoshi" data-film-title="Yoshi">View three films<span class="visually-hidden">: Yoshi</span></button>
         </div>
       </div>
     </article>
@@ -1130,7 +1139,7 @@
         <p class="film-line t-body muted">Branded documentary series. Stylists and barbers who built their businesses from the ground up; made with Unknown Certainty.</p>
         <div class="film-meta">
           <p class="t-label muted">Creative Consultant</p>
-          <button type="button" class="link link-accent t-label" data-film="booksy" data-film-title="Booksy, the Self Made series">View two films</button>
+          <button type="button" class="link link-accent t-label" data-film="booksy" data-film-title="Booksy, the Self Made series">View two films<span class="visually-hidden">: Booksy</span></button>
         </div>
       </div>
     </article>
@@ -1143,34 +1152,10 @@
         <p class="film-line t-body muted">Broadcast spots. National spots and a brand partnership with NFL receiver Davante Adams.</p>
         <div class="film-meta">
           <p class="t-label muted">Creative Consultant</p>
-          <button type="button" class="link link-accent t-label" data-film="tacobell" data-film-title="Taco Bell">View six spots</button>
+          <button type="button" class="link link-accent t-label" data-film="tacobell" data-film-title="Taco Bell">View six spots<span class="visually-hidden">: Taco Bell</span></button>
         </div>
       </div>
     </article>
-  </div>
-
-  <div class="pura wrap" id="pura-card">
-    <div class="pura-line">
-      <p class="t-body muted">Also: Pura, a brand vision film.</p>
-      <button type="button" class="link t-label" onclick="togglePuraGate()" aria-expanded="false" aria-controls="pura-expanded" id="pura-toggle">View with password</button>
-      <a class="link t-label" href="mailto:jbrunofilm@icloud.com?subject=Request%20Access%3A%20Pura%20Brand%20Vision%20Film&body=Hi%20Jonathan%2C%0A%0AI%E2%80%99d%20like%20to%20request%20the%20password%20to%20view%20the%20Pura%20Brand%20Vision%20Film.%0A%0AName%3A%20%0ACompany%3A%20%0A%0AThank%20you!">Request access</a>
-    </div>
-    <div class="pura-expanded" id="pura-expanded">
-      <div id="pura-gate">
-        <label for="pura-pw" class="pura-gate-label t-label">Enter password to view</label>
-        <div class="pura-gate-input">
-          <input type="password" id="pura-pw" placeholder="Password" onkeydown="if(event.key==='Enter') checkPuraPassword()">
-          <button type="button" onclick="checkPuraPassword()" class="pura-gate-btn" aria-label="Submit password">Go</button>
-        </div>
-        <div id="pura-error" class="pura-gate-error t-caption" role="status"></div>
-      </div>
-      <div id="pura-content" style="display:none;">
-        <p class="pura-title t-label muted">Pura: Brand Vision Film</p>
-        <div class="pura-player">
-          <iframe id="pura-player" src="" title="Pura: Brand Vision Film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1233,7 +1218,7 @@
       <p class="t-body muted">I spent a decade behind the camera in Los Angeles: independent features, national commercials, and performance capture on <cite>God of War</cite>, <cite>Uncharted 4</cite>, and <cite>The Last of Us Part II</cite>.</p>
       <p class="t-body muted">In 2017 Apple brought me in to raise the production value of its sales films. Over eight years I moved from making the work to shaping the strategy behind it, leading video production and creative direction for Worldwide Sales.</p>
       <p class="t-body muted">Today I run Intrepid Media. We help founders build brands and bring them to market, and every project runs the same loop: examine, distill, generate, execute.</p>
-      <a href="https://hellointrepid.com" class="link link-accent t-label" target="_blank" rel="noopener">Visit Intrepid Media</a>
+      <a href="https://hellointrepid.com" class="link link-accent t-label" target="_blank" rel="noopener">Visit Intrepid Media<span class="visually-hidden"> (opens in a new tab)</span></a>
     </div>
   </div>
 </section>
@@ -1258,7 +1243,7 @@
       </ul>
       <div class="link-row">
         <button type="button" class="link link-accent t-label" data-film="reel" data-film-title="Cinematography reel">View cinematography reel</button>
-        <a href="https://imdb.com/name/nm2629267" class="link t-label" target="_blank" rel="noopener">IMDb credits</a>
+        <a href="https://imdb.com/name/nm2629267" class="link t-label" target="_blank" rel="noopener">IMDb credits<span class="visually-hidden"> (opens in a new tab)</span></a>
         <a href="cv.html" class="link t-label">Full credits</a>
       </div>
     </div>
@@ -1268,23 +1253,23 @@
 <!-- CONTACT -->
 <section id="contact" class="section wrap">
   <p class="t-label accent">Get in touch</p>
-  <h2 class="contact-title t-headline-l">Tell me who you are and what brings you here.</h2>
+  <h2 class="contact-title t-headline-l">Tell me what brings you here.</h2>
   <div class="contact-links">
     <button type="button" class="link link-accent t-lead" onclick="openContactModal()">Send a note</button>
-    <a href="https://linkedin.com/in/jonathan-bruno-9b99a013" class="link link-quiet t-body-l" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://imdb.com/name/nm2629267" class="link link-quiet t-body-l" target="_blank" rel="noopener">IMDb</a>
+    <a href="https://linkedin.com/in/jonathan-bruno-9b99a013" class="link link-quiet t-body-l" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+    <a href="https://imdb.com/name/nm2629267" class="link link-quiet t-body-l" target="_blank" rel="noopener">IMDb<span class="visually-hidden"> (opens in a new tab)</span></a>
     <button type="button" class="link link-quiet t-body-l" onclick="openResumeModal()">Request résumé</button>
   </div>
-
-  <footer class="site-footer" role="contentinfo">
-    <a href="https://hellointrepid.com" class="raven" target="_blank" rel="noopener">
-      <img src="assets/intrepid-raven.svg" width="56" height="56" alt="Intrepid Media" loading="lazy">
-    </a>
-    <p class="t-caption muted">&copy; 2026 Jonathan Bruno, Monterey, California</p>
-  </footer>
 </section>
 
 </main>
+
+<footer class="site-footer wrap">
+  <a href="https://hellointrepid.com" class="raven" target="_blank" rel="noopener">
+    <img src="assets/intrepid-raven.svg" width="56" height="56" alt="Intrepid Media (opens in a new tab)" loading="lazy">
+  </a>
+  <p class="t-caption muted">&copy; 2026 Jonathan Bruno, Monterey, California</p>
+</footer>
 
 <!-- FILM PLAYER -->
 <dialog class="film-dialog" id="filmDialog" aria-labelledby="filmDialogTitle">
@@ -1299,10 +1284,10 @@
 </dialog>
 
 <!-- RESUME INQUIRY MODAL -->
-<div class="resume-modal" id="resumeModal">
+<dialog class="resume-modal" id="resumeModal" aria-labelledby="resumeModalTitle">
   <div class="resume-modal-inner">
-    <button class="resume-modal-close" onclick="closeResumeModal()" aria-label="Close form">✕</button>
-    <div class="resume-modal-title">Request résumé</div>
+    <button type="button" class="resume-modal-close" onclick="closeResumeModal()" aria-label="Close form">✕</button>
+    <h2 class="resume-modal-title" id="resumeModalTitle">Request résumé</h2>
     <p class="resume-modal-subtitle">Please share a few details so I know where you're coming from.</p>
     <form id="resumeForm" onsubmit="submitResumeInquiry(event)">
       <div class="resume-form-group">
@@ -1316,11 +1301,11 @@
       <div class="resume-form-row">
         <div class="resume-form-group">
           <label for="resumePosition">Your position or title</label>
-          <input type="text" id="resumePosition" name="position" required>
+          <input type="text" id="resumePosition" name="position" required autocomplete="organization-title">
         </div>
         <div class="resume-form-group">
           <label for="resumeCompany">Company</label>
-          <input type="text" id="resumeCompany" name="company" required>
+          <input type="text" id="resumeCompany" name="company" required autocomplete="organization">
         </div>
       </div>
       <div class="resume-form-group">
@@ -1330,13 +1315,13 @@
       <button type="submit" class="resume-form-submit">Send request</button>
     </form>
   </div>
-</div>
+</dialog>
 
 <!-- CONTACT INQUIRY MODAL -->
-<div class="resume-modal" id="contactModal">
+<dialog class="resume-modal" id="contactModal" aria-labelledby="contactModalTitle">
   <div class="resume-modal-inner">
-    <button class="resume-modal-close" onclick="closeContactModal()" aria-label="Close form">✕</button>
-    <div class="resume-modal-title">Get in touch</div>
+    <button type="button" class="resume-modal-close" onclick="closeContactModal()" aria-label="Close form">✕</button>
+    <h2 class="resume-modal-title" id="contactModalTitle">Get in touch</h2>
     <p class="resume-modal-subtitle">Drop me a line; I'd love to hear from you.</p>
     <form id="contactForm" onsubmit="submitContactInquiry(event)">
       <div class="resume-form-row">
@@ -1379,15 +1364,15 @@
       <button type="submit" class="resume-form-submit">Send message</button>
     </form>
   </div>
-</div>
+</dialog>
 
 <!-- ACCESSIBILITY PANEL -->
-<button class="a11y-toggle" id="a11yToggle" aria-label="Accessibility options" title="Accessibility options">
+<button type="button" class="a11y-toggle" id="a11yToggle" aria-label="Accessibility options" title="Accessibility options" aria-expanded="false" aria-controls="a11yPanel">
   ⚙
 </button>
 
-<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Accessibility settings">
-  <h4>Accessibility</h4>
+<div class="a11y-panel" id="a11yPanel" role="group" aria-label="Accessibility settings">
+  <p class="a11y-title">Accessibility</p>
   <div class="a11y-option">
     <label for="highContrast">High contrast</label>
     <input type="checkbox" class="a11y-switch" id="highContrast">
@@ -1464,34 +1449,6 @@
     }, { passive: true });
     // Initial check after page settles
     setTimeout(checkReveals, 500);
-  }
-
-  // Pura password gate
-  function togglePuraGate() {
-    const card = document.getElementById('pura-card');
-    const open = card.classList.toggle('expanded');
-    document.getElementById('pura-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) document.getElementById('pura-pw').focus();
-  }
-
-  async function checkPuraPassword() {
-    const input = document.getElementById('pura-pw');
-    const error = document.getElementById('pura-error');
-    const encoder = new TextEncoder();
-    const data = encoder.encode(input.value);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    const hash = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-
-    if (hash === 'e6f84c34d389646ebd9ebaf129360ed8acd649b0ddeab21148634f8a7a047322') {
-      document.getElementById('pura-gate').style.display = 'none';
-      document.getElementById('pura-content').style.display = 'block';
-      document.getElementById('pura-player').src = 'https://player.vimeo.com/video/874161575?h=060c8fef04';
-    } else {
-      error.textContent = 'Incorrect password. Please try again.';
-      input.value = '';
-      input.focus();
-    }
   }
 
   // Films. Same shape as the workData object on hellointrepid.com, so the two
@@ -1622,26 +1579,48 @@
     else el.removeAttribute('data-film');
   });
 
-  // Resume inquiry modal
-  function openResumeModal() {
-    document.getElementById('resumeModal').classList.add('open');
+  // The contact and résumé forms open as native dialogs, like the film player:
+  // focus moves in and stays in, Escape closes, and focus returns to the
+  // button that opened the form.
+  const formOpeners = {};
+
+  function openFormDialog(id) {
+    const dialog = document.getElementById(id);
+    formOpeners[id] = document.activeElement;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
     document.body.style.overflow = 'hidden';
   }
 
-  function closeResumeModal() {
-    document.getElementById('resumeModal').classList.remove('open');
-    document.body.style.overflow = '';
+  function closeFormDialog(id) {
+    const dialog = document.getElementById(id);
+    if (!dialog.open) return;
+    if (typeof dialog.close === 'function') dialog.close();
+    else { dialog.removeAttribute('open'); dialog.dispatchEvent(new Event('close')); }
   }
 
-  document.getElementById('resumeModal').addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) closeResumeModal();
+  ['resumeModal', 'contactModal'].forEach((id) => {
+    const dialog = document.getElementById(id);
+    let pressedOnSurround = false;
+
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      const opener = formOpeners[id];
+      if (opener && typeof opener.focus === 'function') opener.focus();
+      formOpeners[id] = null;
+    });
+
+    // A click on the dimmed surround closes the form; a drag that only ends
+    // there (selecting text in a field, say) does not.
+    dialog.addEventListener('mousedown', (e) => { pressedOnSurround = e.target === dialog; });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog && pressedOnSurround) closeFormDialog(id);
+    });
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.getElementById('resumeModal').classList.contains('open')) {
-      closeResumeModal();
-    }
-  });
+  // Resume inquiry
+  function openResumeModal() { openFormDialog('resumeModal'); }
+  function closeResumeModal() { closeFormDialog('resumeModal'); }
 
   function submitResumeInquiry(e) {
     e.preventDefault();
@@ -1668,26 +1647,9 @@
     }, 500);
   }
 
-  // Contact inquiry modal
-  function openContactModal() {
-    document.getElementById('contactModal').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeContactModal() {
-    document.getElementById('contactModal').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  document.getElementById('contactModal').addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) closeContactModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.getElementById('contactModal').classList.contains('open')) {
-      closeContactModal();
-    }
-  });
+  // Contact inquiry
+  function openContactModal() { openFormDialog('contactModal'); }
+  function closeContactModal() { closeFormDialog('contactModal'); }
 
   function submitContactInquiry(e) {
     e.preventDefault();
@@ -1726,17 +1688,31 @@
   const largeText = document.getElementById('largeText');
   const reduceMotion = document.getElementById('reduceMotion');
 
+  // The button says whether the panel is open, for screen readers
+  function setA11yPanel(open) {
+    a11yPanel.classList.toggle('open', open);
+    a11yToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   // Touch-safe toggle for mobile reliability
   onTap(a11yToggle, (e) => {
     e.stopPropagation();
-    a11yPanel.classList.toggle('open');
+    setA11yPanel(!a11yPanel.classList.contains('open'));
   });
 
   // Close panel when interacting outside
   document.addEventListener('click', (e) => {
     if (!a11yPanel.contains(e.target) && !a11yToggle.contains(e.target)) {
-      a11yPanel.classList.remove('open');
+      setA11yPanel(false);
     }
+  });
+
+  // Escape closes the panel and hands focus back to its button
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !a11yPanel.classList.contains('open')) return;
+    const focusWasInside = a11yPanel.contains(document.activeElement);
+    setA11yPanel(false);
+    if (focusWasInside || document.activeElement === a11yToggle) a11yToggle.focus();
   });
 
   // Load saved preferences
