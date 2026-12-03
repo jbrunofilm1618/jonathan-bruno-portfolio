@@ -14,10 +14,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <title>Jonathan Bruno | Founder &amp; Creative Director, Intrepid Media</title>
-<meta name="description" content="Jonathan Bruno is the founder and creative director of Intrepid Media. Forged on set, sharpened at Apple; now helping founders build brands and bring them to market.">
+<meta name="description" content="Jonathan Bruno is a marketer, storyteller, and production leader; founder and creative director of Intrepid Media. Forged on set, sharpened at Apple.">
 <link rel="canonical" href="https://www.jonathan-bruno.com/">
 <meta property="og:title" content="Jonathan Bruno | Founder &amp; Creative Director, Intrepid Media">
-<meta property="og:description" content="Forged on set. Sharpened at Apple. Now helping founders build brands and bring them to market.">
+<meta property="og:description" content="Marketer, storyteller, and production leader. Forged on set. Sharpened at Apple. Now helping founders build brands and bring them to market.">
 <meta property="og:image" content="https://www.jonathan-bruno.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jonathan Bruno | Founder &amp; Creative Director, Intrepid Media">
-<meta name="twitter:description" content="Forged on set. Sharpened at Apple. Now helping founders build brands and bring them to market.">
+<meta name="twitter:description" content="Marketer, storyteller, and production leader. Forged on set. Sharpened at Apple. Now helping founders build brands and bring them to market.">
 <meta name="twitter:image" content="https://www.jonathan-bruno.com/og-image.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='%23E6FD71'%3EJB%3C/text%3E%3C/svg%3E">
 <!-- Degular, from the Intrepid Media Adobe Fonts kit; Bricolage Grotesque only if Adobe is unreachable -->
@@ -42,13 +42,14 @@
     --white: #FFFFFF;
     --lime: #E6FD71;
     --gray-300: #C8C8C8;
+    --gray-300: #CCCCCC;
     --gray-400: #9A9A9A;
     --gray-700: #3D3D3D;
     --gray-900: #1A1A1A;
 
     --bg: var(--black);
     --fg: var(--white);
-    --fg-muted: var(--gray-400);
+    --fg-muted: var(--gray-300);
     --rule: var(--gray-700);
     --accent: var(--lime);
     --panel: var(--gray-900);
@@ -299,15 +300,27 @@
 
   /* On a small phone the label still shows at the foot of the first screen */
   @media (max-width: 767.98px) {
-    .intro { padding-block: 24px 32px; }
+    .intro { padding-block: 16px 24px; }
+  }
+
+  /* On the narrowest phones the name stays on one line */
+  @media (max-width: 389.98px) {
+    .intro h1 { font-size: 15.6vw; }
   }
 
   .intro-side {
     flex: 0 1 26em;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
     padding-bottom: 14px;
+  }
+
+  /* What I do, in the three words a visitor should leave with */
+  .intro-roles {
+    font-weight: 400;
+    color: var(--fg);
+    text-wrap: balance;
   }
 
   /* ============ FILMS ============ */
@@ -528,6 +541,15 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 22px;
+  }
+
+  /* A second line of a section headline, set on its own line */
+  .headline-line { display: block; }
+
+  /* A short note under a section headline */
+  .cols-note {
+    max-width: 30em;
+    margin-top: 12px;
   }
 
   .credits {
@@ -1061,6 +1083,7 @@
     <h1 class="t-headline-xl">Jonathan Bruno</h1>
     <div class="intro-side">
       <p class="t-label accent">Founder &amp; Creative Director, Intrepid Media</p>
+      <p class="intro-roles t-lead">Marketer, storyteller, and production leader.</p>
       <p class="t-body-l muted">Forged on set. Sharpened at Apple. Now helping founders build brands and bring them to market.</p>
     </div>
   </div>
@@ -1212,10 +1235,10 @@
 <section id="about" class="section wrap">
   <div class="cols reveal">
     <div class="cols-side">
-      <h2 class="t-headline-m">I planned to make movies.</h2>
+      <h2 class="t-headline-m">I planned to make movies. <span class="headline-line">This I did.</span></h2>
     </div>
     <div class="cols-main">
-      <p class="t-body muted">I spent a decade behind the camera in Los Angeles: independent features, national commercials, and performance capture on <cite>God of War</cite>, <cite>Uncharted 4</cite>, and <cite>The Last of Us Part II</cite>.</p>
+      <p class="t-body muted">I spent a decade behind the camera in Los Angeles: features such as <cite>Bone Tomahawk</cite>, series for Starz and Netflix, national commercials, and performance capture on <cite>God of War</cite>, <cite>Uncharted 4</cite>, and <cite>The Last of Us Part II</cite>.</p>
       <p class="t-body muted">In 2017 Apple brought me in to raise the production value of its sales films. Over eight years I moved from making the work to shaping the strategy behind it, leading video production and creative direction for Worldwide Sales.</p>
       <p class="t-body muted">Today I run Intrepid Media. We help founders build brands and bring them to market, and every project runs the same loop: examine, distill, generate, execute.</p>
       <a href="https://hellointrepid.com" class="link link-accent t-label" target="_blank" rel="noopener">Visit Intrepid Media<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -1229,16 +1252,15 @@
     <div class="cols-side">
       <h2 class="t-headline-m">The foundation.</h2>
       <p class="t-label muted">Cinematography and storytelling</p>
+      <p class="cols-note t-body muted">I have loved filmmaking all my life. At 17 I produced and edited my first feature in the Colorado film community; I went on to study cinematography at Chapman and to work on the productions listed here.</p>
     </div>
     <div class="cols-main">
       <ul class="credits t-body">
-        <li>The Last of Us Part II <em>Performance capture video lead</em></li>
-        <li>God of War <em>Performance capture video lead</em></li>
-        <li>Uncharted 4 <em>Performance capture video lead</em></li>
-        <li>Carne y Arena <em>Performance capture video lead</em></li>
+        <li>Bone Tomahawk <em>A camera operator, second unit DP</em></li>
         <li>Counterpart, Starz <em>Camera operator, title sequence DP</em></li>
-        <li>Bone Tomahawk <em>A camera operator</em></li>
         <li>Love, season 2, Netflix <em>Second unit DP</em></li>
+        <li>Carne y Arena <em>Performance capture video lead</em></li>
+        <li>God of War, Uncharted 4, The Last of Us Part II <em>Performance capture video lead</em></li>
         <li>Chapman University <em>BFA, Cinematography</em></li>
       </ul>
       <div class="link-row">
